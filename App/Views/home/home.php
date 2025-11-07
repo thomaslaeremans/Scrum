@@ -10,6 +10,6 @@
         <?php require_once 'App/Views/components/navBarItems.php'; ?>
     </ul>
 </nav>
-<h1>%s</h1>
+<h1>Home</h1>
 </body>
 </html>
