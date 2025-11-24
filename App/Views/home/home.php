@@ -3,6 +3,7 @@
 <head>
     <?php include_once 'App/Views/components/head.php';?>
     <title><?= $title; ?></title>
+    <h1 class="text-3xl font-bold underline text-red-400">      Hello world!    </h1>
 </head>
 <body>
 <nav>
