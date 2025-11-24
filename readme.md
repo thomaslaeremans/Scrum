@@ -53,3 +53,10 @@ Deze folder bevat JavaScript, css en img (afbeeldingen) en moet publiek toeganke
 - [css](public/css/readme.md)
 - [js](public/js/readme.md)
 - [img](public/img/readme.md)
+
+
+### Tailwind
+
+npm install
+
+npm run dev

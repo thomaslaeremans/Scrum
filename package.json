@@ -1,0 +1,29 @@
+{
+  "name": "scrum-202511",
+  "version": "1.0.0",
+  "description": "---- *Deze is de meest basic versie. Weinig of geen  voorgeprogrammeerde functionaliteit.  Dit template biedt eigenlijk enkel een  folderstructuur die gebruikt kan worden  voor het scrumproject.*",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "npx @tailwindcss/cli -i ./public/css/tailwind-input.css -o ./public/css/tailwind.css --watch",
+    "build": "npx @tailwindcss/cli -i ./public/css/tailwind-input.css -o ./public/css/tailwind.css --minify"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BartRoosenCampus/scrum-202511.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/BartRoosenCampus/scrum-202511/issues"
+  },
+  "homepage": "https://github.com/BartRoosenCampus/scrum-202511#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.17",
+    "tailwindcss": "^4.1.17"
+  },
+  "dependencies": {
+    "@tailwindplus/elements": "^1.0.19"
+  }
+}

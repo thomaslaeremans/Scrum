@@ -1,3 +1,6 @@
-.idea/
+# Node modules
+node_modules/
+
+# PHP vendor folder (Composer)
 vendor/
 node_modules/
