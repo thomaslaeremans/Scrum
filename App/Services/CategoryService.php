@@ -24,32 +24,51 @@ class CategoryService
         $counters = $this->productCategoryDao->getArticleCountPerCategory();
         $tree = [];
 
-        // Eerst de hoofdcategorieën
+        // Hoofdcategorieën
         foreach ($all as $cat) {
             if ($cat->isMainCategory()) {
                 $tree[$cat->getId()] = [
                     'parentCategory' => $cat,
-                    'amount' => 0, // voorlopig 0, vullen we later op
+                    'amount' => 0,
                     'subcategories' => []
                 ];
             }
         }
 
-        // Dan de subcategorieën koppelen
+        // Subcategorieën
         foreach ($all as $cat) {
             $parentId = $cat->getParentId();
             $count = $counters[$cat->getId()] ?? 0;
 
             if ($parentId !== null && isset($tree[$parentId])) {
-                $tree[$parentId]['subcategories'][] = [
+                $tree[$parentId]['subcategories'][$cat->getId()] = [
                     'category' => $cat,
-                    'amount' => $count
+                    'amount' => $count,
+                    'subcategories' => []
                 ];
-
-                // Tel meteen door naar de hoofdcategorie
                 $tree[$parentId]['amount'] += $count;
             }
         }
+
+        // Sub-subcategorieën
+        foreach ($all as $cat) {
+            $parentId = $cat->getParentId();
+            $count = $counters[$cat->getId()] ?? 0;
+
+            // Zoek of parent een subcategorie is
+            foreach ($tree as &$group) {
+                if (isset($group['subcategories'][$parentId])) {
+                    $group['subcategories'][$parentId]['subcategories'][] = [
+                        'category' => $cat,
+                        'amount' => $count
+                    ];
+                    // Tel door naar subcategorie én hoofdcategorie
+                    $group['subcategories'][$parentId]['amount'] += $count;
+                    $group['amount'] += $count;
+                }
+            }
+        }
+
         return $tree;
     }
 }
