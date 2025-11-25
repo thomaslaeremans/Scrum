@@ -3,7 +3,7 @@
 
 @theme {
   --color-light-blue: #B7E0F3;
-  --color-light-blue: #B7E0F3;
+  --color-blue: #3399CC;
 
   --color-light-peach: #FBE3D6;
   --color-peach: #DD9977;
@@ -16,9 +16,20 @@
 
   --color-light-green: #CCFFCC;
   --color-green : #66B266;
+  --color-green-secondary: #ABD7A8;
 
+  --color-light-grey: #EFEFEF;
+  --color-grey: #D9D9D9;
+  --color-dark-grey: #525252;
 
   --spacing: 10px;
+
+  --text-h1: 48px;
+  --text-h2: 42px;
+  --text-h3: 38px;
+  --text-h4: 32px;
+  --text-h5: 24px;
+  --text-h6: 20px;
 }
 
 
