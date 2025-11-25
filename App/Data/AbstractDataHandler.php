@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Data;
+namespace App\Data;
 
 use PDO;
 
 class AbstractDataHandler
 {
-    protected PDO $pdo;
+    protected ?PDO $pdo;
 
     protected function connectToDB(): void
     {
@@ -17,4 +17,10 @@ class AbstractDataHandler
 
         $this->pdo = $pdo;
     }
+    protected function disconnect(): void
+    {
+        // Closing a PDO connection is simply setting the variable to null
+        $this->pdo = null;
+    }
+
 }
