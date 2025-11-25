@@ -13,21 +13,6 @@ $categoryService = new CategoryService();
 $categoryTree = $categoryService->getCategoryTreeWithCounters();
 
 // 3. Debug output
-foreach ($categoryTree as $group) {
-    echo '<h3>'
-        . $group['parentCategory']->getName()
-        . ' (' . $group['amount'] . ')'
-        . '</h3>';
-
-    foreach ($group['subcategories'] as $sub) {
-        echo '- '
-            . $sub['category']->getName()
-            . ' (' . $sub['amount'] . ')'
-            . '<br>';
-    }
-
-    echo '<hr>';
-}
 
 
 
