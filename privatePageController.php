@@ -1,26 +1,17 @@
 <?php
 declare(strict_types=1);
 
+// Load SecurityService
 require_once __DIR__ . '/App/Services/SecurityService.php';
 require_once __DIR__ . '/App/Services/SessionService.php';
 require_once __DIR__ . '/App/Entities/User.php';
 
 use App\Services\SecurityService;
-use App\SessionService;
-use App\Entities\User;
-
-// Security check
+// kijken of er een user is aangemeld, zo niet de gebruiker naar het aanmeld form leiden
 if (!SecurityService::authenticateUser()) {
-    header('Location: loginController.php');
-    exit;
+    header('location: loginController.php');
+    die;
 }
 
-// Get logged-in user from session
-$user = SessionService::getUser();
-
-// Prepare view data
-$title = "Logged in";
-$loggedInName = $user instanceof User ? $user->getName() : "onbekende gebruiker";
-
-// Load view
-include_once './App/Views/loggedinForm.php';
+// indien aangemeld, toon de private pagina
+require_once './App/Views/loggedinForm.php';
