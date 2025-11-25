@@ -11,19 +11,21 @@ class ProductDAO extends AbstractDataHandler
 {
     public function getAllProducts()
     {
-        $sql = "SELECT artikelId AS productId,
+        $sql = "SELECT 
+        artikelId AS productId,
         ean AS ean,
         naam AS name, 
         beschrijving AS description, 
         prijs AS price,
         gewichtInGram AS weightInGrams,
+        bestelpeil AS orderLevel,
         voorraad AS stock,
-        minimumStock AS minimumStock, 
+        minimumVoorraad AS minimumStock, 
         maximumVoorraad AS maximumStock,
         levertijd AS deliveryTime, 
         aantalBesteldLeverancier AS numberOrderedSupplier,
-        maxAantalMagazijnPlaats AS maxNumberWarehousePlace,
-        leveranciersId AS supplierId 
+        maxAantalInMagazijnPlaats AS maxNumberInWarehouse,
+        leveranciersId AS supplierId
         FROM artikelen 
         ORDER BY artikelId";
 
@@ -41,17 +43,18 @@ class ProductDAO extends AbstractDataHandler
                 $row['description'],
                 (float)$row['price'],
                 (int)$row['weightInGrams'],
+                (int)$row['orderLevel'],
                 (int)$row['stock'],
                 (int)$row['minimumStock'],
                 (int)$row['maximumStock'],
                 (int)$row['deliveryTime'],
                 (int)$row['numberOrderedSupplier'],
-                (int)$row['maxNumberWarehousePlace'],
+                (int)$row['maxNumberInWarehouse'],
                 (int)$row['supplierId']
             );
         }
         return $productList;
 
-         $this->disconnect();
+        $this->disconnect();
     }
 }

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 require __DIR__ . '/vendor/autoload.php';
 
-use App\Services\ArtikelService;
 use App\Services\ProductService;
 
 // 1. services initialiseren
@@ -15,7 +14,7 @@ $productList = $productService->getAllProducts();
 
 // 3. Debug output
 echo "<pre>";
-//print_r($artikellijst);
+print_r($productList);
 echo "</pre>";
 
 
