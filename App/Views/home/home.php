@@ -5,11 +5,10 @@
     <title><?= $title; ?></title>
 </head>
 <body>
-<nav>
-    <ul>
-        <?php require_once 'App/Views/components/navBarItems.php'; ?>
-    </ul>
-</nav>
+
+    <?php require_once 'App/Views/components/navBarItems.php'; ?>
+    
+
    <h1 class="text-3xl font-bold underline text-light-blue">      Hello world!    </h1>
     <h1 class="text-3xl font-bold underline text-blue">      Hello world!    </h1>
     <h1 class="text-3xl font-bold underline text-peach">      Hello world!    </h1>

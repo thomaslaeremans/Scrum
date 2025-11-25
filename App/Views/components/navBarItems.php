@@ -1,8 +1,175 @@
-<!-- Main header/Navigation -->
- <div class="container mx-auto px-4 py-4">
-    <div class="flex justify-between items-center">
-        <a href="homeController.php" title="Prularia"><img src="/public/img/logo_prularia_transparant.png" /></a>
+
+<!-- Main header/Navigation -->      
+<nav class="bg-[#ABD7A8] shadow sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3">
+
+        <!-- Mobile View  -->
+        <div class="md:hidden">
+            <div class="flex justify-between items-center mb-2">
+                <a href="homeController.php" title="Prularia">
+                    <img src="public/img/logo_prularia_transparant.png" alt="Prularia-logo" class="h-5">
+                </a>
+                          <!-- Language -- dropdown-->
+      <div x-data="{ open: false }" class="relative">
+        <div 
+            @click="open = !open"
+            class="flex items-center space-x-1 cursor-pointer">
+            <img src="public/img/flag.png" alt="Dutch" class="h-3 w-3 rounded-lg">
+
+            <svg class="h-2 w-2 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 9l-7 7-7-7" />
+            </svg>
+        </div>
+        <div 
+            x-show="open"
+            @click.away="open = false"
+            x-transition
+            class="absolute right-0 mt-2 w-10 bg-white rounded-lg shadow-lg py-1 z-50"
+        >
+            <!-- NL -->
+            <div class="flex items-center space-x-1 px-2 py-1 cursor-pointer hover:bg-gray-100">
+                <img src="public/img/flag.png" class="h-3 w-3 rounded-lg">
+                <span class="text-xs">NL</span>
+            </div>
+        </div>
+        </div>
+    
+            </div>
+
+            <div class="flex items-center bg-white rounded px-4 py-1 shadow-sm mb-2">
+                <input type="text" placeholder="Waar ben je naar op zoek?" class="flex-grow px-2 py-1 pl-1 pr-3 text-sm focus:outline-none"> 
+                <img src="public/img/magnifying-glass.svg" class="h-3 w-3" alt="Search">       
+            </div>
+
+            <div class="flex justify-between items-center mb-1">
+                <div class="flex items-center space-x-3">
+                    <img src="public/img/heart.svg" class="h-3 w-3" alt="Favorites">
+                    <img src="public/img/shopping_cart.svg" class="h-3 w-3" alt="Shopping Cart">     
+                </div>
+                <a href="/login" class="bg-green text-white text-sm font-sm px-2 py-1 rounded-lg shadow">
+                    Login
+                </a>
+            </div>
+        </div>
+
+        <!-- Tablet View  -->
+        <div class="hidden md:flex lg:hidden md:flex-col"> 
+            <div class="flex justify-between items-center mb-2">
+                <a href="homeController.php" title="Prularia">
+                    <img src="public/img/logo_prularia_transparant.png" alt="Prularia Logo" class="h-7">
+                </a>
+
+                 <!-- Language -- dropdown-->
+      <div x-data="{ open: false }" class="relative">
+        <div 
+            @click="open = !open"
+            class="flex items-center space-x-1 cursor-pointer">
+            <img src="public/img/flag.png" alt="Dutch" class="h-3 w-3 rounded-lg">
+
+            <svg class="h-2 w-2 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 9l-7 7-7-7" />
+            </svg>
+        </div>
+        <div 
+            x-show="open"
+            @click.away="open = false"
+            x-transition
+            class="absolute right-0 mt-2 w-10 bg-white rounded-lg shadow-lg py-1 z-50"
+        >
+            <!-- NL -->
+            <div class="flex items-center space-x-1 px-2 py-1 cursor-pointer hover:bg-gray-100">
+                <img src="public/img/flag.png" class="h-3 w-3 rounded-lg">
+                <span class="text-xs">NL</span>
+            </div>
+        </div>
+        </div>
+        </div>
+
+          
+            <div class="flex items-center justify-between">
+                <div class="hidden md:flex flex-1 mx-2 max-w-2xl">
+                    <div class="relative w-full">
+                        <input type="text" placeholder="Waar ben je naar op zoek?" 
+                               class="w-full bg-white rounded-lg px-4 py-2 pl-4 pr-4 text-md focus:outline-none shadow-sm">
+                        <img src="public/img/magnifying-glass.svg" class="h-3 w-3 absolute right-3 top-1/2 transform -translate-y-1/2" alt="Search">
+                    </div>
+                </div>
+
+               
+                <div class="flex items-left space-x-2">
+                    <a href="#" class="text-white">
+                        <img src="public/img/heart.svg" class="h-4 w-4" alt="Favorites">
+                    </a>
+                    
+                    <a href="#" class="text-white ">
+                        <img src="public/img/shopping_cart.svg" class="h-4 w-4" alt="Shopping Cart">
+                    </a>
+                    
+                    <a href="/login" class="bg-green text-white text-md font-medium px-2 py-1 rounded-lg shadow">
+                        Login
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Desktop view -->
+        <div class="hidden lg:flex lg:justify-between lg:items-center">
+            <div class="flex items-center">
+                <a href="homeController.php" title="Prularia" class="mr-8">
+                    <img src="public/img/logo_prularia_transparant.png" alt="Prularia Logo" class="h-7">
+                </a>
+            </div>
+
+            <div class="flex-1 max-w-lg mx-5">
+                <div class="relative w-full">
+                    <input type="text" placeholder="Waar ben je naar op zoek?" 
+                           class="w-full bg-white rounded-lg px-4 py-2 pl-5 pr-5 text-lg focus:outline-none shadow-sm">
+                    <img src="public/img/magnifying-glass.svg" class="h-4 w-4 absolute right-3 top-1/2 transform -translate-y-1/2" alt="Search">
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <a href="#" class="text-white">
+                    <img src="public/img/heart.svg" class="h-4 w-4" alt="Favorites">
+                </a>
+                
+                <a href="#" class="text-white border-r border-white pr-4">
+                    <img src="public/img/shopping_cart.svg" class="h-4 w-4" alt="Shopping Cart">
+                </a>
+                
+                <a href="/login" class="bg-green text-white text-lg font-medium px-2 py-2 rounded-lg shadow">
+                    Login
+                </a>
+
+        <!-- Language -- dropdown-->
+      <div x-data="{ open: false }" class="relative">
+        <div 
+            @click="open = !open"
+            class="flex items-center space-x-1 cursor-pointer">
+            <img src="public/img/flag.png" alt="Dutch" class="h-4 w-4 rounded-lg">
+
+            <svg class="h-2 w-2 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 9l-7 7-7-7" />
+            </svg>
+        </div>
+        <div 
+            x-show="open"
+            @click.away="open = false"
+            x-transition
+            class="absolute right-0 mt-2 w-12 bg-white rounded-lg shadow-lg py-1 z-50"
+        >
+            <!-- NL -->
+            <div class="flex items-center space-x-2 px-2 py-1 cursor-pointer hover:bg-gray-100">
+                <img src="public/img/flag.png" class="h-4 w-4 rounded-lg">
+                <span class="text-xs">NL</span>
+            </div>
+        </div>
+        </div>
+
+            </div>
+        </div>
     </div>
-
-
-<li><a href="homeController.php">Home</a></li>
+</nav>
