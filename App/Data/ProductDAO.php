@@ -43,7 +43,6 @@ class ProductDAO extends AbstractDataHandler
                 $row['description'],
                 (float)$row['price'],
                 (int)$row['weightInGrams'],
-                (int)$row['orderLevel'],
                 (int)$row['stock'],
                 (int)$row['minimumStock'],
                 (int)$row['maximumStock'],
