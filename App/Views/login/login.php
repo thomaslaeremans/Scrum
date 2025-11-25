@@ -33,8 +33,7 @@
                             class="form-control px-1.5 py-1.5 border-2 border-grey rounded-lg w-full"
                             placeholder="Wachtwoord">
                     </div><!-- form-group -->
-
-                    <div class="forget-password w-full mt-1">
+                    <div class="forget-password w-full mt-1 text-center sm:text-left">
                         <a class="text-dark-grey underline hover:text-blue" href="">Wachtwoord vergeten?</a>
                     </div><!-- /.forget-password -->
 
@@ -47,11 +46,12 @@
                 </form>
 
                 <div class="register-section">
-                    <p class="text-center text-dark-grey">
-                        Heb je nog geen account bij ons? Maak dan eerst een nieuw account aan
-                        <a class="text-blue underline hover:no-underline" href="#">voor jezelf</a>
-                        of
-                        <a class="text-blue underline hover:no-underline" href="#">je bedrijf</a>.
+                    <p class="text-center text-dark-grey ">Heb je nog geen account bij ons? Maak
+                        dan eerst een nieuw
+                        account aan <a class="text-blue underline hover:no-underline"
+                            href="./registerController.php">voor jezelf</a> of <a
+                            class="text-blue underline hover:no-underline" href="./registerController.php">je
+                            bedrijf</a>.
                     </p>
                 </div><!-- /.register-section -->
 
