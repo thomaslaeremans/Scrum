@@ -39,7 +39,7 @@
 
                                 <!-- Sub-subcategorieën -->
                                 <?php if (!empty($sub['subcategories'])): ?>
-                                    <div id="subcat-<?= $subId; ?>" class="ml-4 mt-1 flex flex-col gap-1 text-sm text-gray-600">
+                                    <div id="subcat-<?= $subId; ?>" class="ml-2 mt-1 flex flex-col gap-1 text-sm text-gray-600">
                                         <?php foreach ($sub['subcategories'] as $subsub): ?>
                                             <label class="flex items-center gap-1 block">
                                                 <input type="checkbox"
