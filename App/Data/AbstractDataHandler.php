@@ -1,20 +1,26 @@
 <?php
+// App/Data/AbstractDataHandler.php
 
 declare(strict_types=1);
 
-namespace Data;
+namespace App\Data;
 
 use PDO;
 
-class AbstractDataHandler
+abstract class AbstractDataHandler
 {
-    protected PDO $pdo;
+    private const DB_DNS = "mysql:host=localhost;port=3307;dbname=prulariacom;charset=utf8";
+    private const DB_USERNAME = "PHPgebruiker";
+    private const DB_PASSWORD = "PaswoordPHPScrum2020";
+
+    protected ?PDO $pdo;
 
     protected function connectToDB(): void
     {
-        $pdo = new PDO("mysql:host=localhost;port=3307;dbname=prulariacom;charset=utf8", "PHPgebruiker", "PaswoordPHPScrum2020");
-        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-        $this->pdo = $pdo;
+        $this->pdo = new PDO(
+            self::DB_DNS,
+            self::DB_USERNAME,
+            self::DB_PASSWORD
+        );
     }
 }
