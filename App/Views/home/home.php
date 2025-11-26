@@ -20,6 +20,7 @@
     <h1 class="text-3xl font-bold underline text-dark-yellow"> Hello world! </h1>
     <h1 class="text-3xl font-bold underline text-green"> Hello world! </h1>
     <h1 class="text-3xl font-bold underline text-light-green"> Hello world! </h1>
+<<<<<<< HEAD
     <!-- Grid layout -->
     <div class="container mx-auto px-4">
         <div class="grid grid-cols-12 gap-6">
@@ -37,6 +38,17 @@
 
 
 
+=======
+    <div class="bg-red-200">
+        <div class="bg-red-200 py-2 block mt-5">
+            Content hier
+        </div>
+
+        <a class="button-primary bg-red-200 border-blue-200 hover:bg-blue-200 "></a>
+
+    </div>
+
+>>>>>>> Development
 </body>
 
 </html>
