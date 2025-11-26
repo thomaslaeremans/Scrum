@@ -2,7 +2,7 @@
     "name": "thoma/scrum-202511",
     "autoload": {
         "psr-4": {
-            "App\\": "App/"
+            "App\\":"App/"
         }
     },
     "authors": [
