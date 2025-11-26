@@ -10,7 +10,7 @@
     <div class="prularia h-[100vh] flex items-center ">
         <div class="login-card my-auto mx-auto w-full p-2 sm:w-[610px]">
             <div class="form-container flex items-center bg-white rounded-xl justify-center flex-col p-2 gap-2 w-full">
-                <h1 class="text-h5 font-semibold text-red-500">Aanmelden</h1>
+                <h1 class="text-h5 font-semibold">Aanmelden</h1>
 
                 <!-- ERROR BLOCK -->
                 <?php if (!empty($error)): ?>
