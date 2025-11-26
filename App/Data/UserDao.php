@@ -13,7 +13,7 @@ class UserDAO extends AbstractDataHandler
         $this->connectToDB();
 
         $stmt = $this->pdo->prepare(
-            "SELECT gebruikersAccountID AS id, emailadres AS gebruikersnaam, paswoord AS wachtwoord, disabled
+            "SELECT gebruikersAccountID AS id, emailadres AS email, paswoord AS password, disabled
              FROM gebruikersaccounts
              WHERE emailadres = :userName"
         );
