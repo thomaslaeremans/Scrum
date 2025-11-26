@@ -8,7 +8,9 @@
 
     <!--Title & heart icon-->
     <div class="flex justify-between mt-3 gap-1">
-        <h2 class="text-lg font-bold">Huishoudemmer inhoud 10 l</h2>
+        <h2 class="text-lg font-bold">
+             <?= htmlspecialchars($product->getName()) ?>
+        </h2>
         <!-- No priority !!!
                 <div class="bg-white rounded-full shadow-lg w-6 h-4 flex items-center justify-center"> <a href="#"><img src="public/img/heart.png" alt="Heart icon" class="w-2"></a>
                 </div>-->
@@ -29,7 +31,10 @@
         </div>
 
         <div>
-            <p class="text-grey whitespace-nowrap">(12 reviews)</p>
+            <p class="text-grey whitespace-nowrap">
+                (12 reviews)
+                // Doen we later --> $product->getReviewCount() ?? 0 
+            </p>
         </div>
     </div>
 
@@ -40,13 +45,21 @@
 
     <!-- Stock & price-->
     <div class="flex justify-between mt-1 mb-2.5">
+         <?php if ($product->getStock() > 0): ?>
         <span class="text-blue border rounded-md border-solid border-blue p-0.5">Op voorraad</span>
-        <span class="text-3xl font-semibold text-pink">2,42€</span>
+        <?php else: ?>
+           <span class="text-red-600 border rounded-md border-solid border-red-600 p-0.5">
+                Niet op voorraad
+            </span>
+        <?php endif; ?>
+        <span class="text-3xl font-semibold text-pink">
+              <?= number_format($product->getPrice(), 2, ',', '.') ?> €
+        </span>
     </div>
 
     <!-- Form POST -> choose amount + add to cart  -->
     <form action="#" method="post" class="flex justify-between items-center gap-1">
-        <input type="hidden" name="productId" value="#">
+        <input type="hidden" name="productId" value="<?= (int) $product->getProductId() ?>">
         <input type="number" name="productAmount" value="1" min="1" class="border border-gray rounded-lg w-9 sm:w-8 lg:w-6 p-1">
         <button type="submit" class="bg-green text-white rounded font-medium p-1">Toevoegen aan winkelmand</button>
     </form>
