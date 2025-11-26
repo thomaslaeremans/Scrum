@@ -184,17 +184,26 @@
   }
 }
 @layer utilities {
+  .container {
+    width: 100%;
+    @media (width >= 40rem) {
+      max-width: 40rem;
+    }
+    @media (width >= 48rem) {
+      max-width: 48rem;
+    }
+    @media (width >= 64rem) {
+      max-width: 64rem;
+    }
+    @media (width >= 80rem) {
+      max-width: 80rem;
+    }
+    @media (width >= 96rem) {
+      max-width: 96rem;
+    }
+  }
   .mx-auto {
     margin-inline: auto;
-  }
-  .my-auto {
-    margin-block: auto;
-  }
-  .mt-1 {
-    margin-top: calc(var(--spacing) * 1);
-  }
-  .mt-2 {
-    margin-top: calc(var(--spacing) * 2);
   }
   .mt-5 {
     margin-top: calc(var(--spacing) * 5);
@@ -205,99 +214,37 @@
   .flex {
     display: flex;
   }
-  .h-\[100vh\] {
-    height: 100vh;
-  }
-  .w-full {
-    width: 100%;
-  }
-  .cursor-pointer {
-    cursor: pointer;
-  }
-  .flex-col {
-    flex-direction: column;
-  }
   .items-center {
     align-items: center;
   }
-  .justify-center {
-    justify-content: center;
-  }
-  .gap-2 {
-    gap: calc(var(--spacing) * 2);
-  }
-  .rounded-lg {
-    border-radius: var(--radius-lg);
-  }
-  .rounded-xl {
-    border-radius: var(--radius-xl);
-  }
-  .border-2 {
-    border-style: var(--tw-border-style);
-    border-width: 2px;
+  .justify-between {
+    justify-content: space-between;
   }
   .border-blue-200 {
     border-color: var(--color-blue-200);
   }
-  .border-green {
-    border-color: var(--color-green);
-  }
-  .border-grey {
-    border-color: var(--color-grey);
-  }
-  .bg-green {
-    background-color: var(--color-green);
-  }
-  .bg-light-grey {
-    background-color: var(--color-light-grey);
-  }
   .bg-red-200 {
     background-color: var(--color-red-200);
   }
-  .bg-white {
-    background-color: var(--color-white);
-  }
-  .p-1\.5 {
-    padding: calc(var(--spacing) * 1.5);
-  }
-  .p-2 {
-    padding: calc(var(--spacing) * 2);
-  }
-  .px-1\.5 {
-    padding-inline: calc(var(--spacing) * 1.5);
-  }
-  .py-1\.5 {
-    padding-block: calc(var(--spacing) * 1.5);
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
   }
   .py-2 {
     padding-block: calc(var(--spacing) * 2);
   }
-  .text-center {
-    text-align: center;
-  }
-  .text-right {
-    text-align: right;
+  .py-4 {
+    padding-block: calc(var(--spacing) * 4);
   }
   .text-3xl {
     font-size: var(--text-3xl);
     line-height: var(--tw-leading, var(--text-3xl--line-height));
   }
-  .text-h5 {
-    font-size: var(--text-h5);
-  }
   .font-bold {
     --tw-font-weight: var(--font-weight-bold);
     font-weight: var(--font-weight-bold);
   }
-  .font-semibold {
-    --tw-font-weight: var(--font-weight-semibold);
-    font-weight: var(--font-weight-semibold);
-  }
   .text-blue {
     color: var(--color-blue);
-  }
-  .text-dark-grey {
-    color: var(--color-dark-grey);
   }
   .text-dark-yellow {
     color: var(--color-dark-yellow);
@@ -320,22 +267,8 @@
   .text-peach {
     color: var(--color-peach);
   }
-  .text-white {
-    color: var(--color-white);
-  }
   .underline {
     text-decoration-line: underline;
-  }
-  .delay-75 {
-    transition-delay: 75ms;
-  }
-  .duration-75 {
-    --tw-duration: 75ms;
-    transition-duration: 75ms;
-  }
-  .duration-155 {
-    --tw-duration: 155ms;
-    transition-duration: 155ms;
   }
   .hover\:bg-blue-200 {
     &:hover {
@@ -344,92 +277,15 @@
       }
     }
   }
-  .hover\:bg-white {
-    &:hover {
-      @media (hover: hover) {
-        background-color: var(--color-white);
-      }
-    }
-  }
-  .hover\:text-blue {
-    &:hover {
-      @media (hover: hover) {
-        color: var(--color-blue);
-      }
-    }
-  }
-  .hover\:text-blue-400 {
-    &:hover {
-      @media (hover: hover) {
-        color: var(--color-blue-400);
-      }
-    }
-  }
-  .hover\:text-blue-800 {
-    &:hover {
-      @media (hover: hover) {
-        color: var(--color-blue-800);
-      }
-    }
-  }
-  .hover\:text-dark-grey {
-    &:hover {
-      @media (hover: hover) {
-        color: var(--color-dark-grey);
-      }
-    }
-  }
-  .hover\:text-green {
-    &:hover {
-      @media (hover: hover) {
-        color: var(--color-green);
-      }
-    }
-  }
-  .hover\:text-grey {
-    &:hover {
-      @media (hover: hover) {
-        color: var(--color-grey);
-      }
-    }
-  }
-  .hover\:no-underline {
-    &:hover {
-      @media (hover: hover) {
-        text-decoration-line: none;
-      }
-    }
-  }
-  .sm\:w-\[610px\] {
-    @media (width >= 40rem) {
-      width: 610px;
-    }
-  }
-  .sm\:w-\[800px\] {
-    @media (width >= 40rem) {
-      width: 800px;
-    }
-  }
-}
-@property --tw-border-style {
-  syntax: "*";
-  inherits: false;
-  initial-value: solid;
 }
 @property --tw-font-weight {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-duration {
   syntax: "*";
   inherits: false;
 }
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
-      --tw-border-style: solid;
       --tw-font-weight: initial;
-      --tw-duration: initial;
     }
   }
 }
