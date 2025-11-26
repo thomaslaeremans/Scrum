@@ -14,8 +14,8 @@
     </nav>
 
     <!-- Grid layout -->
-    <div class="container mx-auto px-4 sm:px-6 lg:px-6 overflow-hidden">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start overflow-hidden">
+    <div class="container mx-auto px-2 sm:px-2 lg:px-0">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
 
             <!-- Overlay (alleen mobiel/tablet) -->
             <div id="overlay"
@@ -31,14 +31,14 @@
             </aside>
 
             <!-- Product sectie -->
-            <section class="col-span-1 lg:col-span-9 pb-4 w-full max-w-full">
+            <section class="col-span-1 lg:col-span-9 pb-2 w-full max-w-full">
                 <button onclick="toggleSidebar()"
-                    class="block lg:hidden w-full border border-blue text-blue py-2 rounded hover:bg-blue-700 transition">
+                    class="block lg:hidden w-full border border-blue mb-2 text-blue py-2 rounded hover:bg-blue-700 transition">
                     Filter 2951 resultaten
                 </button>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                     <?php foreach ($productList as $product): ?>
-                        <?php require_once 'App/Views/components/productCard.php'; ?>
+                        <?php require 'App/Views/components/productCard.php'; ?>
                     <?php endforeach; ?>
                 </div>
             </section>
