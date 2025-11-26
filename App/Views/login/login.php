@@ -8,13 +8,14 @@
 
 <body class="bg-light-grey">
     <div class="prularia h-[100vh] flex items-center ">
-        <div class="login-card my-auto mx-auto w-full p-2 sm:w-[610px]">
-            <div class="form-container flex items-center bg-white rounded-xl justify-center flex-col p-2 gap-2 w-full">
-                <h1 class="text-h5 font-semibold">Aanmelden</h1>
+        <div
+            class="login-card mx-2 p-2 my-auto sm:mx-auto w-full sm:p-5 bg-white rounded-xl sm:w-[610px] md:w-[700px] ">
+            <div class="form-container flex items-center  justify-center flex-col gap-2 w-full">
+                <h1 class="text-h5 font-semibold w-full text-start">Aanmelden</h1>
 
                 <!-- ERROR BLOCK -->
                 <?php if (!empty($error)): ?>
-                    <p class="error text-red-500">
+                    <p class="error text-red-500 text-center">
                         <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?>
                     </p>
                 <?php endif; ?>
