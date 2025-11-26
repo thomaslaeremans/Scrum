@@ -6,49 +6,61 @@
     <title><?= $title; ?></title>
 </head>
 
-<body>
+<body class="overflow-x-hidden">
     <nav>
         <ul>
             <?php require_once 'App/Views/components/navBarItems.php'; ?>
         </ul>
     </nav>
-    <h1 class="text-3xl font-bold underline text-light-blue"> Hello world! </h1>
-    <h1 class="text-3xl font-bold underline text-blue"> Hello world! </h1>
-    <h1 class="text-3xl font-bold underline text-peach"> Hello world! </h1>
-    <h1 class="text-3xl font-bold underline text-light-peach"> Hello world! </h1>
-    <h1 class="text-3xl font-bold underline text-light-yellow"> Hello world! </h1>
-    <h1 class="text-3xl font-bold underline text-dark-yellow"> Hello world! </h1>
-    <h1 class="text-3xl font-bold underline text-green"> Hello world! </h1>
-    <h1 class="text-3xl font-bold underline text-light-green"> Hello world! </h1>
-<<<<<<< HEAD
+
     <!-- Grid layout -->
-    <div class="container mx-auto px-4">
-        <div class="grid grid-cols-12 gap-6">
-            <!-- Filters sectie -->
-            <aside class="hidden lg:block lg:col-span-3 shadow-md">
+    <div class="container mx-auto overflow-hidden sm:px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start overflow-hidden">
+
+            <!-- Overlay (alleen mobiel/tablet) -->
+            <div id="overlay"
+                class="fixed inset-0 bg-black/50 hidden lg:hidden z-40 transition-opacity duration-300 ease-in-out"
+                onclick="toggleSidebar()"></div>
+
+            <!-- Sidebar -->
+            <aside id="sidebar"
+                class="fixed top-0 left-0 h-screen w-64 bg-white shadow-md transform -translate-x-full
+                  transition-transform duration-300 ease-in-out overflow-y-auto z-50
+                  lg:relative lg:translate-x-0 lg:w-auto lg:col-span-3">
                 <?php require_once 'App/Views/components/filterSidebar.php'; ?>
             </aside>
 
-            <!-- Product kaartjes sectie -->
-            <section class="col-span-12 md:col-span-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                placeholder kaartjes
+            <!-- Product sectie -->
+            <section class="col-span-1 lg:col-span-9 pb-4 w-full max-w-full">
+                <button onclick="toggleSidebar()"
+                    class="block lg:hidden w-full border border-blue text-blue py-2 rounded hover:bg-blue-700 transition">
+                    Filter 2951 resultaten
+                </button>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+                    placeholder kaartjes
+                </div>
             </section>
+
         </div>
     </div>
 
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+            const isOpen = !sidebar.classList.contains('-translate-x-full');
 
-
-=======
-    <div class="bg-red-200">
-        <div class="bg-red-200 py-2 block mt-5">
-            Content hier
-        </div>
-
-        <a class="button-primary bg-red-200 border-blue-200 hover:bg-blue-200 "></a>
-
-    </div>
-
->>>>>>> Development
+            if (isOpen) {
+                // Sluiten
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            } else {
+                // Openen
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            }
+        }
+    </script>
 </body>
 
 </html>
