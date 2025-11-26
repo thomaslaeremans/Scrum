@@ -14,7 +14,7 @@
     </nav>
 
     <!-- Grid layout -->
-    <div class="container mx-auto overflow-hidden sm:px-4">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-6 overflow-hidden">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start overflow-hidden">
 
             <!-- Overlay (alleen mobiel/tablet) -->
@@ -24,9 +24,9 @@
 
             <!-- Sidebar -->
             <aside id="sidebar"
-                class="fixed top-0 left-0 h-screen w-64 bg-white shadow-md transform -translate-x-full
-                  transition-transform duration-300 ease-in-out overflow-y-auto z-50
-                  lg:relative lg:translate-x-0 lg:w-auto lg:col-span-3">
+                class="fixed top-0 left-0 h-screen w-full sm:w-48 bg-white shadow-md transform -translate-x-full
+              transition-transform duration-300 ease-in-out overflow-y-auto z-50
+              lg:relative lg:translate-x-0 lg:w-auto lg:col-span-3">
                 <?php require_once 'App/Views/components/filterSidebar.php'; ?>
             </aside>
 
