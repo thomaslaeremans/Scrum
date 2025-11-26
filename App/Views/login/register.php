@@ -27,16 +27,52 @@
                             </label>
                         </div>
                     </div><!-- /.choise-section -->
-                    <div class="form-group w-full">
-                        <input type="text" name="email"
-                            class="form-control px-1.5 py-1.5 border-2 border-grey rounded-lg w-full"
-                            placeholder="E-mailadres">
-                    </div><!-- form-group -->
+
 
                     <div class="form-group mt-1 w-full">
                         <input type="password" name="password"
                             class="form-control px-1.5 py-1.5 border-2 border-grey rounded-lg w-full"
+                            placeholder="Naam">
+                    </div><!-- form-group -->
+                    <div class="form-group mt-1 w-full">
+                        <input type="password" name="password"
+                            class="form-control px-1.5 py-1.5 border-2 border-grey rounded-lg w-full"
+                            placeholder="Voornaam">
+                    </div><!-- form-group -->
+                    <div class="form-group mt-1 w-full">
+                        <input type="password" name="password"
+                            class="form-control px-1.5 py-1.5 border-2 border-grey rounded-lg w-full"
+                            placeholder="Straatnaam">
+                    </div><!-- form-group -->
+                    <div class="form-group mt-1 w-full">
+                        <input type="password" name="password"
+                            class="form-control px-1.5 py-1.5 border-2 border-grey rounded-lg w-full"
+                            placeholder="Huisnummer">
+                    </div><!-- form-group -->
+                    <div class="form-group mt-1 w-full">
+                        <input type="password" name="password"
+                            class="form-control px-1.5 py-1.5 border-2 border-grey rounded-lg w-full"
+                            placeholder="Postcode">
+                    </div><!-- form-group -->
+                    <div class="form-group mt-1 w-full">
+                        <input type="password" name="password"
+                            class="form-control px-1.5 py-1.5 border-2 border-grey rounded-lg w-full"
+                            placeholder="Gemeente">
+                    </div><!-- form-group -->
+                    <div class="form-group mt-1 w-full">
+                        <input type="password" name="password"
+                            class="form-control px-1.5 py-1.5 border-2 border-grey rounded-lg w-full"
+                            placeholder="Email">
+                    </div><!-- form-group -->
+                    <div class="form-group mt-1 w-full">
+                        <input type="password" name="password"
+                            class="form-control px-1.5 py-1.5 border-2 border-grey rounded-lg w-full"
                             placeholder="Wachtwoord">
+                    </div><!-- form-group -->
+                    <div class="form-group mt-1 w-full">
+                        <input type="password" name="password"
+                            class="form-control px-1.5 py-1.5 border-2 border-grey rounded-lg w-full"
+                            placeholder="Herhaal wachtwoord">
                     </div><!-- form-group -->
 
                     <div class="forget-password w-full mt-1 text-center sm:text-left">
