@@ -2,7 +2,7 @@
 
 require_once './App/Data/AbstractDataHandler.php';
 
-class TestConnection extends \Data\AbstractDataHandler
+class TestConnection extends App\Data\AbstractDataHandler
 {
     public function test()
     {
