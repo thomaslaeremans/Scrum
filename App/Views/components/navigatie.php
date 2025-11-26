@@ -1,10 +1,11 @@
 
 <!-- Main header/Navigation -->      
 <nav class="bg-[#ABD7A8] shadow sticky top-0 z-50">
-    <div class="container mx-auto px-4 py-3">
+    <div class="w-full mx-0 px-0">
+        
 
         <!-- Mobile View  -->
-        <div class="md:hidden">
+        <div class="md:hidden px-2 py-2">
             <div class="flex justify-between items-center mb-2">
                 <a href="homeController.php" title="Prularia">
                     <img src="public/img/logo_prularia_transparant.png" alt="Prularia-logo" class="h-5">
@@ -54,8 +55,9 @@
         </div>
 
         <!-- Tablet View  -->
-        <div class="hidden md:flex lg:hidden md:flex-col"> 
-            <div class="flex justify-between items-center mb-2">
+       
+        <div class="hidden md:flex lg:hidden md:flex-col px-2 py-3" > 
+            <div class="flex justify-between items-center mb-2 ">
                 <a href="homeController.php" title="Prularia">
                     <img src="public/img/logo_prularia_transparant.png" alt="Prularia Logo" class="h-7">
                 </a>
@@ -89,7 +91,7 @@
 
           
             <div class="flex items-center justify-between">
-                <div class="hidden md:flex flex-1 mx-2 max-w-2xl">
+                <div class="hidden md:flex w-34 flex-1 mx-2">
                     <div class="relative w-full">
                         <input type="text" placeholder="Waar ben je naar op zoek?" 
                                class="w-full bg-white rounded-lg px-4 py-2 pl-4 pr-4 text-md focus:outline-none shadow-sm">
@@ -113,16 +115,17 @@
                 </div>
             </div>
         </div>
+     
 
         <!-- Desktop view -->
-        <div class="hidden lg:flex lg:justify-between lg:items-center">
+        <div class="hidden lg:flex lg:justify-between lg:items-center px-6 py-5">
             <div class="flex items-center">
                 <a href="homeController.php" title="Prularia" class="mr-8">
                     <img src="public/img/logo_prularia_transparant.png" alt="Prularia Logo" class="h-7">
                 </a>
             </div>
 
-            <div class="flex-1 max-w-lg mx-5">
+            <div class="w-34 flex-1 mx-5">
                 <div class="relative w-full">
                     <input type="text" placeholder="Waar ben je naar op zoek?" 
                            class="w-full bg-white rounded-lg px-4 py-2 pl-5 pr-5 text-lg focus:outline-none shadow-sm">
