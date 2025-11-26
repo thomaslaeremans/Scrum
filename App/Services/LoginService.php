@@ -46,7 +46,7 @@ class LoginService
             // Hashed password → verify
             if (!password_verify($inputPassword, $storedPassword)) {
                 throw new LoginException(
-                    'Wrong username and/or password',
+                    'Verkeerde inloggegevens',
                     LoginException::INVALID_CREDENTIALS
                 );
             }
@@ -54,7 +54,7 @@ class LoginService
             // Plain password → compare directly
             if ($storedPassword !== $inputPassword) {
                 throw new LoginException(
-                    'Wrong username and/or password',
+                    'Verkeerde inloggegevens',
                     LoginException::INVALID_CREDENTIALS
                 );
             }
