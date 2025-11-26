@@ -40,7 +40,9 @@
 
     <!-- Description -->
     <div>
-        <p class="text-grey">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eligendi cupiditate cum obcaecati voluptas nam nostrum consectetur?</p>
+        <p class="text-grey">
+            <?= htmlspecialchars($product->getDescription() ?? 'Geen beschrijving beschikbaar.') ?>
+        </p>
     </div>
 
     <!-- Stock & price-->
