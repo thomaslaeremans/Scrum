@@ -11,10 +11,10 @@
         Content hier
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-5">
-    <?php if (!empty($products)): ?>
-        <?php foreach ($products as $product): ?>
-            <?php require_once 'App/Views/components/productCard.php' ?>
-        <?php endforeach; ?>
+        <?php if (!empty($productList)): ?>
+            <?php foreach ($productList as $product): ?>
+                <?php require_once 'App/Views/components/productCard.php' ?>
+            <?php endforeach; ?>
         <?php else: ?>
             <p>Er zijn momenteel geen producten beschikbaar.</p>
         <?php endif; ?>
