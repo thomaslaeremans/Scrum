@@ -36,8 +36,10 @@
                     class="block lg:hidden w-full border border-blue text-blue py-2 rounded hover:bg-blue-700 transition">
                     Filter 2951 resultaten
                 </button>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
-                    placeholder kaartjes
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <?php foreach ($productList as $product): ?>
+                        <?php require_once 'App/Views/components/productCard.php'; ?>
+                    <?php endforeach; ?>
                 </div>
             </section>
 
