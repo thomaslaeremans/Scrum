@@ -14,7 +14,7 @@
     </nav>
 
     <!-- Grid layout -->
-    <div class="container mx-auto px-2 sm:px-2 lg:px-0">
+    <div class="container mx-auto px-2 sm:px-6 lg:px-0">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
 
             <!-- Overlay (alleen mobiel/tablet) -->
@@ -24,9 +24,9 @@
 
             <!-- Sidebar -->
             <aside id="sidebar"
-                class="fixed top-0 left-0 h-screen w-full sm:w-48 bg-white shadow-md transform -translate-x-full
-              transition-transform duration-300 ease-in-out overflow-y-auto z-50
-              lg:relative lg:translate-x-0 lg:w-auto lg:col-span-3">
+                class="fixed top-0 left-0 h-screen w-full sm:w-48 bg-white shadow-md no-transition transform -translate-x-full
+    transition-transform duration-300 ease-in-out overflow-y-auto z-50
+    lg:relative lg:translate-x-0 lg:w-auto lg:col-span-3 lg:h-auto">
                 <?php require_once 'App/Views/components/filterSidebar.php'; ?>
             </aside>
 
@@ -34,7 +34,7 @@
             <section class="col-span-1 lg:col-span-9 pb-2 w-full max-w-full">
                 <button onclick="toggleSidebar()"
                     class="block lg:hidden w-full border border-blue mb-2 text-blue py-2 rounded hover:bg-blue-700 transition">
-                    Filter 2951 resultaten
+                    Filter resultaten
                 </button>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                     <?php foreach ($productList as $product): ?>
@@ -46,23 +46,7 @@
         </div>
     </div>
 
-    <script>
-        function toggleSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('overlay');
-            const isOpen = !sidebar.classList.contains('-translate-x-full');
 
-            if (isOpen) {
-                // Sluiten
-                sidebar.classList.add('-translate-x-full');
-                overlay.classList.add('hidden');
-            } else {
-                // Openen
-                sidebar.classList.remove('-translate-x-full');
-                overlay.classList.remove('hidden');
-            }
-        }
-    </script>
 </body>
 
 </html>

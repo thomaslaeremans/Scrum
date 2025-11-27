@@ -8,8 +8,8 @@
 
     <!--Title & heart icon-->
     <div class="flex justify-between mt-2 gap-1">
-        <h2 class="text-lg font-bold">
-            <?= htmlspecialchars($product->getName()) ?>
+        <h2 class="text-lg font-medium">
+            <?= ucfirst(htmlspecialchars($product->getName())) ?>
         </h2>
         <!-- No priority !!!
                 <div class="bg-white rounded-full shadow-lg w-6 h-4 flex items-center justify-center"> <a href="#"><img src="public/img/heart.png" alt="Heart icon" class="w-2"></a>
@@ -58,7 +58,7 @@
     <!-- Form POST -> choose amount + add to cart  -->
     <form action="#" method="post" class="flex justify-between items-center gap-1">
         <input type="hidden" name="productId" value="<?= (int) $product->getProductId() ?>">
-        <input type="number" name="productAmount" value="1" min="1" class="border border-gray-300 rounded-lg w-9 h-4 sm:w-8 lg:w-6 p-1">
+        <input type="number" name="productAmount" value="1" min="1" class="border border-gray-300 rounded-lg w-6 h-4 sm:w-6 lg:w-6 p-1">
         <button type="submit" class="bg-green text-white rounded font-regular p-1 text-sm w-full">Toevoegen aan winkelmand</button>
     </form>
 </div>

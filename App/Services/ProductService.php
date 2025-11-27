@@ -19,4 +19,9 @@ class ProductService
     {
         return $this->productDao->getAllProducts();
     }
+
+    public function getByCategory(array $categoryIds): array
+    {
+        return $this->productDao->fetchByCategory($categoryIds);
+    }
 }

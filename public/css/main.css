@@ -9,3 +9,7 @@ nav ul li {
     list-style-type: none;
     padding: .5em 1em;
 }
+/* Voorkom inschuiven bij eerste render */
+.no-transition {
+  transition: none !important;
+}

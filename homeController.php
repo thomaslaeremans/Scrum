@@ -11,9 +11,20 @@ use App\Services\CategoryService;
 $productService = new ProductService();
 $categoryService = new CategoryService();
 
-// 2. Data ophalen voor view
-$productList = $productService->getAllProducts();
+// 2. categorieën ophalen uit GET (checkboxen)
+$categoryIds = $_GET['category'] ?? [];
+
+//zorg dat het altijd een array is
+if (!is_array($categoryIds)) {
+    $categoryIds = [$categoryIds];
+}
+// 3. producten ophalen
+$productList = !empty($categoryIds)
+    ? $productService->getByCategory(array_map('intval', $categoryIds))
+    : $productService->getAllProducts();
+// 4. Categorieboom ophalen
 $categoryTree = $categoryService->getCategoryTreeWithCounters();
+
 
 
 require_once 'bootstrap.php';
