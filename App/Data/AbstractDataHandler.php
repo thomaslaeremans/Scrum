@@ -9,7 +9,7 @@ use PDO;
 
 abstract class AbstractDataHandler
 {
-    private const DB_DNS = "mysql:host=localhost;port=3306;dbname=prulariacom;charset=utf8";
+    private const DB_DNS = "mysql:host=localhost;port=3307;dbname=prulariacom;charset=utf8";
     private const DB_USERNAME = "PHPgebruiker";
     private const DB_PASSWORD = "PaswoordPHPScrum2020";
 
