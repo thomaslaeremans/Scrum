@@ -11,7 +11,7 @@ class TestConnection extends App\Data\AbstractDataHandler
             echo "Connected successfully.\n";
 
             // Test a simple query
-            $stmt = $this->pdo->query("SELECT 1");
+            $stmt = $this->pdo->query("select straat from adressen where actief = 1");
             $result = $stmt->fetchColumn();
 
             echo "Test query result: {$result}\n";

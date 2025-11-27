@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 
+
 <head>
+    <?php include_once 'App/Views/components/head.php'; ?>
     <?php include_once 'App/Views/components/head.php'; ?>
     <title><?= $title; ?></title>
 </head>
@@ -56,5 +58,6 @@
 
     <?php require_once 'App/Views/components/footer.php'; ?>
 </body>
+
 
 </html>

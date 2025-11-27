@@ -7,7 +7,7 @@ namespace App\Data;
 
 use PDO;
 
-abstract class AbstractDataHandler
+class AbstractDataHandler
 {
     private const DB_DNS = "mysql:host=localhost;port=3306;dbname=prulariacom;charset=utf8";
     private const DB_USERNAME = "PHPgebruiker";
@@ -22,5 +22,10 @@ abstract class AbstractDataHandler
             self::DB_USERNAME,
             self::DB_PASSWORD
         );
+    }
+    protected function disconnect(): void
+    {
+        // Closing a PDO connection is simply setting the variable to null
+        $this->pdo = null;
     }
 }
