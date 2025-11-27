@@ -7,11 +7,8 @@
 </head>
 
 <body class="overflow-x-hidden">
-    <nav>
-        <ul>
-            <?php require_once 'App/Views/components/navBarItems.php'; ?>
-        </ul>
-    </nav>
+    <?php require_once 'App/Views/components/navigatie.php'; ?>
+
 
     <!-- Grid layout -->
     <div class="container mx-auto px-2 sm:px-6 lg:px-0">
@@ -47,6 +44,15 @@
     </div>
 
 
+
+
+
+
+
+
+
+
+    <?php require_once 'App/Views/components/footer.php'; ?>
 </body>
 
 </html>
