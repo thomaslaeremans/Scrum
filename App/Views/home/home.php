@@ -1,15 +1,52 @@
-<h1 class="text-3xl font-bold underline text-light-blue"> Hello world! </h1>
-<h1 class="text-3xl font-bold underline text-blue"> Hello world! </h1>
-<h1 class="text-3xl font-bold underline text-peach"> Hello world! </h1>
-<h1 class="text-3xl font-bold underline text-light-peach"> Hello world! </h1>
-<h1 class="text-3xl font-bold underline text-light-yellow"> Hello world! </h1>
-<h1 class="text-3xl font-bold underline text-dark-yellow"> Hello world! </h1>
-<h1 class="text-3xl font-bold underline text-green"> Hello world! </h1>
-<h1 class="text-3xl font-bold underline text-light-green"> Hello world! </h1>
-<div class="bg-red-200">
-    <div class="bg-red-200 py-2 block mt-5">
-        Content hier
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <?php include_once 'App/Views/components/head.php'; ?>
+    <title><?= $title; ?></title>
+</head>
+
+<body class="overflow-x-hidden">
+    <nav>
+        <ul>
+            <?php require_once 'App/Views/components/navBarItems.php'; ?>
+        </ul>
+    </nav>
+
+    <!-- Grid layout -->
+    <div class="container mx-auto px-2 sm:px-6 lg:px-0">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+            <!-- Overlay (alleen mobiel/tablet) -->
+            <div id="overlay"
+                class="fixed inset-0 bg-black/50 hidden lg:hidden z-40 transition-opacity duration-300 ease-in-out"
+                onclick="toggleSidebar()"></div>
+
+            <!-- Sidebar -->
+            <aside id="sidebar"
+                class="fixed top-0 left-0 h-screen w-full sm:w-48 bg-white shadow-md no-transition transform -translate-x-full
+    transition-transform duration-300 ease-in-out overflow-y-auto z-50
+    lg:relative lg:translate-x-0 lg:w-auto lg:col-span-3 lg:h-auto">
+                <?php require_once 'App/Views/components/filterSidebar.php'; ?>
+            </aside>
+
+            <!-- Product sectie -->
+            <section class="col-span-1 lg:col-span-9 pb-2 w-full max-w-full">
+                <button onclick="toggleSidebar()"
+                    class="block lg:hidden w-full border border-blue mb-2 text-blue py-2 rounded hover:bg-blue-700 transition">
+                    Filter resultaten
+                </button>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                    <?php foreach ($productList as $product): ?>
+                        <?php require 'App/Views/components/productCard.php'; ?>
+                    <?php endforeach; ?>
+                </div>
+            </section>
+
+        </div>
     </div>
 
-    <a class="button-primary bg-red-200 border-blue-200 hover:bg-blue-200 "></a>
-</div>
+
+</body>
+
+</html>

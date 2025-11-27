@@ -3,6 +3,7 @@
 
 @theme {
   --color-light-blue: #B7E0F3;
+  --color-light-blue: #B7E0F3;
   --color-blue: #3399CC;
 
   --color-light-peach: #FBE3D6;
@@ -31,5 +32,4 @@
   --text-h5: 24px;
   --text-h6: 20px;
 }
-
 

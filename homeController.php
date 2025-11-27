@@ -5,18 +5,27 @@ declare(strict_types=1);
 require __DIR__ . '/vendor/autoload.php';
 
 use App\Services\ProductService;
+use App\Services\CategoryService;
 
 // 1. services initialiseren
 $productService = new ProductService();
+$categoryService = new CategoryService();
 
-// 2. Data ophalen voor view
-$productList = $productService->getAllProducts();
+// 2. categorieën ophalen uit GET (checkboxen)
+$categoryIds = $_GET['category'] ?? [];
 
-/* 3. Debug output
-echo "<pre>";
-print_r($productList);
-echo "</pre>";
-*/
+//zorg dat het altijd een array is
+if (!is_array($categoryIds)) {
+    $categoryIds = [$categoryIds];
+}
+// 3. producten ophalen
+$productList = !empty($categoryIds)
+    ? $productService->getByCategory(array_map('intval', $categoryIds))
+    : $productService->getAllProducts();
+// 4. Categorieboom ophalen
+$categoryTree = $categoryService->getCategoryTreeWithCounters();
+
+
 
 require_once 'bootstrap.php';
 
@@ -24,3 +33,4 @@ $title = 'Home';
 $view = 'App/Views/home/home.php';
 
 include_once 'App/Views/layout/main.php';
+include_once 'App/Views/home/home.php';
