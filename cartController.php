@@ -8,18 +8,17 @@ require __DIR__ . '/vendor/autoload.php';
 
 use App\Services\CartService;
 
-class CartController
-{
+$cartService = new CartService();
 
-    private CartService $cartService;
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    public function __construct()
-    {
-        $this->cartService = new CartService();
-    }
+    $id = (int) $_POST['productId'];
+    $amount = (int)$_POST['productAmount'];
 
-    public function index()
-    {
-        $cartDetails = $this->cartService->getCartDetails();
-    }
+    $cartService->addProduct($id, $amount);
+
+    header("location: cart_test.php");
+    exit;
 }
+
+//$cartDetails = $cartService->getCardDetails(); toon winkelmand

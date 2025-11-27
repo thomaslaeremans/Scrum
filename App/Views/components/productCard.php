@@ -56,7 +56,7 @@
     </div>
 
     <!-- Form POST -> choose amount + add to cart  -->
-    <form action="#" method="post" class="flex justify-between items-center gap-1">
+    <form action="cartController.php" method="post" class="flex justify-between items-center gap-1">
         <input type="hidden" name="productId" value="<?= (int) $product->getProductId() ?>">
         <input type="number" name="productAmount" value="1" min="1" class="border border-gray-300 rounded-lg w-6 h-4 sm:w-6 lg:w-6 p-1">
         <button type="submit" class="bg-green text-white rounded font-regular p-1 text-sm w-full">Toevoegen aan winkelmand</button>
