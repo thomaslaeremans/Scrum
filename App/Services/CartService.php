@@ -53,4 +53,13 @@ class CartService
 
         $_SESSION[$this->sessionCart] = $cart;
     }
+
+    public function getCartDetails(): ?array // View for cart
+    {
+        $cart = $this->getCart();
+        $details = [];
+        $totPrice = 0;
+
+        $product = $this->productService->getById($productId);
+    }
 }

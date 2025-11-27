@@ -17,4 +17,9 @@ class CartController
     {
         $this->cartService = new CartService();
     }
+
+    public function index()
+    {
+        $cartDetails = $this->cartService->getCartDetails();
+    }
 }
