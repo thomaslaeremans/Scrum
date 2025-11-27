@@ -10,15 +10,31 @@ use App\Services\CartService;
 
 $cartService = new CartService();
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
-    $id = (int) $_POST['productId'];
-    $amount = (int)$_POST['productAmount'];
-
-    $cartService->addProduct($id, $amount);
-
-    header("location: cart_test.php");
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header("Location: cart_test.php");
     exit;
 }
 
-//$cartDetails = $cartService->getCardDetails(); toon winkelmand
+$action = $_POST['action'];
+
+$id = (int) $_POST['productId'];
+
+$amount = (int)$_POST['productAmount'];
+
+switch ($action) {
+
+    case 'add':
+        $cartService->addProduct($id, $amount);
+        break;
+
+    case 'remove':
+        $cartService->removeProduct($id);
+        break;
+
+    case 'update':
+        $cartService->updateAmount($id, $amount);
+        break;
+}
+
+header("Location: cart_test.php");
+exit;

@@ -57,9 +57,29 @@ class CartService
     public function getCartDetails(): ?array // View for cart
     {
         $cart = $this->getCart();
-        $details = [];
-        $totPrice = 0;
+        $details = []; //product lijn gegevens
+        $tot = 0; // tot bedrag wunkelmand
 
-        $product = $this->productService->getById($productId);
+        foreach ($cart as $productId => $amount) {
+            $product = $this->productService->getById($productId);
+
+            $subTot = $product->getPrice() * $amount;
+
+            $details[] = [
+                'id' => $product->getProductId(),
+                'image' => 'https://dummyimage.com/250x150',
+                'name' => $product->getName(),
+                'amount' => $amount,
+                'price' => $product->getPrice(),
+                'subTot' => $subTot,
+            ];
+
+            $tot += $subTot;
+        }
+
+        return [
+            'items' => $details,
+            'tot' => $tot
+        ];
     }
 }
