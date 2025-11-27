@@ -19,4 +19,9 @@ class ProductService
     {
         return $this->productDao->getAllProducts();
     }
+
+    public function getById(int $productId): ?int
+    {
+        return $this->productDao->getProductById($productId);
+    }
 }
