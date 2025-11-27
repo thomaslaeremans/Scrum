@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-
+session_start(); // <- dit ontbreekt
 require_once './App/Entities/User.php';
 require_once './App/Services/LoginService.php';
 require_once './App/Services/SessionService.php';
@@ -19,8 +19,8 @@ try {
     header('Location: privatePageController.php');
     exit;
 } catch (LoginException $e) {
-    // Store the error message in session instead of URL
-    SessionService::addError($e->getMessage());
+    // Store the error message under 'error' in the session
+    $_SESSION['error'] = $e->getMessage();
     header('Location: loginController.php');
     exit;
 }
