@@ -1,15 +1,16 @@
 {
-    "name": "thoma/scrum-202511",
-    "autoload": {
-        "psr-4": {
-            "App\\": "App/"
-        }
-    },
-    "authors": [
-        {
-            "name": "thomaslaeremans",
-            "email": "thomaslaeremans@hotmail.com"
-        }
-    ],
-    "require": {}
+  "name": "fatim/scrum-202511",
+  "description": "Scrum project",
+  "autoload": {
+    "psr-4": {
+      "App\\": "App//"
+    }
+  },
+  "authors": [
+    {
+      "name": "Fatima Kilicaslan",
+      "email": "fatima_97_06@hotmail.com"
+    }
+  ],
+  "require": {}
 }
