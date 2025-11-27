@@ -50,7 +50,7 @@
 
             <!-- Tablet View  -->
 
-            <div class="hidden md:flex lg:hidden md:flex-col px-2 py-3">
+            <div class="hidden md:flex lg:hidden md:flex-col py-3">
                 <div class="flex justify-between items-center mb-2 ">
                     <a href="homeController.php" title="Prularia">
                         <img src="public/img/logo_prularia_transparant.png" alt="Prularia Logo" class="h-7">
@@ -106,7 +106,7 @@
 
 
             <!-- Desktop view -->
-            <div class="hidden lg:flex lg:justify-between lg:items-center px-6 py-5">
+            <div class="hidden lg:flex lg:justify-between lg:items-center py-5">
                 <div class="flex items-center">
                     <a href="homeController.php" title="Prularia" class="mr-8">
                         <img src="public/img/logo_prularia_transparant.png" alt="Prularia Logo" class="h-7">

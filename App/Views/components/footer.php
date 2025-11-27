@@ -117,7 +117,7 @@
 
         <!-- Desktop view -->
         <div class="hidden lg:grid lg:grid-cols-[50%_15%_15%_15%] ">
-            <div class="px-6 py-4">
+            <div class="px-0 py-4">
                 <img src="public/img/logo_prularia_transparant.png" alt="Prularia Logo" class="h-7">
 
             </div>
@@ -156,7 +156,7 @@
 
         </div>
         <div
-            class="hidden w-[90%] mx-auto  lg:grid lg:grid-cols-[80%_10%_10%] items-center p-2 border-t border-gray-300">
+            class="hidden w-[100%] mx-auto  lg:grid lg:grid-cols-[80%_10%_10%] items-center p-2 border-t border-gray-300">
             <div class="text-black text-sm">
                 <p>&copy; 2025 Prularia BV. Alle rechten voorbehouden.</p>
             </div>

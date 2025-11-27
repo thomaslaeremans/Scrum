@@ -15,7 +15,7 @@
 
 
     <!-- Grid layout -->
-    <div class="container mx-auto mt-4 mb-4 px-2 sm:px-6 lg:px-0">
+    <div class="container mx-auto mt-4 mb-4 px-2 sm:px-2 lg:px-0 md:px-0">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
 
             <!-- Overlay (alleen mobiel/tablet) -->
@@ -44,6 +44,7 @@
             </section>
 
         </div>
+        <?php require_once 'App/Views/components/footer.php'; ?>
     </div>
 
 
@@ -55,7 +56,6 @@
 
 
 
-    <?php require_once 'App/Views/components/footer.php'; ?>
 </body>
 
 
