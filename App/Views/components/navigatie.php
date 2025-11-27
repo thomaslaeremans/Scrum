@@ -1,5 +1,5 @@
 <!-- Main header/Navigation -->
-<nav class="bg-[#ABD7A8] shadow sticky top-0 z-50">
+<nav class="bg-[#ABD7A8] shadow sticky top-0 z-60 md:z-50 sm:z-50">
     <div class="container mx-auto">
         <div class="w-full mx-0 px-0">
 
@@ -42,7 +42,7 @@
                         <img src="public/img/heart.svg" class="h-3 w-3" alt="Favorites">
                         <img src="public/img/shopping_cart.svg" class="h-3 w-3" alt="Shopping Cart">
                     </div>
-                    <a href="/login" class="bg-green text-white text-sm font-sm px-2 py-1 rounded-lg shadow">
+                    <a href="loginController.php" class="bg-green text-white text-sm font-sm px-2 py-1 rounded-lg shadow">
                         Login
                     </a>
                 </div>
@@ -97,7 +97,7 @@
                             <img src="public/img/shopping_cart.svg" class="h-4 w-4" alt="Shopping Cart">
                         </a>
 
-                        <a href="/login" class="bg-green text-white text-md font-medium px-2 py-1 rounded-lg shadow">
+                        <a href="loginController.php" class="bg-green text-white text-md font-medium px-2 py-1 rounded-lg shadow">
                             Login
                         </a>
                     </div>
@@ -131,7 +131,7 @@
                         <img src="public/img/shopping_cart.svg" class="h-4 w-4" alt="Shopping Cart">
                     </a>
 
-                    <a href="/login" class="bg-green text-white text-lg font-medium px-2 py-1.5 rounded-lg shadow">
+                    <a href="loginController.php" class="bg-green text-white text-lg font-medium px-2 py-1.5 rounded-lg shadow">
                         Login
                     </a>
 

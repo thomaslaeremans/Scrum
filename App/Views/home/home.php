@@ -20,14 +20,13 @@
 
             <!-- Overlay (alleen mobiel/tablet) -->
             <div id="overlay"
-                class="fixed inset-0 bg-black/50 hidden lg:hidden z-40 transition-opacity duration-300 ease-in-out"
+                class="fixed inset-0 bg-black/50 hidden lg:hidden z-50 transition-opacity duration-300 ease-in-out"
                 onclick="toggleSidebar()"></div>
 
             <!-- Sidebar -->
             <aside id="sidebar"
                 class="fixed top-0 left-0 h-screen w-full sm:w-48 bg-white shadow-md no-transition transform -translate-x-full
-    transition-transform duration-300 ease-in-out overflow-y-auto z-50
-    lg:relative lg:translate-x-0 lg:w-auto lg:col-span-3 lg:h-auto">
+  transition-transform duration-300 ease-in-out overflow-y-auto z-50 lg:relative lg:translate-x-0 lg:w-auto lg:col-span-3 lg:h-auto lg:z-10">
                 <?php require_once 'App/Views/components/filterSidebar.php'; ?>
             </aside>
 
