@@ -5,6 +5,7 @@ declare(strict_types=1);
 session_start();
 
 require __DIR__ . '/vendor/autoload.php';
+use App\Services\SessionService;
 
 use App\Services\CartService;
 
@@ -13,6 +14,9 @@ $cart = $cartService->getCartDetails();
 
 $cartItems = $cart['items'];
 $cartTotal = $cart['tot'];
+//5. user ophalen als die bestaat
+$user = SessionService::getUser();
+$username = $user ? $user->getName() : null;
 
 // Page title
 $title = 'Log In';

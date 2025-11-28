@@ -40,7 +40,8 @@
                 <div class="flex justify-between items-center mb-1">
                     <div class="flex items-center space-x-3">
                         <img src="public/img/heart.svg" class="h-3 w-3" alt="Favorites">
-                        <img src="public/img/shopping_cart.svg" class="h-3 w-3" alt="Shopping Cart">
+                        <a href="shoppingCardController.php" class="text-white border-r border-white pr-4">
+                            <img src="public/img/shopping_cart.svg" class="h-3 w-3" alt="Shopping Cart"></a>
                     </div>
 
                     <?php if ($username): ?>
@@ -102,7 +103,7 @@
                             <img src="public/img/heart.svg" class="h-4 w-4" alt="Favorites">
                         </a>
 
-                        <a href="#" class="text-white ">
+                        <a href="shoppingCardController.php" class="text-white ">
                             <img src="public/img/shopping_cart.svg" class="h-4 w-4" alt="Shopping Cart">
                         </a>
 
@@ -146,7 +147,7 @@
                         <img src="public/img/heart.svg" class="h-4 w-4" alt="Favorites">
                     </a>
 
-                    <a href="#" class="text-white border-r border-white pr-4">
+                    <a href="shoppingCardController.php" class="text-white border-r border-white pr-4">
                         <img src="public/img/shopping_cart.svg" class="h-4 w-4" alt="Shopping Cart">
                     </a>
 
