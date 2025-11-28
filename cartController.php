@@ -11,7 +11,7 @@ use App\Services\CartService;
 $cartService = new CartService();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header("Location: cart_test.php");
+    header("Location: shoppingCardController.php");
     exit;
 }
 
@@ -36,5 +36,5 @@ switch ($action) {
         break;
 }
 
-header("Location: cart_test.php");
+header("Location: homeController.php");
 exit;
