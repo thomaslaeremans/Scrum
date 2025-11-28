@@ -5,6 +5,7 @@
   <?php include_once 'App/Views/components/head.php'; ?>
   <title><?= $title; ?></title>
 </head>
+<?php include_once 'App/Views/components/navigatie.php'; ?>
 
 <body class="">
   <?php include_once "App/Views/components/navigatie.php"; ?>
@@ -60,7 +61,8 @@
             </div><!-- /.amount -->
             <p class="text-xl sm:hidden">29,95€</p>
 
-            <button class="w-full h-4 bg-black rounded-lg"></button>
+            <button
+              class="w-full h-4 bg-red-700 rounded-lg text-white font-semibold border-2 border-red-700 hover:text-red-700 hover:bg-white">Verwijder</button>
           </div><!-- /.product-shopping-card -->
 
         <?php endforeach; ?>
@@ -77,13 +79,20 @@
     </div><!-- /.shopping-card-section -->
   </div><!-- /.bg-white -->
 
-  <div class="bg-white p-2">
-    <div class="shopping-card-section mt-4 p-2 rounded-xl shadow-[0_4px_10px_0_rgba(0,0,0,0.10)] flex flex-col gap-2">
+  <div class="bg-white p-2 md:p-0 md:w-[40%]">
+    <div class="shopping-card-section p-2 rounded-xl shadow-[0_4px_10px_0_rgba(0,0,0,0.10)] flex flex-col gap-2">
       <h1 class="font-semibold text-h3">Samenvatting</h1>
       <hr class="border-grey">
+      <div class="subtotal font-extralight text-dark-grey flex justify-between">
+        <span>Subtotaal</span>
+        <span>29,95€</span>
+      </div><!-- /.subtotal -->
+
       <div class="discount font-extralight text-dark-grey flex justify-between">
         <span>Korting</span>
-        <span>29,95€</span>
+        <div class="box flex gap-1">
+          <span>-</span><span>29,95€</span>
+        </div><!-- /.box -->
       </div><!-- /.discount -->
       <div class="shipmentfee font-extralight text-dark-grey flex justify-between">
         <span>Leveringskosten</span>
@@ -99,22 +108,21 @@
       </div><!-- /.total -->
       <hr class="border-grey">
       <div class="discount-section">
-        <h3 class="text-h6">Kortingscode</h3><!-- /.text-h6 -->
-        <form action="loginProcess.php" method="post" class="flex justify-center items-center flex-col w-full">
+        <h3 class="text-h8">Kortingscode</h3><!-- /.text-h6 -->
+        <form action="" method="post" class="flex justify-center items-center flex-col w-full mt-1">
           <div class="form-group w-full">
-            <input type="text" name="email" class="form-control px-1.5 py-1.5 bg-light-grey rounded-lg w-full"
-              placeholder="E-mailadres">
-
-
+            <input type="text" name="couponcode" class="form-control px-1.5 py-1.5 bg-light-grey rounded-lg w-full"
+              placeholder="Vul hier je code in ...">
             <div class="form-group text-right mt-2 w-full">
               <button type="submit"
-                class="btn btn-success w-full text-center p-1.5 bg-white rounded-lg text-blue border-2 border-blue duration-155 cursor-pointer hover:bg-blue hover:text-white">
+                class="btn btn-success w-full text-center p-1 bg-white rounded-lg text-blue border-2 border-blue duration-155 cursor-pointer hover:bg-blue hover:text-white">
                 Valideer je korting
               </button>
             </div><!-- form-group -->
           </div><!-- form-group -->
 
-          <div class="form-group w-full">
+          <div class="form-group w-full mt-2">
+            <hr class="border-grey mb-2">
             <label class="flex  gap-2 cursor-pointer">
               <input type="checkbox" name="terms" class="" required>
               <span class="text-sm leading-tight">
@@ -125,18 +133,26 @@
               </span>
             </label>
 
-            <div class="form-group text-right mt-2 w-full">
-              <button type="submit"
-                class="btn btn-success w-full text-center p-1.5 bg-white rounded-lg text-blue border-2 border-blue duration-155 cursor-pointer hover:bg-blue hover:text-white">
-                Verder naar bestellen
-              </button>
-            </div><!-- form-group -->
+            <button type="submit"
+              class="btn btn-success mt-2 w-full text-center p-1 bg-green rounded-lg text-white border-2 border-green duration-155 cursor-pointer hover:bg-white hover:text-green">
+              Verder naar bestellen
+            </button>
+            <<<<<<< HEAD
+              </div><!-- form-group -->
           </div><!-- /.form-group -->
         </form>
       </div><!-- /.discount-section -->
     </div>
   </div><!-- /.bg-white -->
   <?php include_once "App/Views/components/footer.php"; ?>
+  =======
+  </div><!-- /.form-group -->
+  </form>
+  </div><!-- /.discount-section -->
+  </div>
+  </div><!-- /.bg-white -->
+  </div><!-- /.flex flex-col sm:flex-row -->
+  >>>>>>> winkelmandje-front-end
 </body>
 
 <script>
