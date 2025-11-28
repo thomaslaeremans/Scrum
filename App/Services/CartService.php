@@ -69,9 +69,11 @@ class CartService
                 'id' => $product->getProductId(),
                 'image' => 'https://dummyimage.com/250x150',
                 'name' => $product->getName(),
-                'amount' => $amount,
+                'stock' => $product->getStock(),
                 'price' => $product->getPrice(),
                 'subTot' => $subTot,
+                'amount' => $amount,
+                'ean' => $product->getEan(),
             ];
 
             $tot += $subTot;
