@@ -137,22 +137,19 @@
               class="btn btn-success mt-2 w-full text-center p-1 bg-green rounded-lg text-white border-2 border-green duration-155 cursor-pointer hover:bg-white hover:text-green">
               Verder naar bestellen
             </button>
-            <<<<<<< HEAD
-              </div><!-- form-group -->
-          </div><!-- /.form-group -->
-        </form>
-      </div><!-- /.discount-section -->
-    </div>
+          </div><!-- form-group -->
+      </div><!-- /.form-group -->
+      </form>
+    </div><!-- /.discount-section -->
+  </div>
   </div><!-- /.bg-white -->
   <?php include_once "App/Views/components/footer.php"; ?>
-  =======
   </div><!-- /.form-group -->
   </form>
   </div><!-- /.discount-section -->
   </div>
   </div><!-- /.bg-white -->
   </div><!-- /.flex flex-col sm:flex-row -->
-  >>>>>>> winkelmandje-front-end
 </body>
 
 <script>
