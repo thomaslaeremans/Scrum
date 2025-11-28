@@ -10,7 +10,7 @@
 
     <nav>
         <ul>
-            <?php require_once 'App/Views/components/navBarItems.php'; ?>
+            <?php require_once 'App/Views/components/navigatie.php'; ?>
         </ul>
     </nav>
 
