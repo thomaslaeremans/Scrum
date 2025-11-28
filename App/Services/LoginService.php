@@ -21,7 +21,7 @@ class LoginService
         // User not found
         if ($data === null) {
             throw new LoginException(
-                'Verkeerde inloggegevens.',
+                'Wrong username and/or password',
                 LoginException::INVALID_CREDENTIALS
             );
         }
@@ -30,12 +30,12 @@ class LoginService
         if ((int) $data['disabled'] === 1) {
             SessionService::removeUser();
             throw new LoginException(
-                'Je account is gedeactiveerd. Neem contact op met de supportdienst als je denkt dat dit een vergissing is.',
+                'Your account is disabled. Please contact support if you think this was a mistake.',
                 LoginException::DISABLED_ACCOUNT
             );
         }
 
-        $storedPassword = $data['password'];
+        $storedPassword = $data['wachtwoord'];
         $inputPassword = $formUser->getPassword();
 
         $isHashed = str_starts_with($storedPassword, '$2y$')
@@ -46,7 +46,7 @@ class LoginService
             // Hashed password → verify
             if (!password_verify($inputPassword, $storedPassword)) {
                 throw new LoginException(
-                    'Verkeerde inloggegevens',
+                    'Wrong username and/or password',
                     LoginException::INVALID_CREDENTIALS
                 );
             }
@@ -54,7 +54,7 @@ class LoginService
             // Plain password → compare directly
             if ($storedPassword !== $inputPassword) {
                 throw new LoginException(
-                    'Verkeerde inloggegevens',
+                    'Wrong username and/or password',
                     LoginException::INVALID_CREDENTIALS
                 );
             }
@@ -67,7 +67,7 @@ class LoginService
 
         // Login successful → store user in session
         $user = User::create(
-            $data['email'],
+            $data['gebruikersnaam'],
             $storedPassword,
             (int) $data['id']
         );

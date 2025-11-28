@@ -11,7 +11,7 @@ use App\Services\LoginService;
 use App\SessionService;
 use App\Exceptions\LoginException;
 
-$formUser = User::create($_POST['email'], $_POST['password']);
+$formUser = User::create($_POST['userName'], $_POST['password']);
 $loginService = new LoginService();
 
 try {

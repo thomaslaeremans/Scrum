@@ -4,19 +4,19 @@ namespace App\Entities;
 class User
 {
     private ?int $id;
-    private string $email;
+    private string $name;
     private string $password;
 
-    private function __construct(string $email, string $password, ?int $id)
+    private function __construct(string $name, string $password, ?int $id)
     {
         $this->id = $id;
-        $this->email = $email;
+        $this->name = $name;
         $this->password = $password;
     }
 
-    public static function create(string $email, string $password, ?int $id = null): User
+    public static function create(string $name, string $password, ?int $id = null): User
     {
-        return new User($email, $password, $id);
+        return new User($name, $password, $id);
     }
 
     public function getId(): ?int
@@ -25,7 +25,7 @@ class User
     }
     public function getName(): string
     {
-        return $this->email;
+        return $this->name;
     }
     public function getPassword(): string
     {

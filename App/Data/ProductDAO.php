@@ -57,6 +57,54 @@ class ProductDAO extends AbstractDataHandler
 
     }
 
+    public function getProductById(int $productId): ?Product
+    {
+        $sql = "SELECT 
+        artikelId AS productId,
+        ean AS ean,
+        naam AS name, 
+        beschrijving AS description, 
+        prijs AS price,
+        gewichtInGram AS weightInGrams,
+        bestelpeil AS orderLevel,
+        voorraad AS stock,
+        minimumVoorraad AS minimumStock, 
+        maximumVoorraad AS maximumStock,
+        levertijd AS deliveryTime, 
+        aantalBesteldLeverancier AS numberOrderedSupplier,
+        maxAantalInMagazijnPlaats AS maxNumberInWarehouse,
+        leveranciersId AS supplierId
+        FROM artikelen 
+        WHERE artikelId = :id";
+
+        $this->connectToDB();
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->bindValue(':id', $productId, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!$row) {
+            return null;
+        }
+
+        return new Product(
+            (int) $row['productId'],
+            $row['ean'],
+            $row['name'],
+            $row['description'],
+            (float)$row['price'],
+            (int)$row['weightInGrams'],
+            (int)$row['stock'],
+            (int)$row['minimumStock'],
+            (int)$row['maximumStock'],
+            (int)$row['deliveryTime'],
+            (int)$row['numberOrderedSupplier'],
+            (int)$row['maxNumberInWarehouse'],
+            (int)$row['supplierId']
+        );
+    }
+
     public function fetchByCategory(array $categoryIds): array
     {
         $this->connectToDB();
