@@ -42,7 +42,7 @@
                         <button class="plusBtn font-light">+</button>
                       </div>
                     </div><!-- /.amount -->
-                    <p class="text-xl inline-block"><?= htmlspecialchars($item['price']) ?></p>
+                    <p class="text-xl inline-block">€<?= htmlspecialchars($item['price']) ?></p>
                   </div><!-- /.test -->
                 </div><!-- /.hidden sm:inline-block -->
 
