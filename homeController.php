@@ -6,7 +6,7 @@ require __DIR__ . '/vendor/autoload.php';
 
 use App\Services\ProductService;
 use App\Services\CategoryService;
-
+use App\Services\SessionService;
 // 1. services initialiseren
 $productService = new ProductService();
 $categoryService = new CategoryService();
@@ -24,7 +24,9 @@ $productList = !empty($categoryIds)
     : $productService->getAllProducts();
 // 4. Categorieboom ophalen
 $categoryTree = $categoryService->getCategoryTreeWithCounters();
-
+//5. user ophalen als die bestaat
+$user = SessionService::getUser();
+$username = $user ? $user->getName() : null;
 
 
 require_once 'bootstrap.php';

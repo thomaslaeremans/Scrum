@@ -1,5 +1,5 @@
 <?php
-namespace App;
+namespace App\Services;
 use App\Entities\User;
 require_once __DIR__ . '/../Entities/User.php';
 

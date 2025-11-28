@@ -6,7 +6,7 @@ require_once __DIR__ . '/App/Services/SessionService.php';
 require_once __DIR__ . '/App/Entities/User.php';
 
 use App\Services\SecurityService;
-use App\SessionService;
+use App\Services\SessionService;
 use App\Entities\User;
 
 // Security check

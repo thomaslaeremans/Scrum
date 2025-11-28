@@ -1,17 +1,17 @@
 <?php
 declare(strict_types=1);
-session_start();
 
 use App\Data\RegisterDao;
+
 require_once __DIR__ . '/App/Data/RegisterDao.php';
+session_start();
 
 $errors = $_SESSION['errors'] ?? [];
-unset($_SESSION['errors']); // Clear errors after showing
+$success = $_SESSION['success'] ?? null;
 
-$success = null; // Success only handled on login page
+// Clear session messages
+unset($_SESSION['errors'], $_SESSION['success']);
 
-// --- Haal alle plaatsen op voor dropdown ---
-$plaatsOptions = [];
 try {
     $dao = new RegisterDao();
     $plaatsOptions = $dao->getAllPlaatsen();
@@ -19,5 +19,5 @@ try {
     $errors[] = "Kon plaatsen niet ophalen: " . $e->getMessage();
 }
 
-$title = "Registreren";
+$title = "Registratie";
 require_once __DIR__ . '/App/Views/login/register.php';

@@ -1,6 +1,3 @@
-<?php
-// $title, $errors (array), $success (string) komen van de controller
-?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -23,8 +20,6 @@
                     </ul>
                 </div>
             <?php endif; ?>
-
-        
 
             <div class="form-container flex items-center justify-center flex-col gap-2 w-full">
                 <h1 class="text-h5 font-semibold block w-full text-start">Registreren</h1>
@@ -83,7 +78,6 @@
                             </select>
                         </div>
                     </div>
-
                     <!-- Inloggegevens -->
                     <div class="login-info-section w-full flex flex-col gap-1">
                         <h5 class="text-h6 font-semibold">Inloggegevens</h5>
@@ -121,11 +115,25 @@
                         </label>
                     </div>
 
+                    <!-- Registreren button -->
                     <div class="form-group text-right mt-2 w-full">
                         <button type="submit"
                             class="btn btn-success w-full text-center p-1.5 bg-green rounded-lg text-white border-2 border-green duration-155 cursor-pointer hover:bg-white hover:text-green">
                             Registreren
                         </button>
+                    </div>
+
+                    <!-- Nieuwe knoppen: Terug naar login & Registreren als bedrijf -->
+                    <div class="form-group flex flex-wrap gap-2 mt-2 w-full">
+                        <a href="loginController.php"
+                            class="btn btn-success flex-1 text-center p-1.5 bg-green rounded-lg text-white border-2 border-green duration-155 cursor-pointer hover:bg-white hover:text-green">
+                            Terug naar login
+                        </a>
+
+                        <a href="registerControllerBedrijf.php"
+                            class="btn btn-success flex-1 text-center p-1.5 bg-green rounded-lg text-white border-2 border-green duration-155 cursor-pointer hover:bg-white hover:text-green">
+                            Registreren als bedrijf
+                        </a>
                     </div>
 
                 </form>

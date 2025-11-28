@@ -1,6 +1,3 @@
-<?php
-// $title, $success (string) komen van de controller
-?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -135,11 +132,25 @@
                         </label>
                     </div>
 
+                    <!-- Registreren button -->
                     <div class="form-group text-right mt-2 w-full">
                         <button type="submit"
                             class="btn btn-success w-full text-center p-1.5 bg-green rounded-lg text-white border-2 border-green duration-155 cursor-pointer hover:bg-white hover:text-green">
                             Registreren
                         </button>
+                    </div>
+
+                    <!-- Nieuwe knoppen: Terug naar login & Registreren als particulier -->
+                    <div class="form-group flex flex-wrap gap-2 mt-2 w-full">
+                        <a href="loginController.php"
+                            class="btn btn-success flex-1 text-center p-1.5 bg-green rounded-lg text-white border-2 border-green duration-155 cursor-pointer hover:bg-white hover:text-green">
+                            Terug naar login
+                        </a>
+
+                        <a href="registerController.php"
+                            class="btn btn-success flex-1 text-center p-1.5 bg-green rounded-lg text-white border-2 border-green duration-155 cursor-pointer hover:bg-white hover:text-green">
+                            Registreren als particulier
+                        </a>
                     </div>
 
                 </form>

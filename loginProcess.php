@@ -16,7 +16,7 @@ $loginService = new LoginService();
 
 try {
     $loginService->loginUser($formUser);
-    header('Location: privatePageController.php');
+    header('Location: index.php');
     exit;
 } catch (LoginException $e) {
     // Store the error message under 'error' in the session
