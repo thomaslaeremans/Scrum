@@ -39,7 +39,7 @@ class CartService
         if ($productAmount <= 0) {
             unset($cart[$productId]);
         } else {
-            $cart[$productId] += $productAmount;
+            $cart[$productId] = $productAmount;
         }
 
         $_SESSION[$this->sessionCart] = $cart;
