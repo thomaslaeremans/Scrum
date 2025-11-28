@@ -69,13 +69,20 @@
                                 placeholder="Huisnummer">
                             <input type="text" name="zipcode"
                                 class="form-control px-1.5 py-1.5 border-2 border-grey rounded-lg w-full"
-                                placeholder="Postcode">
+                                placeholder="Bus">
+
                         </div><!-- form-group -->
                         <div class="form-group w-full">
-                            <input type="text" name="city"
-                                class="form-control px-1.5 py-1.5 border-2 border-grey rounded-lg w-full"
-                                placeholder="Gemeente">
-                        </div><!-- form-group -->
+                            <select name="plaatsId"
+                                class="form-control px-1.5 py-1.5 border-2 border-grey rounded-lg w-full">
+                                <option value="">-- Kies Postcode + Plaats --</option>
+                                <?php foreach ($plaatsOptions as $plaats): ?>
+                                    <option value="<?= $plaats['plaatsId'] ?>" <?= (isset($_POST['plaatsId']) && $_POST['plaatsId'] == $plaats['plaatsId']) ? 'selected' : '' ?>>
+                                        <?= htmlspecialchars($plaats['postcode'] . ' - ' . $plaats['plaats']) ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
                     </div><!-- /.address-info-section -->
 
                     <div class="company-info-section w-full flex flex-col gap-1">

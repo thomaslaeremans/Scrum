@@ -9,7 +9,7 @@
 <body>
     <nav>
         <ul>
-            <?php require_once 'App/Views/components/navBarItems.php'; ?>
+            <?php require_once 'App/Views/components/navigatie.php'; ?>
         </ul>
     </nav>
     <h1 class="text-3xl font-bold underline text-light-blue"> Hello world! </h1>
