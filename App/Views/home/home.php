@@ -26,7 +26,7 @@
             <!-- Sidebar -->
             <aside id="sidebar"
                 class="fixed top-0 left-0 h-screen w-full sm:w-48 bg-white shadow-md no-transition transform -translate-x-full
-  transition-transform duration-300 ease-in-out overflow-y-auto z-50 lg:relative lg:translate-x-0 lg:w-auto lg:col-span-3 lg:h-auto lg:z-10">
+  transition-transform duration-300 ease-in-out overflow-y-auto z-50 lg:relative lg:translate-x-0 lg:w-auto lg:col-span-3 lg:h-auto lg:z-10 sm: z-60">
                 <?php require_once 'App/Views/components/filterSidebar.php'; ?>
             </aside>
 
