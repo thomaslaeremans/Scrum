@@ -9,3 +9,15 @@ nav ul li {
     list-style-type: none;
     padding: .5em 1em;
 }
+
+.amountValue::-webkit-inner-spin-button,
+.amountValue::-webkit-outer-spin-button {
+  -webkit-appearance: none !important;
+  margin: 0;
+}
+
+/* Firefox */
+.amountValue {
+  -moz-appearance: textfield !important;
+  appearance: textfield !important;
+}
