@@ -1,11 +1,17 @@
 <!-- Card 1-->
-<div class="w-full bg-white shadow-md rounded-lg p-2">
+<div class="w-full bg-white shadow-md rounded-md p-2">
+    <?php $randomImageId = rand(1, 1000); ?>
 
     <!--Image product-->
     <div class="w-full">
-        <img src="https://dummyimage.com/250x150" alt="Product afbeelding" class="w-full h-auto">
+        <img src="https://picsum.photos/1200/675?random=<?= $randomImageId ?>" srcset="
+            https://picsum.photos/400/250?random=<?= $randomImageId ?> 400w,
+            https://picsum.photos/800/450?random=<?= $randomImageId ?> 800w,
+            https://picsum.photos/1200/675?random=<?= $randomImageId ?> 1200w
+        " sizes="(max-width: 640px) 400px,
+               (max-width: 1024px) 800px,
+               1200px" alt="Product afbeelding" class="w-full h-auto rounded-lg">
     </div>
-
     <!--Title & heart icon-->
     <div class="flex justify-between mt-2 gap-1">
         <h2 class="text-lg font-medium">
