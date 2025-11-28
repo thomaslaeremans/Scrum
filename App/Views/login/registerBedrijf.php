@@ -139,18 +139,17 @@
                             Registreren
                         </button>
                     </div>
+                    <!-- Links: Terug naar login & Registreren als particulier -->
+                    <div class="form-group flex flex-col gap-1 mt-2 w-full text-center">
+                        <p class="text-sm leading-tight text-gray-700">
+                            Heb je al een account?
+                            <a href="loginController.php" class="text-blue hover:underline">Ga terug naar login</a>
+                        </p>
 
-                    <!-- Nieuwe knoppen: Terug naar login & Registreren als particulier -->
-                    <div class="form-group flex flex-wrap gap-2 mt-2 w-full">
-                        <a href="loginController.php"
-                            class="btn btn-success flex-1 text-center p-1.5 bg-green rounded-lg text-white border-2 border-green duration-155 cursor-pointer hover:bg-white hover:text-green">
-                            Terug naar login
-                        </a>
-
-                        <a href="registerController.php"
-                            class="btn btn-success flex-1 text-center p-1.5 bg-green rounded-lg text-white border-2 border-green duration-155 cursor-pointer hover:bg-white hover:text-green">
-                            Registreren als particulier
-                        </a>
+                        <p class="text-sm leading-tight text-gray-700">
+                            Wil je als particulier registreren?
+                            <a href="registerController.php" class="text-blue hover:underline">Klik hier</a>
+                        </p>
                     </div>
 
                 </form>

@@ -153,8 +153,8 @@
                     <?php if ($username): ?>
                         <form action="logoutController.php" method="post">
                             <div class="flex items-center space-x-3">
-                                <span class="text-white text-sm">Ingelogd als
-                                    <strong><?= htmlspecialchars($username); ?></strong></span>
+                                <span class="text-white text-sm">Welkom,<br>
+                                    <strong>Naam</strong></span>
                                 <button type="submit"
                                     class="bg-green text-white text-lg font-medium px-2 py-1.5 rounded-lg shadow">
                                     Logout

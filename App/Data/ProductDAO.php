@@ -41,20 +41,20 @@ class ProductDAO extends AbstractDataHandler
                 $row['ean'],
                 $row['name'],
                 $row['description'],
-                (float)$row['price'],
-                (int)$row['weightInGrams'],
-                (int)$row['stock'],
-                (int)$row['minimumStock'],
-                (int)$row['maximumStock'],
-                (int)$row['deliveryTime'],
-                (int)$row['numberOrderedSupplier'],
-                (int)$row['maxNumberInWarehouse'],
-                (int)$row['supplierId']
+                (float) $row['price'],
+                (int) $row['weightInGrams'],
+                (int) $row['stock'],
+                (int) $row['minimumStock'],
+                (int) $row['maximumStock'],
+                (int) $row['deliveryTime'],
+                (int) $row['numberOrderedSupplier'],
+                (int) $row['maxNumberInWarehouse'],
+                (int) $row['supplierId']
             );
         }
         return $productList;
 
-        $this->disconnect();
+
     }
 
     public function fetchByCategory(array $categoryIds): array
@@ -100,15 +100,15 @@ WHERE ac.categorieId IN ($placeholders)
                 $row['ean'],
                 $row['name'],
                 $row['description'],
-                (float)$row['price'],
-                (int)$row['weightInGrams'],
-                (int)$row['stock'],
-                (int)$row['minimumStock'],
-                (int)$row['maximumStock'],
-                (int)$row['deliveryTime'],
-                (int)$row['numberOrderedSupplier'],
-                (int)$row['maxNumberInWarehouse'],
-                (int)$row['supplierId']
+                (float) $row['price'],
+                (int) $row['weightInGrams'],
+                (int) $row['stock'],
+                (int) $row['minimumStock'],
+                (int) $row['maximumStock'],
+                (int) $row['deliveryTime'],
+                (int) $row['numberOrderedSupplier'],
+                (int) $row['maxNumberInWarehouse'],
+                (int) $row['supplierId']
             );
         }
 
