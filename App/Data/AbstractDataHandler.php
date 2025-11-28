@@ -23,4 +23,9 @@ abstract class AbstractDataHandler
             self::DB_PASSWORD
         );
     }
+    protected function disconnect(): void
+    {
+        // Closing a PDO connection is simply setting the variable to null
+        $this->pdo = null;
+    }
 }

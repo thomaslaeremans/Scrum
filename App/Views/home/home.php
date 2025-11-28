@@ -9,7 +9,7 @@
 <body class="overflow-x-hidden">
     <nav>
         <ul>
-            <?php require_once 'App/Views/components/navBarItems.php'; ?>
+            <?php require_once 'App/Views/components/navigatie.php'; ?>
         </ul>
     </nav>
 
@@ -44,6 +44,10 @@
             </section>
 
         </div>
+
+        <a class="button-primary bg-red-200 border-blue-200 hover:bg-blue-200 "></a>
+    </div>
+    <a class="button-primary bg-red-200 border-blue-200 hover:bg-blue-200 "></a>
     </div>
 
 
