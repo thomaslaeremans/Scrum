@@ -12,229 +12,52 @@
       <h1 class="font-semibold text-h3">Winkelwagen</h1>
       <hr class="border-grey">
       <div class="products flex flex-col flex-wrap gap-1 gap-y-2">
-        <div
-          class="product-shopping-card border-2 border-grey p-2 rounded-xl flex justify-between items-center flex-wrap gap-y-2 sm:w-full sm:flex-row">
-          <div class="product-heading flex  gap-1 w-full flex-wrap">
-            <img src="https://dummyimage.com/120x120" alt="" srcset=""
-              class="w-full max-h-full object-cover ob sm:w-auto">
-            <div class="product-info w-full flex flex-col justify-between sm:flex-1">
-              <h3 class="text-h6 font-semibold break-words">Huishoudemmer inhoud 10 l</h3>
-              <div class="product-data flex justify-between mt-1">
-                <p class="font-extralight text-dark-grey text-sm">Artikelnr: <span>5499999000019</span></p>
-                <p class="font-extralight text-dark-grey text-sm">Voorraad: <span class="stockAmount">12</span>
-                </p>
-              </div><!-- /.product-data -->
-              <div class="hidden sm:inline-block mt-2">
-                <div class="test flex justify-between w-full">
-                  <div class="amount-section inline-block">
-                    <div class="flex items-center bg-gray-100 rounded-lg px-1.5 py-0.5 gap-1.5">
-                      <button class="minusBtn font-light">−</button>
-                      <div class="w-px h-2 bg-gray-300"></div>
-                      <input class="amountValue text-md font-semibold w-5" type="number" value="1" min="0">
-                      <div class="w-px h-2 bg-gray-300"></div>
-                      <button class="plusBtn font-light">+</button>
-                    </div>
-                  </div><!-- /.amount -->
-                  <p class="text-xl inline-block">29,95€</p>
-                </div><!-- /.test -->
-              </div><!-- /.hidden sm:inline-block -->
+        <?php foreach ($cartItems as $item): ?>
+          <div
+            class="product-shopping-card border-2 border-grey p-2 rounded-xl flex justify-between items-center flex-wrap gap-y-2 sm:w-full sm:flex-row">
+            <div class="product-heading flex  gap-1 w-full flex-wrap">
+              <img src="https://dummyimage.com/120x120" alt="" srcset=""
+                class="w-full max-h-full object-cover ob sm:w-auto">
+              <div class="product-info w-full flex flex-col justify-between sm:flex-1">
+                <h3 class="text-h6 font-semibold break-words"><?= htmlspecialchars($item['name']) ?></h3>
+                <div class="product-data flex justify-between mt-1">
+                  <p class="font-extralight text-dark-grey text-sm">Artikelnr: <span><?= htmlspecialchars($item['ean']) ?></span></p>
+                  <p class="font-extralight text-dark-grey text-sm">Voorraad: <span class="stockAmount"><?= htmlspecialchars($item['stock']) ?></span>
+                  </p>
+                </div><!-- /.product-data -->
+                <div class="hidden sm:inline-block mt-2">
+                  <div class="test flex justify-between w-full">
+                    <div class="amount-section inline-block">
+                      <div class="flex items-center bg-gray-100 rounded-lg px-1.5 py-0.5 gap-1.5">
+                        <button class="minusBtn font-light">−</button>
+                        <div class="w-px h-2 bg-gray-300"></div>
+                        <input class="amountValue text-md font-semibold w-5" type="number" value="<?= htmlspecialchars($item['amount']) ?>" min="0" max="<?= htmlspecialchars($item['stock']) ?>">
+                        <div class="w-px h-2 bg-gray-300"></div>
+                        <button class="plusBtn font-light">+</button>
+                      </div>
+                    </div><!-- /.amount -->
+                    <p class="text-xl inline-block"><?= htmlspecialchars($item['price']) ?></p>
+                  </div><!-- /.test -->
+                </div><!-- /.hidden sm:inline-block -->
 
-            </div><!-- /.product-info -->
-          </div><!-- /.product-heading -->
+              </div><!-- /.product-info -->
+            </div><!-- /.product-heading -->
 
-          <div class="amount-section sm:hidden">
-            <div class="flex items-center bg-gray-100 rounded-lg px-1.5 py-0.5 gap-1.5">
-              <button class="minusBtn font-light">−</button>
-              <div class="w-px h-2 bg-gray-300"></div>
-              <input class="amountValue text-md font-semibold w-5" type="number" value="1" min="0">
-              <div class="w-px h-2 bg-gray-300"></div>
-              <button class="plusBtn font-light">+</button>
-            </div>
-          </div><!-- /.amount -->
-          <p class="text-xl sm:hidden">29,95€</p>
+            <div class="amount-section sm:hidden">
+              <div class="flex items-center bg-gray-100 rounded-lg px-1.5 py-0.5 gap-1.5">
+                <button class="minusBtn font-light">−</button>
+                <div class="w-px h-2 bg-gray-300"></div>
+                <input class="amountValue text-md font-semibold w-5" type="number" value="1" min="0">
+                <div class="w-px h-2 bg-gray-300"></div>
+                <button class="plusBtn font-light">+</button>
+              </div>
+            </div><!-- /.amount -->
+            <p class="text-xl sm:hidden">29,95€</p>
 
-          <button class="w-full h-4 bg-black rounded-lg"></button>
-        </div><!-- /.product-shopping-card -->
+            <button class="w-full h-4 bg-black rounded-lg"></button>
+          </div><!-- /.product-shopping-card -->
 
-        <div
-          class="product-shopping-card border-2 border-grey p-2 rounded-xl flex justify-between items-center flex-wrap gap-y-2 sm:w-full sm:flex-row">
-          <div class="product-heading flex  gap-1 w-full flex-wrap">
-            <img src="https://dummyimage.com/120x120" alt="" srcset=""
-              class="w-full max-h-full object-cover ob sm:w-auto">
-            <div class="product-info w-full flex flex-col justify-between sm:flex-1">
-              <h3 class="text-h6 font-semibold break-words">Huishoudemmer inhoud 10 l</h3>
-              <div class="product-data flex justify-between mt-1">
-                <p class="font-extralight text-dark-grey text-sm">Artikelnr: <span>5499999000019</span></p>
-                <p class="font-extralight text-dark-grey text-sm">Voorraad: <span class="stockAmount">12</span>
-                </p>
-              </div><!-- /.product-data -->
-              <div class="hidden sm:inline-block mt-2">
-                <div class="test flex justify-between w-full">
-                  <div class="amount-section inline-block">
-                    <div class="flex items-center bg-gray-100 rounded-lg px-1.5 py-0.5 gap-1.5">
-                      <button class="minusBtn font-light">−</button>
-                      <div class="w-px h-2 bg-gray-300"></div>
-                      <input class="amountValue text-md font-semibold w-5" type="number" value="1" min="0">
-                      <div class="w-px h-2 bg-gray-300"></div>
-                      <button class="plusBtn font-light">+</button>
-                    </div>
-                  </div><!-- /.amount -->
-                  <p class="text-xl inline-block">29,95€</p>
-                </div><!-- /.test -->
-              </div><!-- /.hidden sm:inline-block -->
-
-            </div><!-- /.product-info -->
-          </div><!-- /.product-heading -->
-
-          <div class="amount-section sm:hidden">
-            <div class="flex items-center bg-gray-100 rounded-lg px-1.5 py-0.5 gap-1.5">
-              <button class="minusBtn font-light">−</button>
-              <div class="w-px h-2 bg-gray-300"></div>
-              <input class="amountValue text-md font-semibold w-5" type="number" value="1" min="0">
-              <div class="w-px h-2 bg-gray-300"></div>
-              <button class="plusBtn font-light">+</button>
-            </div>
-          </div><!-- /.amount -->
-          <p class="text-xl sm:hidden">29,95€</p>
-
-          <button class="w-full h-4 bg-black rounded-lg"></button>
-        </div><!-- /.product-shopping-card -->
-
-
-        <div
-          class="product-shopping-card border-2 border-grey p-2 rounded-xl flex justify-between items-center flex-wrap gap-y-2 sm:w-full sm:flex-row">
-          <div class="product-heading flex  gap-1 w-full flex-wrap">
-            <img src="https://dummyimage.com/120x120" alt="" srcset=""
-              class="w-full max-h-full object-cover ob sm:w-auto">
-            <div class="product-info w-full flex flex-col justify-between sm:flex-1">
-              <h3 class="text-h6 font-semibold break-words">Huishoudemmer inhoud 10 l</h3>
-              <div class="product-data flex justify-between mt-1">
-                <p class="font-extralight text-dark-grey text-sm">Artikelnr: <span>5499999000019</span></p>
-                <p class="font-extralight text-dark-grey text-sm">Voorraad: <span class="stockAmount">12</span>
-                </p>
-              </div><!-- /.product-data -->
-              <div class="hidden sm:inline-block mt-2">
-                <div class="test flex justify-between w-full">
-                  <div class="amount-section inline-block">
-                    <div class="flex items-center bg-gray-100 rounded-lg px-1.5 py-0.5 gap-1.5">
-                      <button class="minusBtn font-light">−</button>
-                      <div class="w-px h-2 bg-gray-300"></div>
-                      <input class="amountValue text-md font-semibold w-5" type="number" value="1" min="0">
-                      <div class="w-px h-2 bg-gray-300"></div>
-                      <button class="plusBtn font-light">+</button>
-                    </div>
-                  </div><!-- /.amount -->
-                  <p class="text-xl inline-block">29,95€</p>
-                </div><!-- /.test -->
-              </div><!-- /.hidden sm:inline-block -->
-
-            </div><!-- /.product-info -->
-          </div><!-- /.product-heading -->
-
-          <div class="amount-section sm:hidden">
-            <div class="flex items-center bg-gray-100 rounded-lg px-1.5 py-0.5 gap-1.5">
-              <button class="minusBtn font-light">−</button>
-              <div class="w-px h-2 bg-gray-300"></div>
-              <input class="amountValue text-md font-semibold w-5" type="number" value="1" min="0">
-              <div class="w-px h-2 bg-gray-300"></div>
-              <button class="plusBtn font-light">+</button>
-            </div>
-          </div><!-- /.amount -->
-          <p class="text-xl sm:hidden">29,95€</p>
-
-          <button class="w-full h-4 bg-black rounded-lg"></button>
-        </div><!-- /.product-shopping-card -->
-
-
-        <div
-          class="product-shopping-card border-2 border-grey p-2 rounded-xl flex justify-between items-center flex-wrap gap-y-2 sm:w-full sm:flex-row">
-          <div class="product-heading flex  gap-1 w-full flex-wrap">
-            <img src="https://dummyimage.com/120x120" alt="" srcset=""
-              class="w-full max-h-full object-cover ob sm:w-auto">
-            <div class="product-info w-full flex flex-col justify-between sm:flex-1">
-              <h3 class="text-h6 font-semibold break-words">Huishoudemmer inhoud 10 l</h3>
-              <div class="product-data flex justify-between mt-1">
-                <p class="font-extralight text-dark-grey text-sm">Artikelnr: <span>5499999000019</span></p>
-                <p class="font-extralight text-dark-grey text-sm">Voorraad: <span class="stockAmount">12</span>
-                </p>
-              </div><!-- /.product-data -->
-              <div class="hidden sm:inline-block mt-2">
-                <div class="test flex justify-between w-full">
-                  <div class="amount-section inline-block">
-                    <div class="flex items-center bg-gray-100 rounded-lg px-1.5 py-0.5 gap-1.5">
-                      <button class="minusBtn font-light">−</button>
-                      <div class="w-px h-2 bg-gray-300"></div>
-                      <input class="amountValue text-md font-semibold w-5" type="number" value="1" min="0">
-                      <div class="w-px h-2 bg-gray-300"></div>
-                      <button class="plusBtn font-light">+</button>
-                    </div>
-                  </div><!-- /.amount -->
-                  <p class="text-xl inline-block">29,95€</p>
-                </div><!-- /.test -->
-              </div><!-- /.hidden sm:inline-block -->
-
-            </div><!-- /.product-info -->
-          </div><!-- /.product-heading -->
-
-          <div class="amount-section sm:hidden">
-            <div class="flex items-center bg-gray-100 rounded-lg px-1.5 py-0.5 gap-1.5">
-              <button class="minusBtn font-light">−</button>
-              <div class="w-px h-2 bg-gray-300"></div>
-              <input class="amountValue text-md font-semibold w-5" type="number" value="1" min="0">
-              <div class="w-px h-2 bg-gray-300"></div>
-              <button class="plusBtn font-light">+</button>
-            </div>
-          </div><!-- /.amount -->
-          <p class="text-xl sm:hidden">29,95€</p>
-
-          <button class="w-full h-4 bg-black rounded-lg"></button>
-        </div><!-- /.product-shopping-card -->
-
-
-        <div
-          class="product-shopping-card border-2 border-grey p-2 rounded-xl flex justify-between items-center flex-wrap gap-y-2 sm:w-full sm:flex-row">
-          <div class="product-heading flex  gap-1 w-full flex-wrap">
-            <img src="https://dummyimage.com/120x120" alt="" srcset=""
-              class="w-full max-h-full object-cover ob sm:w-auto">
-            <div class="product-info w-full flex flex-col justify-between sm:flex-1">
-              <h3 class="text-h6 font-semibold break-words">Huishoudemmer inhoud 10 l</h3>
-              <div class="product-data flex justify-between mt-1">
-                <p class="font-extralight text-dark-grey text-sm">Artikelnr: <span>5499999000019</span></p>
-                <p class="font-extralight text-dark-grey text-sm">Voorraad: <span class="stockAmount">12</span>
-                </p>
-              </div><!-- /.product-data -->
-              <div class="hidden sm:inline-block mt-2">
-                <div class="test flex justify-between w-full">
-                  <div class="amount-section inline-block">
-                    <div class="flex items-center bg-gray-100 rounded-lg px-1.5 py-0.5 gap-1.5">
-                      <button class="minusBtn font-light">−</button>
-                      <div class="w-px h-2 bg-gray-300"></div>
-                      <input class="amountValue text-md font-semibold w-5" type="number" value="1" min="0">
-                      <div class="w-px h-2 bg-gray-300"></div>
-                      <button class="plusBtn font-light">+</button>
-                    </div>
-                  </div><!-- /.amount -->
-                  <p class="text-xl inline-block">29,95€</p>
-                </div><!-- /.test -->
-              </div><!-- /.hidden sm:inline-block -->
-
-            </div><!-- /.product-info -->
-          </div><!-- /.product-heading -->
-
-          <div class="amount-section sm:hidden">
-            <div class="flex items-center bg-gray-100 rounded-lg px-1.5 py-0.5 gap-1.5">
-              <button class="minusBtn font-light">−</button>
-              <div class="w-px h-2 bg-gray-300"></div>
-              <input class="amountValue text-md font-semibold w-5" type="number" value="1" min="0">
-              <div class="w-px h-2 bg-gray-300"></div>
-              <button class="plusBtn font-light">+</button>
-            </div>
-          </div><!-- /.amount -->
-          <p class="text-xl sm:hidden">29,95€</p>
-
-          <button class="w-full h-4 bg-black rounded-lg"></button>
-        </div><!-- /.product-shopping-card -->
-
+        <?php endforeach; ?>
 
       </div><!-- /.products -->
 
