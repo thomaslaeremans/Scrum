@@ -5,6 +5,7 @@
   <?php include_once 'App/Views/components/head.php'; ?>
   <title><?= $title; ?></title>
 </head>
+<?php include_once 'App/Views/components/navigatie.php'; ?>
 
 <body class="">
   <div class="flex flex-col md:flex-row md:gap-2 md:p-2">

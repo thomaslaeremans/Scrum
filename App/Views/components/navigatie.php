@@ -1,5 +1,5 @@
 <!-- Main header/Navigation -->
-<nav class="bg-[#ABD7A8] shadow sticky top-0 z-50">
+<nav class="bg-[#ABD7A8] shadow top-0 z-50">
     <div class="w-full mx-0 px-0">
 
 
