@@ -77,7 +77,8 @@
                       <div class="flex items-center bg-gray-100 rounded-lg px-1.5 py-0.5 gap-1.5">
                         <button class="minusBtn font-light">−</button>
                         <div class="w-px h-2 bg-gray-300"></div>
-                        <input class="amountValue text-md font-semibold w-5" type="number" value="1" min="0">
+                        <input class="amountValue text-md font-semibold w-5 text-center" type="number" value="1"
+                          min="0">
                         <div class="w-px h-2 bg-gray-300"></div>
                         <button class="plusBtn font-light">+</button>
                       </div>
