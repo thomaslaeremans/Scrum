@@ -53,8 +53,6 @@ class ProductDAO extends AbstractDataHandler
             );
         }
         return $productList;
-
-
     }
 
     public function getProductById(int $productId): ?Product
@@ -149,6 +147,57 @@ WHERE ac.categorieId IN ($placeholders)
                 $row['name'],
                 $row['description'],
                 (float) $row['price'],
+                (int) $row['weightInGrams'],
+                (int) $row['stock'],
+                (int) $row['minimumStock'],
+                (int) $row['maximumStock'],
+                (int) $row['deliveryTime'],
+                (int) $row['numberOrderedSupplier'],
+                (int) $row['maxNumberInWarehouse'],
+                (int) $row['supplierId']
+            );
+        }
+
+        return $products;
+    }
+
+    public function fetchByKeyword(string $keyword): array
+    {
+        $this->connectToDB();
+
+        $sql = "
+        SELECT DISTINCT
+            a.artikelId       AS productId,
+            a.ean             AS ean,
+            a.naam            AS name,
+            a.beschrijving    AS description,
+            a.prijs           AS price,
+            a.gewichtInGram   AS weightInGrams,
+            a.bestelpeil      AS reorderLevel,
+            a.voorraad        AS stock,
+            a.minimumVoorraad AS minimumStock,
+            a.maximumVoorraad AS maximumStock,
+            a.levertijd       AS deliveryTime,
+            a.aantalBesteldLeverancier AS numberOrderedSupplier,
+            a.maxAantalInMagazijnPlaats AS maxNumberInWarehouse,
+            a.leveranciersId  AS supplierId
+        FROM artikelen a
+        WHERE a.naam LIKE ?
+    ";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['%' . $keyword . '%']);
+
+        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $products = [];
+
+        foreach ($rows as $row) {
+            $products[] = new Product(
+                (int) $row['productId'],
+                $row['ean'],
+                $row['name'],
+                $row['description'],
+                (float) $row['price'],              // netto
                 (int) $row['weightInGrams'],
                 (int) $row['stock'],
                 (int) $row['minimumStock'],

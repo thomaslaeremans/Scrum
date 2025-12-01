@@ -30,4 +30,9 @@ class ProductService
     {
         return $this->productDao->fetchByCategory($categoryIds);
     }
+
+    public function getByKeyword(string $keyword): array
+    {
+        return $this->productDao->fetchByKeyword($keyword);
+    }
 }
