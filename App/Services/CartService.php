@@ -4,15 +4,20 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Entities\PromoCode;
+
 class CartService
 {
     private $sessionCart = 'cart'; // session key for cart (session_start in cartController)
+    private $sessionPromo = 'promo_code'; // session key for applied promo code
 
     private ProductService $productService; // service to get productdetails
+    private PromoCodeService $promoCodeService; // service to handle promo codes
 
     public function __construct()
     {
         $this->productService = new ProductService();
+        $this->promoCodeService = new PromoCodeService();
     }
 
     public function getCart(): array // Id & amount of product 
@@ -58,7 +63,7 @@ class CartService
     {
         $cart = $this->getCart();
         $details = []; //product lijn gegevens
-        $tot = 0; // tot bedrag wunkelmand
+        $subtotal = 0; // subtotaal bedrag winkelmand
 
         foreach ($cart as $productId => $amount) {
             $product = $this->productService->getById($productId);
@@ -76,12 +81,85 @@ class CartService
                 'ean' => $product->getEan(),
             ];
 
-            $tot += $subTot;
+            $subtotal += $subTot;
         }
+
+        // Get applied promo code and calculate discount
+        $promoCode = $this->getAppliedPromoCode();
+        $discount = 0;
+        $promoCodeName = null;
+
+        if ($promoCode !== null) {
+            $discount = $this->promoCodeService->calculateDiscount($subtotal);
+            $promoCodeName = $promoCode->getName();
+        }
+
+        $total = $this->promoCodeService->calculateTotal($subtotal, $discount);
 
         return [
             'items' => $details,
-            'tot' => $tot
+            'subtotal' => $subtotal,
+            'promoCode' => $promoCodeName,
+            'discount' => $discount,
+            'total' => $total
         ];
+    }
+
+    /**
+     * Apply a promo code to the cart.
+     * Returns error message on failure, null on success.
+     */
+    public function applyPromoCode(string $promoCodeName): ?string
+    {
+        $promoCode = $this->promoCodeService->validatePromoCode($promoCodeName);
+
+        if ($promoCode === null) {
+            return "Deze promotiecode bestaat niet of is niet geldig.";
+        }
+
+        if (!$promoCode->isValid()) {
+            return "Deze promotiecode is verlopen of nog niet actief.";
+        }
+
+        // Store promo code name in session
+        $_SESSION[$this->sessionPromo] = $promoCode->getName();
+
+        return null;
+    }
+
+    /**
+     * Remove the applied promo code from the cart.
+     */
+    public function removePromoCode(): void
+    {
+        unset($_SESSION[$this->sessionPromo]);
+    }
+
+    /**
+     * Get the applied promo code object if one exists.
+     */
+    public function getAppliedPromoCode(): ?PromoCode
+    {
+        if (!isset($_SESSION[$this->sessionPromo])) {
+            return null;
+        }
+
+        $promoCodeName = $_SESSION[$this->sessionPromo];
+
+        return $this->promoCodeService->validatePromoCode($promoCodeName);
+    }
+
+    /**
+     * Process promo code after order completion.
+     * Deletes single-use promo codes.
+     */
+    public function processPromoCodeAfterOrder(): void
+    {
+        $promoCode = $this->getAppliedPromoCode();
+
+        if ($promoCode !== null) {
+            $this->promoCodeService->handleSingleUsePromoDeletion($promoCode);
+            $this->removePromoCode();
+        }
     }
 }

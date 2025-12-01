@@ -11,30 +11,55 @@ use App\Services\CartService;
 $cartService = new CartService();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header("Location: shoppingCardController.php");
+    header("Location: ShoppingCardController.php");
     exit;
 }
 
-$action = $_POST['action'];
+$action = $_POST['action'] ?? null;
 
-$id = (int) $_POST['productId'];
-
-$amount = (int)$_POST['productAmount'];
+if ($action === null) {
+    header("Location: ShoppingCardController.php");
+    exit;
+}
 
 switch ($action) {
 
     case 'add':
+        $id = (int) $_POST['productId'];
+        $amount = (int) $_POST['productAmount'];
         $cartService->addProduct($id, $amount);
         break;
 
     case 'remove':
+        $id = (int) $_POST['productId'];
         $cartService->removeProduct($id);
         break;
 
     case 'update':
+        $id = (int) $_POST['productId'];
+        $amount = (int) $_POST['productAmount'];
         $cartService->updateAmount($id, $amount);
+        break;
+
+    case 'apply_promo':
+        $promoCodeName = trim($_POST['promoCode'] ?? '');
+        if ($promoCodeName === '') {
+            $_SESSION['promo_error'] = "Gelieve een promotiecode in te vullen.";
+        } else {
+            $error = $cartService->applyPromoCode($promoCodeName);
+            if ($error !== null) {
+                $_SESSION['promo_error'] = $error;
+            } else {
+                $_SESSION['promo_success'] = "Promotiecode succesvol toegepast!";
+            }
+        }
+        break;
+
+    case 'remove_promo':
+        $cartService->removePromoCode();
+        $_SESSION['promo_success'] = "Promotiecode verwijderd.";
         break;
 }
 
-header("Location: homeController.php");
+header("Location: ShoppingCardController.php");
 exit;
