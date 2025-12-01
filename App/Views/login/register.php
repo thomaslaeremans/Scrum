@@ -131,7 +131,7 @@
 
                         <p class="text-sm leading-tight text-gray-700">
                             Wil je als bedrijf registreren?
-                            <a href="registerController.php" class="text-blue hover:underline">Klik hier</a>
+                            <a href="registerControllerBedrijf.php" class="text-blue hover:underline">Klik hier</a>
                         </p>
                     </div>
 
