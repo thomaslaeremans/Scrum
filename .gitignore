@@ -4,3 +4,6 @@ node_modules/
 # PHP vendor folder (Composer)
 vendor/
 node_modules/
+
+# Tailwind build output
+/public/css/tailwind.css
