@@ -69,6 +69,14 @@ class CartService
         foreach ($cart as $productId => $amount) {
             $product = $this->productService->getById($productId);
 
+            if (!$product) {
+                unset($_SESSION[$this->sessionCart][$productId]);
+                continue;
+            }
+
+            if ($amount > $product->getStock()) {
+            }
+
             $subTot = $product->getPrice() * $amount;
 
             $details[] = [
