@@ -7,6 +7,7 @@ session_start();
 require __DIR__ . '/vendor/autoload.php';
 
 use App\Services\CartService;
+use App\Exceptions\CartException;
 
 $cartService = new CartService();
 
@@ -21,22 +22,29 @@ $id = (int) $_POST['productId'];
 
 $amount = (int)$_POST['productAmount'];
 
-switch ($action) {
+$redirect = "shoppingCardController.php";
 
-    case 'add':
-        $cartService->addProduct($id, $amount);
-        $redirect = "homeController.php";
-        break;
+try {
+    switch ($action) {
 
-    case 'remove':
-        $cartService->removeProduct($id);
-        $redirect = "shoppingCardController.php";
-        break;
+        case 'add':
+            $cartService->addProduct($id, $amount);
+            $redirect = "homeController.php";
+            break;
 
-    case 'update':
-        $cartService->updateAmount($id, $amount);
-        $redirect = "shoppingCardController.php";
-        break;
+        case 'remove':
+            $cartService->removeProduct($id);
+            $redirect = "shoppingCardController.php";
+            break;
+
+        case 'update':
+            $cartService->updateAmount($id, $amount);
+            $redirect = "shoppingCardController.php";
+            break;
+    }
+} catch (CartException $e) {
+    $_SESSION['error'] = $e->getMessage();
+    $redirect = "shoppingCardController.php";
 }
 
 header("Location: $redirect");
