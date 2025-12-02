@@ -34,13 +34,25 @@
                   <div class="test flex justify-between w-full">
                     <div class="amount-section inline-block">
                       <div class="flex items-center bg-gray-100 rounded-lg px-1.5 py-0.5 gap-1.5">
-                        <button class="minusBtn font-light">−</button>
+                        <!-- FORM BUTTON MIN-->
+                        <form action="cartController.php" method="post">
+                          <input type="hidden" name="action" value="update">
+                          <input type="hidden" name="productId" value="<?= $item['id']; ?>">
+                          <input type="hidden" name="productAmount" value="<?= max(0, $item['amount'] - 1) ?>">
+                          <button type="submit" class="minusBtn font-light">−</button> <!--BUTTON MIN-->
+                        </form>
                         <div class="w-px h-2 bg-gray-300"></div>
                         <input class="amountValue text-md font-semibold w-5" type="number"
                           value="<?= htmlspecialchars($item['amount']) ?>" min="0"
-                          max="<?= htmlspecialchars($item['stock']) ?>">
+                          max="<?= htmlspecialchars($item['stock']) ?>" disabled>
                         <div class="w-px h-2 bg-gray-300"></div>
-                        <button class="plusBtn font-light">+</button>
+                        <!-- FORM BUTTON PLUS-->
+                        <form action="cartController.php" method="post">
+                          <input type="hidden" name="action" value="update">
+                          <input type="hidden" name="productId" value="<?= $item['id']; ?>">
+                          <input type="hidden" name="productAmount" value="<?= max(0, $item['amount'] + 1) ?>">
+                          <button type="submit" class="plusBtn font-light">+</button> <!--BUTTON MIN-->
+                        </form>
                       </div>
                     </div><!-- /.amount -->
                     <p class="text-xl inline-block"><?= htmlspecialchars($item['price']) * $item['amount'] ?>€</p>
@@ -151,59 +163,5 @@
   </div><!-- /.bg-white -->
   </div><!-- /.flex flex-col sm:flex-row -->
 </body>
-
-<script>
-  const cards = document.querySelectorAll('.product-shopping-card');
-
-  function stockCheck(amount, stock) {
-    if (amount > stock) {
-      alert('Voorraad is beperkt.');
-      return stock;
-    }
-
-    if (amount < 0) {
-      alert('Je kan niet onder 0');
-      return 0;
-    }
-
-    return amount;
-  }
-
-  cards.forEach(card => {
-    const minusBtn = card.querySelector('.minusBtn');
-    const plusBtn = card.querySelector('.plusBtn');
-    const stockValue = card.querySelector('.stockAmount');
-    const amountValue = card.querySelector('.amountValue');
-
-    plusBtn.addEventListener('click', () => {
-      let amount = Number(amountValue.value);
-      const stock = Number(stockValue.innerText);
-
-      amount++;
-      amount = stockCheck(amount, stock);
-
-      amountValue.value = amount;
-    });
-
-    minusBtn.addEventListener('click', () => {
-      let amount = Number(amountValue.value);
-      const stock = Number(stockValue.innerText);
-
-      amount--;
-      amount = stockCheck(amount, stock);
-
-      amountValue.value = amount;
-    });
-
-    amountValue.addEventListener('blur', () => {
-      let amount = Number(amountValue.value);
-      const stock = Number(stockValue.innerText);
-
-      amount = stockCheck(amount, stock);
-
-      amountValue.value = amount;
-    });
-  });
-</script>
 
 </html>
