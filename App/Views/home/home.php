@@ -34,7 +34,7 @@
                     class="block lg:hidden w-full border border-blue mb-2 text-blue py-2 rounded hover:bg-blue-700 transition">
                     Filter resultaten
                 </button>
-                <?php if (!empty($activeFilters)): ?>
+                <?php if (!empty($activeFilters) && !empty($productList)): ?>
                     <div class="mb-2 p-2 bg-gray-100 rounded text-sm text-gray-700">
                         Resultaten voor <?= implode(' • ', $activeFilters); ?> • <a href="homeController.php" class="text-blue underline"> Reset filters</a>
                     </div>
