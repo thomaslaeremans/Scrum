@@ -1,4 +1,4 @@
-<!-- Card 1--><?php var_dump($error); ?>
+<!-- Card 1-->
 <div class="w-full bg-white shadow-md rounded-md p-2">
     <?php $randomImageId = rand(1, 1000); ?>
 
