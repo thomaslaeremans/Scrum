@@ -23,9 +23,8 @@
     <!-- Hidden Google Translate container -->
     <div id="google_translate_element" style="display:none;"></div>
 
-
-
-    <!-- External JS -->
+    <!-- JS -->
     <script src="public/js/googleTranslate.js" defer></script>
     <script src="public/js/mutationObserver.js" defer></script>
+    <script src="public/js/filterSidebar.js" defer></script>
 </head>
