@@ -1,4 +1,4 @@
-<!-- Card 1-->
+<!-- Card 1--><?php var_dump($error); ?>
 <div class="w-full bg-white shadow-md rounded-md p-2">
     <?php $randomImageId = rand(1, 1000); ?>
 
@@ -65,7 +65,7 @@
     <form action="cartController.php" method="post" class="flex justify-between items-center gap-1">
         <input type="hidden" name="action" value="add">
         <input type="hidden" name="productId" value="<?= (int) $product->getProductId() ?>">
-        <input type="number" name="productAmount" value="1" min="1"
+        <input type="number" name="productAmount" value="1" min="1" max="<?= $product->getStock() ?>"
             class="border border-gray-300 rounded-lg w-6 h-4 sm:w-6 lg:w-6 p-1">
         <button type="submit" class="bg-green text-white rounded font-regular p-1 text-sm w-full cursor-pointer 
 hover:bg-white hover:text-green hover:border hover:border-green">Toevoegen
