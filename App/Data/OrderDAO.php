@@ -11,27 +11,12 @@ class OrderDAO extends AbstractDataHandler
     // Get all orders from the Client with klantId
     public function getOrdersByClientId(int $klantId): array
     {
-        $sql = "SELECT 
-                    bestelId,
-                    besteldatum,
-                    klantId,
-                    betaald,
-                    betalingscode,
-                    betaalwijzeId,
-                    annulatie,
-                    annulatiedatum,
-                    terugbetalingscode,
-                    bestellingsStatusId,
-                    actiecodeGebruikt,
-                    bedrijfsnaam,
-                    btwNummer,
-                    voornaam,
-                    familienaam,
-                    facturatieAdresId,
-                    leveringsAdresId
-                FROM bestellingen
-                WHERE klantId = :klantId
-                ORDER BY besteldatum DESC";
+        $sql = "SELECT b.*, s.naam AS statusNaam
+                FROM bestellingen b
+                LEFT JOIN bestellingsstatussen s 
+                    ON b.bestellingsStatusId = s.bestellingsStatusId
+                WHERE b.klantId = :klantId
+                ORDER BY b.besteldatum DESC";
 
         $this->connectToDB();
         $stmt = $this->pdo->prepare($sql);
@@ -73,4 +58,16 @@ class OrderDAO extends AbstractDataHandler
 
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
+
+    public function getStatusNameById(int $statusId): ?string
+    {
+        $sql = "SELECT naam FROM bestellingsstatussen WHERE bestellingsStatusId = :id";
+        $this->connectToDB();
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['id' => $statusId]);
+
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $row['naam'] ?? null;
+    }
+
 }

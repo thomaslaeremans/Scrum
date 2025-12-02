@@ -17,7 +17,7 @@
                 </p>
             </div>
             <div class="font-bold">
-                Status: <?= $order->getOrderStatusId() ?>
+                Status: <?= $order->getStatusName() ?>
             </div>
         </div>
 

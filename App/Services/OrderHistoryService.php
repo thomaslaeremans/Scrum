@@ -29,29 +29,38 @@ class OrderHistoryService
         foreach ($orderRows as $row) {
 
             // Fix NULL annulatiedatum
-            $annulatieDatum = $row['annulatiedatum'] ? new DateTime($row['annulatiedatum']) : null;
+           $besteldatum = new DateTime($row['besteldatum']);
+            $annulatieDatum = !empty($row['annulatiedatum']) ? new DateTime($row['annulatiedatum']) : null;
+            $refundCode = $row['terugbetalingscode'] ?? "";
+            $company = $row['bedrijfsnaam'] ?? "";
+            $btw = $row['btwNummer'] ?? "";
+            $voornaam = $row['voornaam'] ?? "";
+            $familienaam = $row['familienaam'] ?? "";
 
+            $statusName = $this->orderDAO->getStatusNameById((int)$row['bestellingsStatusId']);
 
-            // Create Order entity
             $order = new Order(
                 (int)$row['bestelId'],
-                new DateTime($row['besteldatum']),
+                $besteldatum,
                 (int)$row['klantId'],
                 (int)$row['betaald'],
-                $row['betalingscode'] ?? null,
+                $row['betalingscode'],
                 (int)$row['betaalwijzeId'],
                 (int)$row['annulatie'],
                 $annulatieDatum,
-                $row['terugbetalingscode'] ?? null,
+                $refundCode,
                 (int)$row['bestellingsStatusId'],
+                $row['statusNaam'],
                 (int)$row['actiecodeGebruikt'],
-                $row['bedrijfsnaam'],
-                $row['btwNummer'],
-                $row['voornaam'],
-                $row['familienaam'],
+                $company,
+                $btw,
+                $voornaam,
+                $familienaam,
                 (int)$row['facturatieAdresId'],
                 (int)$row['leveringsAdresId']
             );
+
+            $order->setStatusName($statusName);
 
             // Fetch order lines
             $lineRows = $this->orderDAO->getOrderLinesByOrderId($order->getOrderId());

@@ -25,6 +25,9 @@ class Order
     private string $familienaam;
     private int $facturatieAdresId;
     private int $leveringsAdresId;
+
+    private ?string $statusName = null;
+
     
     private array $orderLines = [];
 
@@ -41,6 +44,7 @@ class Order
      ?DateTime $annulatiedatum,
     ?string $terugbetalingscode,
      int $bestellingsStatusId,
+    ?string $bestellingsStatusNaam,
    int $actiecodeGebruikt,
      string $bedrijfsnaam,
      string $btwNummer,
@@ -165,6 +169,17 @@ public function getOrderLines(): array
 {
     return $this->orderLines;
 }
+
+ public function setStatusName(?string $name): void
+{
+    $this->statusName = $name;
+}
+
+public function getStatusName(): ?string
+{
+    return $this->statusName;
+}
+
 
 
 }

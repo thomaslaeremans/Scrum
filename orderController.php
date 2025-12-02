@@ -10,7 +10,7 @@ use App\Data\OrderDAO;
 use App\Services\OrderHistoryService;
 
 
-$klantId = 3; // ← CHANGE THIS to this this $klantId = $_SESSION['user']->getId();
+$klantId = 1; // ← CHANGE THIS to this this $klantId = $_SESSION['user']->getId();
 
 
 $orderDAO = new OrderDAO();
