@@ -10,9 +10,15 @@ class CartService
 
     private ProductService $productService; // service to get productdetails
 
+    //mapping afbeeldingen hier
+
     public function __construct()
     {
         $this->productService = new ProductService();
+
+        if (!isset($_SESSION[$this->sessionCart])) {
+            $_SESSION[$this->sessionCart] = [];
+        }
     }
 
     public function getCart(): array // Id & amount of product 
@@ -67,7 +73,7 @@ class CartService
 
             $details[] = [
                 'id' => $product->getProductId(),
-                'image' => 'https://dummyimage.com/250x150',
+                'image' => 'https://dummyimage.com/250x150', // veranderen wanneer we afbeelding hebben
                 'name' => $product->getName(),
                 'stock' => $product->getStock(),
                 'price' => $product->getPrice(),
