@@ -9,7 +9,12 @@
 
 <body class="">
   <?php include_once "App/Views/components/navigatie.php"; ?>
-  <div class="flex flex-col md:flex-row mt-2 p-2 md:mt-4 gap-3">
+  <div class="px-2 mt-2 hidden">
+    <div class="error-message bg-red-700 h-auto w-full p-2 rounded-xl text-center font-semibold text-white">
+      Dit is mijn error bericht
+    </div><!-- /.error-message -->
+  </div><!-- /.bg-black -->
+  <div class="flex flex-col md:flex-row p-2 gap-3 mt-2">
     <div class="bg-white md:w-[60%]">
       <div class="shopping-card-section p-2 rounded-xl shadow-[0_4px_10px_0_rgba(0,0,0,0.10)] flex flex-col gap-2">
         <h1 class="font-semibold text-h3">Winkelwagen</h1>
@@ -114,94 +119,93 @@
       </div><!-- /.shopping-card-section -->
     </div><!-- /.bg-white -->
 
-  <div class="bg-white p-2">
-    <div class="shopping-card-section mt-4 p-2 rounded-xl shadow-[0_4px_10px_0_rgba(0,0,0,0.10)] flex flex-col gap-2">
-      <h1 class="font-semibold text-h3">Samenvatting</h1>
-      <hr class="border-grey">
+    <div class="bg-white md:w-[40%]">
+      <div class="shopping-card-section p-2 rounded-xl shadow-[0_4px_10px_0_rgba(0,0,0,0.10)] flex flex-col gap-2">
+        <h1 class="font-semibold text-h3">Samenvatting</h1>
+        <hr class="border-grey">
+        <div class="subtotal font-extralight text-dark-grey flex justify-between">
+          <span>Subtotal</span>
+          <span><?= number_format($summary['subtotal'] ?? 0, 2, ',', '.') ?>€</span>
+        </div><!-- /.subtotal -->
+        <div class="discount font-extralight text-dark-grey flex justify-between">
+          <span>
+            Korting
+            <?php if (!empty($summary['promoCode'])): ?>
+              (<?= htmlspecialchars($summary['promoCode']) ?>)
+            <?php endif; ?>
+          </span>
+          <span>
+            <?php if (!empty($summary['discount']) && $summary['discount'] > 0): ?>
+              -<?= number_format($summary['discount'], 2, ',', '.') ?>€
+            <?php else: ?>
+              0,00€
+            <?php endif; ?>
+          </span>
+        </div><!-- /.discount -->
 
-      <div class="discount font-extralight text-dark-grey flex justify-between">
-        <span>
-          Korting
-          <?php if (!empty($summary['promoCode'])): ?>
-            (<?= htmlspecialchars($summary['promoCode']) ?>)
-          <?php endif; ?>
-        </span>
-        <span>
-          <?php if (!empty($summary['discount']) && $summary['discount'] > 0): ?>
-            -<?= number_format($summary['discount'], 2, ',', '.') ?>€
-          <?php else: ?>
-            0,00€
-          <?php endif; ?>
-        </span>
-      </div><!-- /.discount -->
+        <div class="shipmentfee font-extralight text-dark-grey flex justify-between">
+          <span>Leveringskosten</span>
+          <span>0,00€</span>
+        </div><!-- /.discount -->
 
-      <div class="shipmentfee font-extralight text-dark-grey flex justify-between">
-        <span>Leveringskosten</span>
-        <span>0,00€</span>
-      </div><!-- /.discount -->
+        <div class="shipmentfee font-extralight text-dark-grey flex justify-between">
+          <span>BTW</span>
+          <span>0,00€</span>
+        </div><!-- /.tax -->
 
-      <div class="shipmentfee font-extralight text-dark-grey flex justify-between">
-        <span>BTW</span>
-        <span>0,00€</span>
-      </div><!-- /.tax -->
+        <div class="total flex justify-between">
+          <span class="font-semibold">Totaal</span>
+          <span class="font-semibold text-xl">
+            <?= number_format($summary['total'] ?? 0, 2, ',', '.') ?>€
+          </span>
+        </div><!-- /.total -->
 
-      <div class="total flex justify-between">
-        <span class="font-semibold">Totaal</span>
-        <span class="font-semibold text-xl">
-          <?= number_format($summary['total'] ?? 0, 2, ',', '.') ?>€
-        </span>
-      </div><!-- /.total -->
+        <hr class="border-grey">
 
-      <hr class="border-grey">
+        <div class="discount-section">
+          <h3 class="text-h6">Kortingscode</h3><!-- /.text-h6 -->
 
-      <div class="discount-section">
-        <h3 class="text-h6">Kortingscode</h3><!-- /.text-h6 -->
-
-        <!-- Promo toepassen -->
-        <form action="cartController.php" method="post" class="flex justify-center items-center flex-col w-full">
-          <input type="hidden" name="action" value="apply_promo">
-          <div class="form-group w-full">
-            <input
-              type="text"
-              name="promoCode"
-              class="form-control px-1.5 py-1.5 bg-light-grey rounded-lg w-full"
-              placeholder="Kortingscode">
-            <div class="form-group text-right mt-2 w-full">
-              <button type="submit"
-                class="btn btn-success w-full text-center p-1.5 bg-white rounded-lg text-blue border-2 border-blue duration-155 cursor-pointer hover:bg-blue hover:text-white">
-                Valideer je korting
-              </button>
+          <!-- Promo toepassen -->
+          <form action="cartController.php" method="post" class="flex justify-center items-center flex-col w-full">
+            <input type="hidden" name="action" value="apply_promo">
+            <div class="form-group w-full">
+              <input type="text" name="promoCode" class="form-control px-1.5 py-1.5 bg-light-grey rounded-lg w-full"
+                placeholder="Kortingscode">
+              <div class="form-group text-right mt-2 w-full">
+                <button type="submit"
+                  class="btn btn-success w-full text-center p-1.5 bg-white rounded-lg text-blue border-2 border-blue duration-155 cursor-pointer hover:bg-blue hover:text-white">
+                  Valideer je korting
+                </button>
+              </div><!-- form-group -->
             </div><!-- form-group -->
-          </div><!-- form-group -->
-        </form>
-
-        <!-- Promo verwijderen (alleen tonen als er één actief is) -->
-        <?php if (!empty($summary['promoCode'])): ?>
-          <form action="cartController.php" method="post" class="form-group w-full mt-2">
-            <input type="hidden" name="action" value="remove_promo">
-            <button type="submit"
-              class="text-sm text-red-600 underline hover:text-red-800 text-left">
-              Verwijder huidige kortingscode
-            </button>
           </form>
-        <?php endif; ?>
 
-        <div class="form-group w-full mt-4">
-          <label class="flex  gap-2 cursor-pointer">
-            <input type="checkbox" name="terms" class="" required>
-            <span class="text-sm leading-tight">
-              Ik ga akkoord met de
-              <a href="/privacy-policy" class="text-blue hover:underline">privacy policy</a>
-              en de
-              <a href="#" class="text-blue hover:underline">gebruikersvoorwaarden</a>.
-            </span>
-          </label>
-
-              <button type="submit"
-                class="btn btn-success mt-2 w-full text-center p-1 bg-green rounded-lg text-white border-2 border-green duration-155 cursor-pointer hover:bg-white hover:text-green">
-                Verder naar bestellen
+          <!-- Promo verwijderen (alleen tonen als er één actief is) -->
+          <?php if (!empty($summary['promoCode'])): ?>
+            <form action="cartController.php" method="post" class="form-group w-full mt-2">
+              <input type="hidden" name="action" value="remove_promo">
+              <button type="submit" class="text-sm text-red-600 underline hover:text-red-800 text-left">
+                Verwijder huidige kortingscode
               </button>
-            </div><!-- form-group -->
+            </form>
+          <?php endif; ?>
+
+          <div class="form-group w-full mt-4">
+            <label class="flex  gap-2 cursor-pointer">
+              <input type="checkbox" name="terms" class="" required>
+              <span class="text-sm leading-tight">
+                Ik ga akkoord met de
+                <a href="/privacy-policy" class="text-blue hover:underline">privacy policy</a>
+                en de
+                <a href="#" class="text-blue hover:underline">gebruikersvoorwaarden</a>.
+              </span>
+            </label>
+
+            <button type="submit"
+              class="btn btn-success mt-2 w-full text-center p-1 bg-green rounded-lg text-white border-2 border-green duration-155 cursor-pointer hover:bg-white hover:text-green">
+              Verder naar bestellen
+            </button>
+          </div><!-- form-group -->
         </div><!-- /.form-group -->
         </form>
       </div><!-- /.discount-section -->
