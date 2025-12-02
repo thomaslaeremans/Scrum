@@ -14,10 +14,16 @@ class CartService
     private ProductService $productService; // service to get productdetails
     private PromoCodeService $promoCodeService; // service to handle promo codes
 
+    //mapping afbeeldingen hier
+
     public function __construct()
     {
         $this->productService = new ProductService();
         $this->promoCodeService = new PromoCodeService();
+
+        if (!isset($_SESSION[$this->sessionCart])) {
+            $_SESSION[$this->sessionCart] = [];
+        }
     }
 
     public function getCart(): array // Id & amount of product 
@@ -68,11 +74,19 @@ class CartService
         foreach ($cart as $productId => $amount) {
             $product = $this->productService->getById($productId);
 
+            if (!$product) {
+                unset($_SESSION[$this->sessionCart][$productId]);
+                continue;
+            }
+
+            if ($amount > $product->getStock()) {
+            }
+
             $subTot = $product->getPrice() * $amount;
 
             $details[] = [
                 'id' => $product->getProductId(),
-                'image' => 'https://dummyimage.com/250x150',
+                'image' => 'https://dummyimage.com/250x150', // veranderen wanneer we afbeelding hebben
                 'name' => $product->getName(),
                 'stock' => $product->getStock(),
                 'price' => $product->getPrice(),

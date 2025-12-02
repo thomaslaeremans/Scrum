@@ -28,17 +28,20 @@ switch ($action) {
         $id = (int) $_POST['productId'];
         $amount = (int) $_POST['productAmount'];
         $cartService->addProduct($id, $amount);
+        $redirect = "homeController.php";
         break;
 
     case 'remove':
         $id = (int) $_POST['productId'];
         $cartService->removeProduct($id);
+        $redirect = "shoppingCardController.php";
         break;
 
     case 'update':
         $id = (int) $_POST['productId'];
         $amount = (int) $_POST['productAmount'];
         $cartService->updateAmount($id, $amount);
+        $redirect = "shoppingCardController.php";
         break;
 
     case 'apply_promo':
@@ -53,13 +56,15 @@ switch ($action) {
                 $_SESSION['promo_success'] = "Promotiecode succesvol toegepast!";
             }
         }
+        $redirect = "shoppingCardController.php";
         break;
 
     case 'remove_promo':
         $cartService->removePromoCode();
         $_SESSION['promo_success'] = "Promotiecode verwijderd.";
+        $redirect = "shoppingCardController.php";
         break;
 }
 
-header("Location: ShoppingCardController.php");
+header("Location: $redirect");
 exit;
