@@ -15,8 +15,8 @@ class Order
     private string $betalingscode;
     private int $betaalwijzeId;
     private int $annulatie;
-    private DateTime $annulatiedatum;
-    private string $terugbetalingscode;
+    private ?DateTime $annulatiedatum;
+    private ?string $terugbetalingscode;
     private int $bestellingsStatusId;
     private int $actiecodeGebruikt;
     private string $bedrijfsnaam;
@@ -26,6 +26,8 @@ class Order
     private int $facturatieAdresId;
     private int $leveringsAdresId;
     
+    private array $orderLines = [];
+
     
 
     public function __construct(
@@ -36,8 +38,8 @@ class Order
      string $betalingscode,
      int $betaalwijzeId,
     int $annulatie,
-     DateTime $annulatiedatum,
-    string $terugbetalingscode,
+     ?DateTime $annulatiedatum,
+    ?string $terugbetalingscode,
      int $bestellingsStatusId,
    int $actiecodeGebruikt,
      string $bedrijfsnaam,
@@ -66,88 +68,103 @@ class Order
     $this->leveringsAdresId = $leveringsAdresId;
 }
 
-public function getBestelId(): int
+public function getOrderId(): int
 {
     return $this->bestelId;
 }
 
-public function getBesteldatum(): DateTime
+public function getOrderDate(): DateTime
 {
     return $this->besteldatum;
 }
 
-public function getKlantId(): int
+public function getClientId(): int
 {
     return $this->klantId;
 }
 
-public function getBetaald(): int
+public function getPaymentMade(): int
 {
     return $this->betaald;
 }
 
-public function getBetalingscode(): string
+public function getPaymentCode(): string
 {
     return $this->betalingscode;
 }
 
-public function getBetaalwijzeId(): int
+public function getPaymentMethodId(): int
 {
     return $this->betaalwijzeId;
 }
 
-public function getAnnulatie(): int
+public function getCancelled(): int
 {
     return $this->annulatie;
 }
 
-public function getAnnulatiedatum(): DateTime
+public function getCancelledDate(): ?DateTime
 {
     return $this->annulatiedatum;
 }
 
-public function getTerugbetalingscode(): string
+public function getRefundCode(): ?string
 {
     return $this->terugbetalingscode;
 }
 
-public function getBestellingsStatusId(): int
+public function getOrderStatusId(): int
 {
     return $this->bestellingsStatusId;
 }
 
-public function getActiecodeGebruikt(): int
+public function getPromoCodeUsed(): int
 {
     return $this->actiecodeGebruikt;
 }
 
-public function getBedrijfsnaam(): string
+public function getCompanyName(): string
 {
     return $this->bedrijfsnaam;
 }
 
-public function getBtwNummer(): string
+public function getBtwNumber(): string
 {
     return $this->btwNummer;
 }
 
-public function getVoornaam(): string
+public function getFirstName(): string
 {
     return $this->voornaam;
 }
 
-public function getFamilienaam(): string
+public function getLastName(): string
 {
     return $this->familienaam;
 }
 
-public function getFacturatieAdresId(): int
+public function getBillingAddressId(): int
 {
     return $this->facturatieAdresId;
 }
 
-public function getLeveringsAdresId(): int
+public function getDeliveryAddressId(): int
 {
     return $this->leveringsAdresId;
 }
+
+
+//orderline
+
+public function addOrderLine(OrderLine $line): void
+{
+    $this->orderLines[] = $line;
+}
+
+public function getOrderLines(): array
+{
+    return $this->orderLines;
+}
+
+
 }

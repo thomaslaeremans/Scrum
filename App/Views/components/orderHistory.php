@@ -1,33 +1,41 @@
-<div class="w-full bg-blue">
-  <h1 class="text-2xl font-bold mb-6">Mijn Bestellingen</h1>
-</div>
+<h1 class="text-2xl font-bold mb-6 bg-[blue]">Mijn Bestellingen</h1>
+<button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+  Test Tailwind Button
+</button>
 
- <p class="text-gray-600"> Je hebt nog geen bestellingen geplaatst.</p>
+<?php if (empty($orders)): ?>
+    <p class="text-gray-600">Je hebt nog geen bestellingen geplaatst.</p>
+<?php endif; ?>
 
-<div class="mb-8 p-6 border rounded-xl shadow-sm bg-white">
+<?php foreach ($orders as $order): ?>
+    <div class="bg-white p-6 rounded-xl shadow border mb-6">
+        <div class="flex justify-between">
+            <div>
+                <h2 class="font-semibold text-lg">Bestelling #<?= $order->getOrderId() ?></h2>
+                <p class="text-gray-500 text-sm">
+                    <?= $order->getOrderDate()->format('d-m-Y H:i') ?>
+                </p>
+            </div>
+            <div class="font-bold">
+                Status: <?= $order->getOrderStatusId() ?>
+            </div>
+        </div>
 
-<!-- Order header -->
- 
-  <div class="flex justify-between items-center mb-4">
-    <p>Status: <span class="font-medium">order status here</span></p>
-    <p>Betalingscode: <span class="font-medium">order status here</span></p>
-    <p class="text-gray-500">here is the order date</p>
-    <p class="text-xl font-semibold">Bestelling number<p>
-  </div>
+        <hr class="my-4">
 
-  <hr class="my-4">
+        <?php foreach ($order->getOrderLines() as $line): 
+            $product = $line->getProduct();
+        ?>
+            <div class="flex items-center gap-4 py-2 border-b">
 
-<!-- Order Line -->
-  
-  <div class="flex items-center mb-4">
-    <img src="" class="w-20 h-20 object-cover rounded mr-4">
+                <div class="flex-1">
+                    <p class="font-medium"><?= $product->getName() ?></p>
+                    <p>Aantal: <?= $line->getQuantityOrdered() ?></p>
+                    <p>Prijs: €<?= number_format($product->getPrice(), 2, ',', '.') ?></p>
+                </div>
 
-    <div class="flex-1">
-      <p class="font-semibold">product name</p>
-      <p class="text-xs text-gray-400"> Aantal per stuks here</p>
-      <p class="text-xs text-gray-400"> Prijs per stuks here</p>
+            </div>
+        <?php endforeach; ?>
+
     </div>
-  </div>
-  <div class="text-right text-lg font-semibold mt-4">totaal prijs here</div>
-  </div>
-</div>
+<?php endforeach; ?>
