@@ -1,4 +1,5 @@
 <?php
+// App/Data/AbstractDataHandler.php
 
 declare(strict_types=1);
 
@@ -8,19 +9,23 @@ use PDO;
 
 class AbstractDataHandler
 {
+    private const DB_DNS = "mysql:host=localhost;port=3306;dbname=prulariacom;charset=utf8";
+    private const DB_USERNAME = "PHPgebruiker";
+    private const DB_PASSWORD = "PaswoordPHPScrum2020";
+
     protected ?PDO $pdo;
 
     protected function connectToDB(): void
     {
-        $pdo = new PDO("mysql:host=localhost;dbname=prulariacom;charset=utf8", "PHPgebruiker", "PaswoordPHPScrum2020");
-        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-        $this->pdo = $pdo;
+        $this->pdo = new PDO(
+            self::DB_DNS,
+            self::DB_USERNAME,
+            self::DB_PASSWORD
+        );
     }
     protected function disconnect(): void
     {
         // Closing a PDO connection is simply setting the variable to null
         $this->pdo = null;
     }
-
 }

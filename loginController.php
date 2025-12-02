@@ -1,15 +1,14 @@
 <?php
 declare(strict_types=1);
+session_start();
 
-require_once './App/Services/SessionService.php';
+$title = "Aanmelden";
 
-use App\SessionService;
+// Get success or error messages from session
+$success = $_SESSION['success'] ?? null;
+unset($_SESSION['success']); // Clear after showing
 
-// Page title
-$title = 'Log In';
+$error = $_SESSION['error'] ?? null;
+unset($_SESSION['error']); // Clear after showing
 
-// Get the error from session (and remove it)
-$error = SessionService::getError();
-
-// Load the view
-include_once 'App/Views/login/login.php';
+require_once __DIR__ . '/App/Views/login/login.php';

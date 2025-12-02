@@ -8,7 +8,7 @@ require_once __DIR__ . '/../Exceptions/LoginException.php';
 
 use App\Data\UserDAO;
 use App\Entities\User;
-use App\SessionService;
+use App\Services\SessionService;
 use App\Exceptions\LoginException;
 
 class LoginService

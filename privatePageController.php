@@ -7,6 +7,10 @@ require_once __DIR__ . '/App/Services/SessionService.php';
 require_once __DIR__ . '/App/Entities/User.php';
 
 use App\Services\SecurityService;
+use App\Services\SessionService;
+use App\Entities\User;
+
+// Security check
 // kijken of er een user is aangemeld, zo niet de gebruiker naar het aanmeld form leiden
 if (!SecurityService::authenticateUser()) {
     header('location: loginController.php');

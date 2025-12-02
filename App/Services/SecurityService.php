@@ -4,7 +4,7 @@ namespace App\Services; // give SecurityService its own namespace
 require_once __DIR__ . '/SessionService.php';
 require_once __DIR__ . '/../Entities/User.php';
 
-use App\SessionService;
+use App\Services\SessionService;
 use App\Entities\User;
 
 class SecurityService

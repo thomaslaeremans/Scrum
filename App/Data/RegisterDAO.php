@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 namespace App\Data;
-
+require_once __DIR__ . '/AbstractDataHandler.php';
 use PDO;
 use Exception;
 
@@ -18,9 +18,7 @@ class RegisterDao extends AbstractDataHandler
         $this->disconnect();
     }
 
-    /**
-     * Registreer een nieuwe klant
-     */
+    // --- Registratie ---
     public function registreer(
         string $voornaam,
         string $familienaam,
@@ -28,13 +26,20 @@ class RegisterDao extends AbstractDataHandler
         string $wachtwoord,
         string $straat,
         string $huisnummer,
-        string $postcode,
-        string $plaats
+        ?string $bus,
+        int $plaatsId
     ): int {
         try {
             $this->pdo->beginTransaction();
 
-            // 1) Gebruikersaccount aanmaken
+            // Controleer of email al bestaat
+            $stmt = $this->pdo->prepare("SELECT gebruikersAccountId FROM gebruikersaccounts WHERE emailadres = :email");
+            $stmt->execute([':email' => $email]);
+            if ($stmt->fetch(PDO::FETCH_ASSOC)) {
+                throw new Exception("Er bestaat al een account met dit e-mailadres.");
+            }
+
+            // Gebruikersaccount aanmaken
             $stmt = $this->pdo->prepare("
                 INSERT INTO gebruikersaccounts (emailadres, paswoord, disabled)
                 VALUES (:email, :wachtwoord, 0)
@@ -45,22 +50,10 @@ class RegisterDao extends AbstractDataHandler
             ]);
             $gebruikersAccountId = (int) $this->pdo->lastInsertId();
 
-            // 2) Alleen bestaande plaats opzoeken
-            $plaatsId = $this->findPlaats($postcode, $plaats);
+            // Adres aanmaken of ophalen
+            $adresId = $this->findOrCreateAdres($straat, $huisnummer, $bus, $plaatsId);
 
-            // 3) Adres toevoegen
-            $stmt = $this->pdo->prepare("
-                INSERT INTO adressen (straat, huisnummer, plaatsId, actief)
-                VALUES (:straat, :huisnummer, :plaatsId, 1)
-            ");
-            $stmt->execute([
-                ':straat' => $straat,
-                ':huisnummer' => $huisnummer,
-                ':plaatsId' => $plaatsId
-            ]);
-            $adresId = (int) $this->pdo->lastInsertId();
-
-            // 4) Klant aanmaken met facturatie + leveringsadres
+            // Klant aanmaken
             $stmt = $this->pdo->prepare("
                 INSERT INTO klanten (facturatieAdresId, leveringsAdresId)
                 VALUES (:adresId, :adresId)
@@ -68,7 +61,7 @@ class RegisterDao extends AbstractDataHandler
             $stmt->execute([':adresId' => $adresId]);
             $klantId = (int) $this->pdo->lastInsertId();
 
-            // 5) Natuurlijk persoon koppelen aan klant
+            // Natuurlijk persoon koppelen
             $stmt = $this->pdo->prepare("
                 INSERT INTO natuurlijkepersonen (klantId, voornaam, familienaam, gebruikersAccountId)
                 VALUES (:klantId, :voornaam, :familienaam, :accountId)
@@ -89,25 +82,47 @@ class RegisterDao extends AbstractDataHandler
         }
     }
 
-    /**
-     * Zoek alleen bestaande plaats, geef fout als niet gevonden
-     */
-    private function findPlaats(string $postcode, string $plaats): int
+    // --- Adres ophalen of toevoegen ---
+    private function findOrCreateAdres(string $straat, string $huisnummer, ?string $bus, int $plaatsId): int
     {
+        // Zoek bestaande adres, bus kan NULL zijn
         $stmt = $this->pdo->prepare("
-            SELECT plaatsId FROM plaatsen
-            WHERE postcode = :postcode AND plaats = :plaats
+            SELECT adresId 
+            FROM adressen 
+            WHERE straat = :straat 
+              AND huisnummer = :huisnummer 
+              AND (bus = :bus OR (bus IS NULL AND :bus IS NULL))
+              AND plaatsId = :plaatsId
         ");
-        $stmt->execute([
-            ':postcode' => $postcode,
-            ':plaats' => $plaats
-        ]);
+        $stmt->bindValue(':straat', $straat, PDO::PARAM_STR);
+        $stmt->bindValue(':huisnummer', $huisnummer, PDO::PARAM_STR);
+        $stmt->bindValue(':bus', $bus, $bus === null ? PDO::PARAM_NULL : PDO::PARAM_STR);
+        $stmt->bindValue(':plaatsId', $plaatsId, PDO::PARAM_INT);
+        $stmt->execute();
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if (!$result) {
-            throw new Exception("Plaats '{$plaats}' met postcode '{$postcode}' bestaat niet.");
+        if ($result) {
+            return (int) $result['adresId'];
         }
 
-        return (int) $result['plaatsId'];
+        // Nieuw adres invoegen
+        $stmt = $this->pdo->prepare("
+            INSERT INTO adressen (straat, huisnummer, bus, plaatsId, actief)
+            VALUES (:straat, :huisnummer, :bus, :plaatsId, 1)
+        ");
+        $stmt->bindValue(':straat', $straat, PDO::PARAM_STR);
+        $stmt->bindValue(':huisnummer', $huisnummer, PDO::PARAM_STR);
+        $stmt->bindValue(':bus', $bus, $bus === null ? PDO::PARAM_NULL : PDO::PARAM_STR);
+        $stmt->bindValue(':plaatsId', $plaatsId, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return (int) $this->pdo->lastInsertId();
+    }
+
+    // --- Haal alle plaatsen op voor dropdown ---
+    public function getAllPlaatsen(): array
+    {
+        $stmt = $this->pdo->query("SELECT plaatsId, postcode, plaats FROM plaatsen ORDER BY postcode ASC, plaats ASC");
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }

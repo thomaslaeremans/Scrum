@@ -20,4 +20,7 @@ nav ul li {
 .amountValue {
   -moz-appearance: textfield !important;
   appearance: textfield !important;
+/* Voorkom inschuiven bij eerste render */
+.no-transition {
+  transition: none !important;
 }
