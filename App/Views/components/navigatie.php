@@ -30,19 +30,19 @@
                             <!-- EN -->
                             <div class="flex items-center space-x-2 px-2 py-1 cursor-pointer hover:bg-gray-100"
                                 @click="translatePage('en')">
-                                <img src="public/img/flag-en.png" class="h-3 w-3 rounded-lg" alt="English">
+                                <img src="public/img/Ukflag.png" class="h-3 w-3 rounded-lg" alt="English">
                                 <span class="text-xs">EN</span>
                             </div>
                             <!-- FR -->
                             <div class="flex items-center space-x-2 px-2 py-1 cursor-pointer hover:bg-gray-100"
                                 @click="translatePage('fr')">
-                                <img src="public/img/vlagFrankrijk.png" class="h-3 w-3 rounded-lg" alt="French">
+                                <img src="public/img/france-flag-png-large.png" class="h-3 w-3 rounded-lg" alt="French">
                                 <span class="text-xs">FR</span>
                             </div>
                             <!-- PL -->
                             <div class="flex items-center space-x-2 px-2 py-1 cursor-pointer hover:bg-gray-100"
                                 @click="translatePage('pl')">
-                                <img src="public/img/vlagPolen.png" class="h-3 w-3 rounded-lg" alt="Polish">
+                                <img src="public/img/PolenFlag.png" class="h-3 w-3 rounded-lg" alt="Polish">
                                 <span class="text-xs">PL</span>
                             </div>
                         </div>
@@ -102,17 +102,17 @@
                             </div>
                             <div class="flex items-center space-x-2 px-2 py-1 cursor-pointer hover:bg-gray-100"
                                 @click="translatePage('en')">
-                                <img src="public/img/flag-en.png" class="h-3 w-3 rounded-lg" alt="English">
+                                <img src="public/img/UKflag.png" class="h-3 w-3 rounded-lg" alt="English">
                                 <span class="text-xs">EN</span>
                             </div>
                             <div class="flex items-center space-x-2 px-2 py-1 cursor-pointer hover:bg-gray-100"
                                 @click="translatePage('fr')">
-                                <img src="public/img/flag-fr.png" class="h-3 w-3 rounded-lg" alt="French">
+                                <img src="public/img/france-flag-png-large.png" class="h-3 w-3 rounded-lg" alt="French">
                                 <span class="text-xs">FR</span>
                             </div>
                             <div class="flex items-center space-x-2 px-2 py-1 cursor-pointer hover:bg-gray-100"
                                 @click="translatePage('pl')">
-                                <img src="public/img/flag-pl.png" class="h-3 w-3 rounded-lg" alt="Polish">
+                                <img src="public/img/PolenFlag.png" class="h-3 w-3 rounded-lg" alt="Polish">
                                 <span class="text-xs">PL</span>
                             </div>
                         </div>
@@ -217,17 +217,17 @@
                             </div>
                             <div class="flex items-center space-x-2 px-2 py-1 cursor-pointer hover:bg-gray-100"
                                 @click="translatePage('en')">
-                                <img src="public/img/flag-en.png" class="h-4 w-4 rounded-lg" alt="English">
+                                <img src="public/img/UKflag.png" class="h-4 w-4 rounded-lg" alt="English">
                                 <span class="text-xs">EN</span>
                             </div>
                             <div class="flex items-center space-x-2 px-2 py-1 cursor-pointer hover:bg-gray-100"
                                 @click="translatePage('fr')">
-                                <img src="public/img/flag-fr.png" class="h-4 w-4 rounded-lg" alt="French">
+                                <img src="public/img/france-flag-png-large.png" class="h-4 w-4 rounded-lg" alt="French">
                                 <span class="text-xs">FR</span>
                             </div>
                             <div class="flex items-center space-x-2 px-2 py-1 cursor-pointer hover:bg-gray-100"
                                 @click="translatePage('pl')">
-                                <img src="public/img/flag-pl.png" class="h-4 w-4 rounded-lg" alt="Polish">
+                                <img src="public/img/PolenFlag.png" class="h-4 w-4 rounded-lg" alt="Polish">
                                 <span class="text-xs">PL</span>
                             </div>
                         </div>

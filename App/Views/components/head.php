@@ -1,5 +1,4 @@
 <head>
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
 
@@ -23,12 +22,14 @@
     <!-- Hidden Google Translate Element -->
     <div id="google_translate_element" style="display:none;"></div>
 
-    <!-- Hide Google Translate toolbar -->
+    <!-- Hide Google Translate toolbar and text -->
     <style>
         .goog-te-banner-frame.skiptranslate,
         .goog-te-gadget-icon,
         #goog-gt-tt,
-        body>.goog-te-spinner {
+        body>.goog-te-spinner,
+        .goog-logo-link,
+        .goog-te-gadget {
             display: none !important;
         }
 
@@ -42,7 +43,7 @@
         function googleTranslateElementInit() {
             new google.translate.TranslateElement({
                 pageLanguage: 'nl',
-                includedLanguages: 'en,fr,pl' // added Polish
+                includedLanguages: 'nl,en,fr,pl' // added Polish
             }, 'google_translate_element');
         }
 
