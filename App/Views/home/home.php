@@ -34,11 +34,25 @@
                     class="block lg:hidden w-full border border-blue mb-2 text-blue py-2 rounded hover:bg-blue-700 transition">
                     Filter resultaten
                 </button>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                    <?php foreach ($productList as $product): ?>
-                        <?php require 'App/Views/components/productCard.php'; ?>
-                    <?php endforeach; ?>
-                </div>
+                <?php if (!empty($activeFilters) && !empty($productList)): ?>
+                    <div class="mb-2 p-2 bg-gray-100 rounded text-sm text-gray-700">
+                        Resultaten voor <?= implode(' • ', $activeFilters); ?> • <a href="homeController.php" class="text-blue underline"> Reset filters</a>
+                    </div>
+                <?php endif; ?>
+                <?php if (!empty($productList)): ?>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                        <?php foreach ($productList as $product): ?>
+                            <?php require 'App/Views/components/productCard.php'; ?>
+                        <?php endforeach; ?>
+                    </div>
+                <?php else: ?>
+                    <div class="p-6 bg-gray-100 rounded text-center text-gray-600">
+                        <p class="text-lg font-semibold">Geen producten gevonden</p>
+                        <p class="text-sm">Pas je filters aan of reset ze om meer resultaten te zien.</p><br>
+                        <a href="homeController.php" class="text-blue underline">Reset filters</a>
+                    </div>
+                <?php endif; ?>
+
             </section>
 
         </div>

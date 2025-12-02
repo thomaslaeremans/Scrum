@@ -1,16 +1,46 @@
-<!-- Card 1-->
-<div class="w-full bg-white shadow-md rounded-md p-2">
+<?php
+
+$productId = $product->getProductId();
+$categoryId = $categoryService->getCategoryByProductId($productId);
+$categoryName = $categoryService->getCategoryNameById($categoryId);
+$categoryLinks = [
+    "schoonmaken" => '../scrum-202511/public/img/schoonmaken.jpg',
+    "bestek" => '../scrum-202511/public/img/bestek.jpg',
+    "borden" => '../scrum-202511/public/img/borden.jpg',
+    "koken" => '../scrum-202511/public/img/potten_en_pannen.jpg',
+    "opdienen" => '../scrum-202511/public/img/opdienen.jpg',
+    "glazen" => '../scrum-202511/public/img/glazen.jpg',
+    "tassen" => '../scrum-202511/public/img/tassen.jpg',
+    "bewaren" => '../scrum-202511/public/img/bewaardoos.jpg',
+    "handgereedschap" => '../scrum-202511/public/img/handgereedschap.jpg',
+    "tuinieren" => '../scrum-202511/public/img/tuinieren.jpg',
+    "ijzerwaren" => '../scrum-202511/public/img/ijzerwaren.jpg',
+    "powertools" => '../scrum-202511/public/img/powertools.jpg',
+    "eettafel" => '../scrum-202511/public/img/eettafel.jpg',
+    "bijzettafel" => '../scrum-202511/public/img/bijzettafel.jpg',
+    "stoel" => '../scrum-202511/public/img/stoel.jpg',
+    "kruk" => '../scrum-202511/public/img/kruk.jpg',
+    "salontafel" => '../scrum-202511/public/img/salontafel.jpg',
+    "sofa" => '../scrum-202511/public/img/sofa.jpg',
+    "tv-meubel" => '../scrum-202511/public/img/tv_meubel.jpg',
+    "dressoir" => '../scrum-202511/public/img/dresser.jpg',
+    "lade-kast" => '../scrum-202511/public/img/ladekast.jpg',
+    "wandrek" => '../scrum-202511/public/img/wandrek.jpg',
+    "kapstok" => '../scrum-202511/public/img/kapstok.jpg',
+    "staande lamp" => '../scrum-202511/public/img/staande_lamp.jpg',
+    "hanglamp" => '../scrum-202511/public/img/hanglamp.jpg',
+];
+
+$imageUrl = $categoryLinks[strtolower($categoryName)] ?? "https://picsum.photos/1200/675";
+
+
+?><div class="w-full bg-white shadow-md rounded-md p-2">
     <?php $randomImageId = rand(1, 1000); ?>
 
-    <!--Image product-->
-    <div class="w-full">
-        <img src="https://picsum.photos/1200/675?random=<?= $randomImageId ?>" srcset="
-            https://picsum.photos/400/250?random=<?= $randomImageId ?> 400w,
-            https://picsum.photos/800/450?random=<?= $randomImageId ?> 800w,
-            https://picsum.photos/1200/675?random=<?= $randomImageId ?> 1200w
-        " sizes="(max-width: 640px) 400px,
-               (max-width: 1024px) 800px,
-               1200px" alt="Product afbeelding" class="w-full h-auto rounded-lg">
+    <div class="w-full h-16 overflow-hidden rounded-lg">
+        <img src="<?= htmlspecialchars($imageUrl) ?>"
+            alt="Product afbeelding"
+            class="w-full h-16 object-cover">
     </div>
     <!--Title & heart icon-->
     <div class="flex justify-between mt-2 gap-1">
