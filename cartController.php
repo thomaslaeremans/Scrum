@@ -25,16 +25,19 @@ switch ($action) {
 
     case 'add':
         $cartService->addProduct($id, $amount);
+        $redirect = "homeController.php";
         break;
 
     case 'remove':
         $cartService->removeProduct($id);
+        $redirect = "shoppingCardController.php";
         break;
 
     case 'update':
         $cartService->updateAmount($id, $amount);
+        $redirect = "shoppingCardController.php";
         break;
 }
 
-header("Location: homeController.php");
+header("Location: $redirect");
 exit;
