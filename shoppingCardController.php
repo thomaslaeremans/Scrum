@@ -5,6 +5,7 @@ declare(strict_types=1);
 session_start();
 
 require __DIR__ . '/vendor/autoload.php';
+
 use App\Services\SessionService;
 
 use App\Services\CartService;
@@ -14,6 +15,11 @@ $cart = $cartService->getCartDetails();
 
 $cartItems = $cart['items'];
 $cartTotal = $cart['tot'];
+
+//error ophalen van cartController
+$error = $_SESSION['error'] ?? null;
+unset($_SESSION['error']);
+
 //5. user ophalen als die bestaat
 $user = SessionService::getUser();
 $username = $user ? $user->getName() : null;
