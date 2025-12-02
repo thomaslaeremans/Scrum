@@ -68,7 +68,7 @@
       </div><!-- /.products -->
 
       <div class="checkout flex w-full justify-between items-center  sm:px-2">
-        <a class="font-semibold hover:text-peach" href="#">Terug</a>
+        <a class="font-semibold hover:text-peach" href="index.php">Terug</a>
         <button type="submit"
           class="btn text-center p-1.5 py-1 bg-white rounded-lg text-peach border-2 border-peach duration-155 cursor-pointer hover:bg-peach hover:text-white">
           Annuleer bestelling

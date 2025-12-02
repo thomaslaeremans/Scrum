@@ -1,15 +1,39 @@
 body {
-    margin: 0;
-    padding: 0;
-    font-family: "Inter", sans-serif;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
 }
 
 nav ul li {
-    display: inline-block;
-    list-style-type: none;
-    padding: .5em 1em;
+  display: inline-block;
+  list-style-type: none;
+  padding: 0.5em 1em;
 }
 /* Voorkom inschuiven bij eerste render */
 .no-transition {
   transition: none !important;
+}
+/* Verberg de Google Translate top bar */
+.goog-te-banner-frame {
+  display: none !important;
+}
+
+body {
+  top: 0px !important;
+}
+/* Completely hide the Google Translate top banner and iframe */
+.goog-te-banner-frame.skiptranslate,
+.goog-te-gadget-icon,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+body > .goog-te-spinner {
+  display: none !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Remove top margin added by GT */
+body {
+  top: 0 !important;
+  margin-top: 0 !important;
 }
