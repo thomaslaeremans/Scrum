@@ -5,11 +5,11 @@
   <?php include_once 'App/Views/components/head.php'; ?>
   <title><?= $title; ?></title>
 </head>
-<?php include_once 'App/Views/components/navigatie.php'; ?>
 
 <body class="">
   <?php include_once "App/Views/components/navigatie.php"; ?>
   <div class="bg-white p-2">
+    <?php var_dump($error); ?>
     <div class="shopping-card-section mt-4 p-2 rounded-xl shadow-[0_4px_10px_0_rgba(0,0,0,0.10)] flex flex-col gap-2">
       <h1 class="font-semibold text-h3">Winkelwagen</h1>
       <hr class="border-grey">
@@ -55,7 +55,7 @@
                         </form>
                       </div>
                     </div><!-- /.amount -->
-                    <p class="text-xl inline-block"><?= htmlspecialchars($item['price']) * $item['amount'] ?>€</p>
+                    <p class="text-xl inline-block"><?= number_format($item['price'] * $item['amount'], 2, ',', '.') ?>€</p>
                   </div><!-- /.test -->
                 </div><!-- /.hidden sm:inline-block -->
 
@@ -64,14 +64,27 @@
 
             <div class="amount-section sm:hidden">
               <div class="flex items-center bg-gray-100 rounded-lg px-1.5 py-0.5 gap-1.5">
-                <button class="minusBtn font-light">−</button>
+                <form action="cartController.php" method="post">
+                  <input type="hidden" name="action" value="update">
+                  <input type="hidden" name="productId" value="<?= $item['id']; ?>">
+                  <input type="hidden" name="productAmount" value="<?= max(0, $item['amount'] - 1) ?>">
+                  <button type="submit" class="minusBtn font-light">−</button> <!--BUTTON MIN-->
+                </form>
                 <div class="w-px h-2 bg-gray-300"></div>
-                <input class="amountValue text-md font-semibold w-5" type="number" value="1" min="0">
-                <div class="w-px h-2 bg-gray-300"></div>
-                <button class="plusBtn font-light">+</button>
+                <input class="amountValue text-md font-semibold w-5" type="number"
+                  value="<?= htmlspecialchars($item['amount']) ?>" min="0"
+                  max="<?= htmlspecialchars($item['stock']) ?>">
+                <div class="w-px h-2 bg-gray-300" disabled></div>
+                <!-- FORM BUTTON PLUS-->
+                <form action="cartController.php" method="post">
+                  <input type="hidden" name="action" value="update">
+                  <input type="hidden" name="productId" value="<?= $item['id']; ?>">
+                  <input type="hidden" name="productAmount" value="<?= max(0, $item['amount'] + 1) ?>">
+                  <button type="submit" class="plusBtn font-light">+</button> <!--BUTTON MIN-->
+                </form>
               </div>
             </div><!-- /.amount -->
-            <p class="text-xl sm:hidden">29,95€</p>
+            <p class="text-xl sm:hidden"><?= number_format($item['price'] * $item['amount'], 2, ',', '.') ?>€</p>
 
             <button
               class="w-full h-4 bg-red-700 rounded-lg text-white font-semibold border-2 border-red-700 hover:text-red-700 hover:bg-white">Verwijder</button>
@@ -97,7 +110,7 @@
       <hr class="border-grey">
       <div class="subtotal font-extralight text-dark-grey flex justify-between">
         <span>Subtotaal</span>
-        <span>29,95€</span>
+        <span><?= $cartTotal ?>€</span>
       </div><!-- /.subtotal -->
 
       <div class="discount font-extralight text-dark-grey flex justify-between">
@@ -150,18 +163,11 @@
               Verder naar bestellen
             </button>
           </div><!-- form-group -->
-      </div><!-- /.form-group -->
-      </form>
-    </div><!-- /.discount-section -->
-  </div>
+        </form>
+      </div><!-- /.discount-section -->
+    </div>
   </div><!-- /.bg-white -->
   <?php include_once "App/Views/components/footer.php"; ?>
-  </div><!-- /.form-group -->
-  </form>
-  </div><!-- /.discount-section -->
-  </div>
-  </div><!-- /.bg-white -->
-  </div><!-- /.flex flex-col sm:flex-row -->
 </body>
 
 </html>
