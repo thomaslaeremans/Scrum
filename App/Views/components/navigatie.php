@@ -136,7 +136,10 @@
                 <div class="w-34 flex-1 mx-5">
                     <div class="relative w-full">
                         <form action="homeController.php" method="GET">
-                            <input type="text" name="keyword" placeholder="Waar ben je naar op zoek?"
+                            <input type="text"
+                                name="keyword"
+                                placeholder="Waar ben je naar op zoek?"
+                                value="<?= htmlspecialchars($_GET['keyword'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
                                 class="w-full bg-white rounded-lg px-4 py-1.5 pl-5 pr-5 text-lg focus:outline-none shadow-sm">
                             <button type="submit"></button>
                         </form>

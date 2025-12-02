@@ -26,13 +26,12 @@ class ProductService
         return $this->productDao->getProductById($productId);
     }
 
-    public function getByCategory(array $categoryIds): array
+    public function getFiltered(array $categoryIds = [], ?string $keyword = null, ?float $priceMin = null, ?float $priceMax = null): array
     {
-        return $this->productDao->fetchByCategory($categoryIds);
+        return $this->productDao->fetchFiltered($categoryIds, $keyword, $priceMin, $priceMax);
     }
-
-    public function getByKeyword(string $keyword): array
+    public function getMinMaxPrice(): array
     {
-        return $this->productDao->fetchByKeyword($keyword);
+        return $this->productDao->getMinMaxPrice();
     }
 }

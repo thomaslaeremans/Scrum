@@ -85,13 +85,21 @@ $priceMax = $_GET['price_max'] ?? null;
         <!-- Prijsfilter -->
         <div class="mb-4">
             <h3 class="text-sm font-bold mb-2">Prijs</h3>
-            <div class="flex justify-between items-center mt-2 gap-2">
-                <input type="number" id="price-min-input" name="price_min" min="1" max="1000"
-                    value="<?= htmlspecialchars($priceMin ?? 100); ?>"
+
+            <!-- Inputvelden -->
+            <div class="flex justify-between items-center gap-2">
+                <input type="number" id="price-min-input" name="price_min"
+                    step="0.01"
+                    min="<?= $range['min'] ?>" max="<?= $range['max'] ?>"
+                    value="<?= htmlspecialchars($_GET['price_min'] ?? $range['min']) ?>"
                     class="w-full border border-gray-300 rounded px-2 py-1 text-sm" />
+
                 <span class="text-gray-500">–</span>
-                <input type="number" id="price-max-input" name="price_max" min="1" max="1000"
-                    value="<?= htmlspecialchars($priceMax ?? 900); ?>"
+
+                <input type="number" id="price-max-input" name="price_max"
+                    step="0.01"
+                    min="<?= $range['min'] ?>" max="<?= $range['max'] ?>"
+                    value="<?= htmlspecialchars($_GET['price_max'] ?? $range['max']) ?>"
                     class="w-full border border-gray-300 rounded px-2 py-1 text-sm" />
             </div>
         </div>
@@ -101,5 +109,6 @@ $priceMax = $_GET['price_max'] ?? null;
             class="w-full border border-blue text-blue py-2 rounded hover:bg-blue hover:text-white transition block lg:hidden">
             Filter resultaten
         </button>
+        <input type="hidden" name="keyword" value="<?= htmlspecialchars($_GET['keyword'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
     </div>
 </form>
