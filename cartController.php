@@ -64,6 +64,16 @@ switch ($action) {
         $_SESSION['promo_success'] = "Promotiecode verwijderd.";
         $redirect = "shoppingCardController.php";
         break;
+
+    case 'clear_cart':
+        $cartService->clearCart();
+        $_SESSION['promo_success'] = "Winkelwagen geleegd.";
+        $redirect = "homeController.php";
+        break;
+
+    default:
+        $redirect = "shoppingCardController.php";
+        break;
 }
 
 header("Location: $redirect");

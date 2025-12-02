@@ -5,7 +5,6 @@
   <?php include_once 'App/Views/components/head.php'; ?>
   <title><?= $title; ?></title>
 </head>
-<?php include_once 'App/Views/components/navigatie.php'; ?>
 
 <body class="">
   <?php include_once "App/Views/components/navigatie.php"; ?>
@@ -14,6 +13,28 @@
       <div class="shopping-card-section p-2 rounded-xl shadow-[0_4px_10px_0_rgba(0,0,0,0.10)] flex flex-col gap-2">
         <h1 class="font-semibold text-h3">Winkelwagen</h1>
         <hr class="border-grey">
+
+        <?php if (!empty($promoError)): ?>
+          <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+            <?= htmlspecialchars($promoError) ?>
+          </div>
+        <?php endif; ?>
+
+        <?php if (!empty($promoSuccess)): ?>
+          <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
+            <?= htmlspecialchars($promoSuccess) ?>
+          </div>
+        <?php endif; ?>
+
+        <?php if (empty($cartItems)): ?>
+          <div class="text-center py-8">
+            <p class="text-xl text-gray-600 mb-4">Je winkelwagen is leeg</p>
+            <a href="homeController.php" class="btn bg-peach text-white px-6 py-2 rounded-lg hover:bg-peach-dark">
+              Naar producten
+            </a>
+          </div>
+        <?php else: ?>
+
         <div class="products flex flex-col flex-wrap gap-1 gap-y-2">
           <?php foreach ($cartItems as $item): ?>
             <div
@@ -56,11 +77,17 @@
                               <input type="hidden" name="action" value="update">
                               <input type="hidden" name="productId" value="<?= $item['id']; ?>">
                               <input type="hidden" name="productAmount" value="<?= max(0, $item['amount'] + 1) ?>">
-                              <button type="submit" class="plusBtn font-light">+</button> <!--BUTTON MIN-->
+                              <button type="submit" class="plusBtn font-light">+</button>
                             </form>
                           </div>
 
-                          <button><span class="icon-bin2"></span></button>
+                          <form action="cartController.php" method="post">
+                            <input type="hidden" name="action" value="remove">
+                            <input type="hidden" name="productId" value="<?= $item['id']; ?>">
+                            <button type="submit" class="text-red-600 hover:text-red-800">
+                              <span class="icon-bin2"></span>
+                            </button>
+                          </form>
                         </div><!-- /.flex items-center -->
                       </div><!-- /.amount -->
 
@@ -90,14 +117,19 @@
                       <input type="hidden" name="action" value="update">
                       <input type="hidden" name="productId" value="<?= $item['id']; ?>">
                       <input type="hidden" name="productAmount" value="<?= max(0, $item['amount'] + 1) ?>">
-                      <button type="submit" class="plusBtn font-light">+</button> <!--BUTTON MIN-->
-
+                      <button type="submit" class="plusBtn font-light">+</button>
+                    </form>
                   </div>
 
-                  <button><span class="icon-bin2"></span></button>
+                  <form action="cartController.php" method="post">
+                    <input type="hidden" name="action" value="remove">
+                    <input type="hidden" name="productId" value="<?= $item['id']; ?>">
+                    <button type="submit" class="text-red-600 hover:text-red-800">
+                      <span class="icon-bin2"></span>
+                    </button>
+                  </form>
                 </div><!-- /.flex items-center -->
               </div><!-- /.amount -->
-              </form>
             </div><!-- /.product-shopping-card -->
 
           <?php endforeach; ?>
@@ -105,12 +137,17 @@
         </div><!-- /.products -->
 
         <div class="checkout flex w-full justify-between items-center  sm:px-2">
-          <a class="font-semibold hover:text-peach" href="#">Terug</a>
-          <button type="submit"
-            class="btn text-center p-1.5 py-1 bg-white rounded-lg text-peach border-2 border-peach duration-155 cursor-pointer hover:bg-peach hover:text-white">
-            Annuleer bestelling
-          </button>
+          <a class="font-semibold hover:text-peach" href="homeController.php">Terug</a>
+          <form action="cartController.php" method="post">
+            <input type="hidden" name="action" value="clear_cart">
+            <button type="submit"
+              class="btn text-center p-1.5 py-1 bg-white rounded-lg text-peach border-2 border-peach duration-155 cursor-pointer hover:bg-peach hover:text-white">
+              Annuleer bestelling
+            </button>
+          </form>
         </div><!-- /.checkout -->
+
+        <?php endif; ?>
       </div><!-- /.shopping-card-section -->
     </div><!-- /.bg-white -->
 
@@ -118,6 +155,11 @@
     <div class="shopping-card-section mt-4 p-2 rounded-xl shadow-[0_4px_10px_0_rgba(0,0,0,0.10)] flex flex-col gap-2">
       <h1 class="font-semibold text-h3">Samenvatting</h1>
       <hr class="border-grey">
+
+      <div class="subtotal font-extralight text-dark-grey flex justify-between">
+        <span>Subtotaal</span>
+        <span><?= number_format($summary['subtotal'], 2, ',', '.') ?>€</span>
+      </div><!-- /.subtotal -->
 
       <div class="discount font-extralight text-dark-grey flex justify-between">
         <span>
@@ -186,36 +228,31 @@
           </form>
         <?php endif; ?>
 
-        <div class="form-group w-full mt-4">
-          <label class="flex  gap-2 cursor-pointer">
-            <input type="checkbox" name="terms" class="" required>
-            <span class="text-sm leading-tight">
-              Ik ga akkoord met de
-              <a href="/privacy-policy" class="text-blue hover:underline">privacy policy</a>
-              en de
-              <a href="#" class="text-blue hover:underline">gebruikersvoorwaarden</a>.
-            </span>
-          </label>
+        <form action="checkoutController.php" method="post" class="w-full mt-4">
+          <div class="form-group w-full">
+            <label class="flex gap-2 cursor-pointer">
+              <input type="checkbox" name="terms" class="" required>
+              <span class="text-sm leading-tight">
+                Ik ga akkoord met de
+                <a href="extraInfoController.php?page=privacy" class="text-blue hover:underline">privacy policy</a>
+                en de
+                <a href="extraInfoController.php?page=terms" class="text-blue hover:underline">gebruikersvoorwaarden</a>.
+              </span>
+            </label>
 
-              <button type="submit"
-                class="btn btn-success mt-2 w-full text-center p-1 bg-green rounded-lg text-white border-2 border-green duration-155 cursor-pointer hover:bg-white hover:text-green">
-                Verder naar bestellen
-              </button>
-            </div><!-- form-group -->
-        </div><!-- /.form-group -->
+            <button type="submit"
+              class="btn btn-success mt-2 w-full text-center p-1 bg-green rounded-lg text-white border-2 border-green duration-155 cursor-pointer hover:bg-white hover:text-green">
+              Verder naar bestellen
+            </button>
+          </div><!-- form-group -->
         </form>
+
       </div><!-- /.discount-section -->
     </div>
-  </div><!-- /.flex gap-2 -->
   </div><!-- /.bg-white -->
+  </div><!-- /.flex flex-col md:flex-row -->
 
   <?php include_once "App/Views/components/footer.php"; ?>
-  </div><!-- /.form-group -->
-  </form>
-  </div><!-- /.discount-section -->
-  </div>
-  </div><!-- /.bg-white -->
-  </div><!-- /.flex flex-col sm:flex-row -->
 </body>
 
 </html>

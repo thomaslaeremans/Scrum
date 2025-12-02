@@ -176,4 +176,13 @@ class CartService
             $this->removePromoCode();
         }
     }
+
+    /**
+     * Clear the entire cart.
+     */
+    public function clearCart(): void
+    {
+        $_SESSION[$this->sessionCart] = [];
+        $this->removePromoCode();
+    }
 }
