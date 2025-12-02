@@ -9,18 +9,22 @@ nav ul li {
     list-style-type: none;
     padding: .5em 1em;
 }
-
-.amountValue::-webkit-inner-spin-button,
-.amountValue::-webkit-outer-spin-button {
-  -webkit-appearance: none !important;
-  margin: 0;
-}
-
-/* Firefox */
-.amountValue {
-  -moz-appearance: textfield !important;
-  appearance: textfield !important;
 /* Voorkom inschuiven bij eerste render */
 .no-transition {
   transition: none !important;
 }
+
+/* Chrome, Safari, Edge, Opera */
+/* Chrome, Edge, Safari, Opera */
+input[type="number"].amountValue::-webkit-inner-spin-button,
+input[type="number"].amountValue::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type="number"].amountValue {
+  -moz-appearance: textfield;
+}
+
