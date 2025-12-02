@@ -43,4 +43,21 @@ class ProductCategoryDAO extends AbstractDataHandler
 
         return $counts;
     }
+
+    public function getCategoryByProductId(int $productId): int
+    {
+        $this->connectToDB();
+
+        $sql = "SELECT categorieId 
+            FROM artikelcategorieen 
+            WHERE artikelId = :artikelId 
+            LIMIT 1";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['artikelId' => $productId]);
+
+        $categorieId = $stmt->fetchColumn();
+
+        return $categorieId !== false ? (int)$categorieId : 0;
+    }
 }

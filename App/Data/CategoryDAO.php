@@ -26,4 +26,13 @@ class CategoryDAO extends AbstractDataHandler
 
         return $result;
     }
+    public function getCategoryNameById(int $categoryId): ?string
+    {
+        $sql = "SELECT naam FROM categorieen WHERE categorieId = :categorieId";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['categorieId' => $categoryId]);
+
+        $name = $stmt->fetchColumn();
+        return $name !== false ? $name : null;
+    }
 }
