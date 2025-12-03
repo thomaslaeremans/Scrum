@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace App\Service;
+namespace App\Services;
 
 require_once __DIR__ . '/../Data/ClientDataDAO.php';
-require_once __DIR__ . '/SessionService.php';
+require_once __DIR__ . '/../Entities/Client.php';
 
 use App\Data\ClientDataDAO;
-use App\Services\SessionService;
+use App\Entities\Client;
 
 class ClientService
 {
@@ -18,18 +18,13 @@ class ClientService
         $this->dao = new ClientDataDAO();
     }
 
-    public function getCurrentUserData(): ?array
+    public function getCurrentUser(string $email): ?Client
     {
-        $user = SessionService::getUser();
-        if (!$user) {
-            return null;
-        }
+        return $this->dao->getClientByEmail($email);
+    }
 
-        $email = method_exists($user, 'getName') ? $user->getName() : null;
-        if (!$email) {
-            return null;
-        }
-
-        return $this->dao->getClientDataByEmail($email);
+    public function updateClient(Client $client): bool
+    {
+        return $this->dao->updateClient($client);
     }
 }

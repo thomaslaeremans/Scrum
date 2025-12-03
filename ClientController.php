@@ -3,41 +3,34 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/App/Services/ClientService.php';
 require_once __DIR__ . '/App/Services/SessionService.php';
+require_once __DIR__ . '/App/Data/RegisterDao.php';
 
-use App\Service\ClientService;
+use App\Services\ClientService;
 use App\Services\SessionService;
+use App\Data\RegisterDao;
 
-class ClientController
-{
-    private ClientService $service;
+session_start();
 
-    public function __construct()
-    {
-        $this->service = new ClientService();
-    }
+$service = new ClientService();
+$errors = [];
+$success = null;
 
-    public function showCurrentUser(): void
-    {
-        if (session_status() !== PHP_SESSION_ACTIVE) {
-            session_start();
-        }
+// Huidige gebruiker ophalen
+$user = SessionService::getUser();
+$email = $user ? $user->getName() : null;
+if (!$email)
+    die("Niet ingelogd");
 
-        $clientData = $this->service->getCurrentUserData();
-        $error = null;
+// Clientgegevens ophalen
+$client = $service->getCurrentUser($email);
 
-        if (!$clientData) {
-            $error = "Geen ingelogde gebruiker of geen gegevens beschikbaar.";
-        }
-
-        $viewPath = __DIR__ . '/App/Views/ClientView.php';
-        if (!file_exists($viewPath)) {
-            die("View niet gevonden op: $viewPath");
-        }
-
-        include $viewPath;
-    }
+// Plaatsen ophalen voor dropdown
+try {
+    $dao = new RegisterDao();
+    $plaatsOptions = $dao->getAllPlaatsen();
+} catch (Exception $e) {
+    $errors[] = "Kon plaatsen niet ophalen: " . $e->getMessage();
 }
 
-// Run the controller
-$controller = new ClientController();
-$controller->showCurrentUser();
+$title = "Mijn account";
+require __DIR__ . '/App/Views/ClientView.php';
