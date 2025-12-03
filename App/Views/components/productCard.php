@@ -1,65 +1,67 @@
 <!-- Card 1-->
-<div class="w-full bg-white shadow-md rounded-md p-2">
+<div class="w-full bg-white shadow-md rounded-md p-2 border-2 border-white hover:border-blue">
     <?php $randomImageId = rand(1, 1000); ?>
 
-    <!--Image product-->
-    <div class="w-full">
-        <img src="https://picsum.photos/1200/675?random=<?= $randomImageId ?>" srcset="
-            https://picsum.photos/400/250?random=<?= $randomImageId ?> 400w,
-            https://picsum.photos/800/450?random=<?= $randomImageId ?> 800w,
-            https://picsum.photos/1200/675?random=<?= $randomImageId ?> 1200w
-        " sizes="(max-width: 640px) 400px,
-               (max-width: 1024px) 800px,
-               1200px" alt="Product afbeelding" class="w-full h-auto rounded-lg">
-    </div>
-    <!--Title & heart icon-->
-    <div class="flex justify-between mt-2 gap-1">
-        <h2 class="text-lg font-medium">
-            <?= ucfirst(htmlspecialchars($product->getName())) ?>
-        </h2>
-        <!-- No priority !!!
-                <div class="bg-white rounded-full shadow-lg w-6 h-4 flex items-center justify-center"> <a href="#"><img src="public/img/heart.png" alt="Heart icon" class="w-2"></a>
-                </div>-->
-    </div>
+    <a href="./productDetailController.php" target="_blank" rel="noopener noreferrer">
+        <!--Image product-->
+        <div class="w-full">
+            <img src="https://picsum.photos/1200/675?random=<?= $randomImageId ?>" srcset="
+                    https://picsum.photos/400/250?random=<?= $randomImageId ?> 400w,
+                    https://picsum.photos/800/450?random=<?= $randomImageId ?> 800w,
+                    https://picsum.photos/1200/675?random=<?= $randomImageId ?> 1200w
+                " sizes="(max-width: 640px) 400px,
+                       (max-width: 1024px) 800px,
+                       1200px" alt="Product afbeelding" class="w-full h-auto rounded-lg">
+        </div>
+        <!--Title & heart icon-->
+        <div class="flex justify-between mt-2 gap-1">
+            <h2 class="text-lg font-medium">
+                <?= ucfirst(htmlspecialchars($product->getName())) ?>
+            </h2>
+            <!-- No priority !!!
+                        <div class="bg-white rounded-full shadow-lg w-6 h-4 flex items-center justify-center"> <a href="#"><img src="public/img/heart.png" alt="Heart icon" class="w-2"></a>
+                        </div>-->
+        </div>
 
-    <!--Stars & reviews-->
-    <!--
-<div class="flex gap-2 my-1">
-  <div class="flex items-center gap-0.5 cursor-pointer hover:text-yellow-400">
-    <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
-    <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
-    <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
-    <i class="fa-regular fa-star"></i>
-    <i class="fa-regular fa-star"></i>
-  </div>
-  <div>
-    <p class="text-grey whitespace-nowrap">
-      (12 reviews)
-      placeholder: later $product->getReviewCount() ?? 0 
-    </p>
-  </div>
-</div>
--->
-    <!-- Description -->
-    <div>
-        <p class="text-gray-300 text-sm">
-            <?= htmlspecialchars($product->getDescription() ?? 'Geen beschrijving beschikbaar.') ?>
-        </p>
-    </div>
+        <!--Stars & reviews-->
+        <!--
+        <div class="flex gap-2 my-1">
+          <div class="flex items-center gap-0.5 cursor-pointer hover:text-yellow-400">
+            <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+            <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+            <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+            <i class="fa-regular fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+          </div>
+          <div>
+            <p class="text-grey whitespace-nowrap">
+              (12 reviews)
+              placeholder: later $product->getReviewCount() ?? 0 
+            </p>
+          </div>
+        </div>
+        -->
+        <!-- Description -->
+        <div>
+            <p class="text-gray-300 text-sm">
+                <?= htmlspecialchars($product->getDescription() ?? 'Geen beschrijving beschikbaar.') ?>
+            </p>
+        </div>
 
-    <!-- Stock & price-->
-    <div class="flex justify-between mt-1 mb-2.5">
-        <?php if ($product->getStock() > 0): ?>
-            <span class="text-blue border rounded-md border-solid border-blue p-0.5 text-sm">Op voorraad</span>
-        <?php else: ?>
-            <span class="text-red-600 border rounded-md border-solid border-red-600 p-0.5">
-                Niet op voorraad
+        <!-- Stock & price-->
+        <div class="flex justify-between mt-1 mb-2.5">
+            <?php if ($product->getStock() > 0): ?>
+                <span class="text-blue border rounded-md border-solid border-blue p-0.5 text-sm">Op voorraad</span>
+            <?php else: ?>
+                <span class="text-red-600 border rounded-md border-solid border-red-600 p-0.5">
+                    Niet op voorraad
+                </span>
+            <?php endif; ?>
+            <span class="text-2xl font-semibold text-pink">
+                <?= number_format($product->getPrice(), 2, ',', '.') ?> €
             </span>
-        <?php endif; ?>
-        <span class="text-2xl font-semibold text-pink">
-            <?= number_format($product->getPrice(), 2, ',', '.') ?> €
-        </span>
-    </div>
+        </div>
+    </a>
 
     <!-- Form POST -> choose amount + add to cart  -->
     <form action="cartController.php" method="post" class="flex justify-between items-center gap-1">
