@@ -93,6 +93,17 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    // Prijsvelden auto-submitten bij focus-out
+    ['price-min-input', 'price-max-input'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.addEventListener('blur', function () {
+                localStorage.setItem('sidebarOpen', 'true');
+                document.getElementById('filterForm').submit();
+            });
+        }
+    });
+
     // Filter resultaten knop → overlay sluiten
     const filterBtn = document.getElementById('filterSubmitBtn');
     if (filterBtn) {
@@ -105,5 +116,19 @@ document.addEventListener('DOMContentLoaded', function () {
     const sidebar = document.getElementById('sidebar');
     if (sidebar) {
         sidebar.classList.remove('no-transition');
+    }
+});
+
+// Scrollpositie onthouden vóór submit/reload
+window.addEventListener('beforeunload', function () {
+    localStorage.setItem('scrollPosition', window.scrollY);
+});
+
+// Scrollpositie herstellen na reload
+document.addEventListener('DOMContentLoaded', function () {
+    const scrollPos = localStorage.getItem('scrollPosition');
+    if (scrollPos) {
+        window.scrollTo(0, parseInt(scrollPos, 10));
+        localStorage.removeItem('scrollPosition'); // optioneel: éénmalig gebruiken
     }
 });

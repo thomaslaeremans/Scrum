@@ -71,4 +71,14 @@ class CategoryService
 
         return $tree;
     }
+
+    public function getCategoryByProductId(int $productId): int
+    {
+        return $this->productCategoryDao->getCategoryByProductId($productId);
+    }
+
+    public function getCategoryNameById(int $categoryId): string
+    {
+        return $this->categoryDao->getCategoryNameById($categoryId);
+    }
 }
