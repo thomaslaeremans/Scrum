@@ -11,7 +11,7 @@
 
     <div class="flex flex-col md:flex-row p-2 gap-2 mt-2 flex-wrap">
         <div class="left-side md:flex-1">
-            <h1 class="text-h4">Huishoudemmer inhoud 10l</h1><!-- /.text-h1 -->
+            <h1 class="text-h4"> <?= ucfirst(htmlspecialchars($product->getName())) ?></h1><!-- /.text-h1 -->
             <div class="review-star-text flex justify-between">
                 <div class="ratings">
                     <span class="fa fa-star checked"></span>
@@ -27,35 +27,40 @@
 
         <div class="right-side md:flex-1 lg:mt-8">
             <div class="flex justify-between flex-wrap gap-1">
-                <p class="text-h4">29,95€</p>
-                <button
-                    class="btn text-center p-1.5 py-1 bg-white rounded-lg text-pink border-2 border-pink duration-155">
-                    Op voorraad
-                </button>
-                <button
-                    class="hidden btn text-center p-1.5 py-1 bg-white rounded-lg text-pink border-2 border-pink duration-155">
-                    Niet in voorraad
-                </button>
-                <p class="w-full text-dark-grey font-light leading-none">Er zijn nog 5 artikels beschikbaar in voorraad
+                <p class="text-h4"><?= ucfirst(htmlspecialchars($product->getPrice())) ?> €</p>
+                <?php if ($product->getStock() > 0): ?>
+                    <button
+                        class="btn text-center p-1.5 py-1 bg-white rounded-lg text-pink border-2 border-pink duration-155">
+                        Op voorraad
+                    </button>
+                <?php else: ?>
+                    <button
+                        class="btn text-center p-1.5 py-1 bg-white rounded-lg text-pink border-2 border-pink duration-155">
+                        Niet in voorraad
+                    </button>
+                <?php endif; ?>
+
+                <p class="w-full text-dark-grey font-light leading-none">Er zijn nog <?= ucfirst(htmlspecialchars($product->getStock())) ?> artikels beschikbaar in voorraad
                 </p>
+
+
+
+
                 <div class="product-description leading-none">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris mollis varius porta. Donec
-                    scelerisque gravida felis et consequat. Phasellus et erat in urna ultrices egestas eget nec
-                    lectusgravida felis et consequat. Phasellus et erat in urna ultrices egestas eget nec lectusgravida
-                    felis et consequat. Phasellus et erat in urna ultrices egestas eget nec lectus.
-                    <br><br>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris mollis varius porta. Donec
-                    scelerisque gravida felis et consequat. Phasellus et erat in urna ultrices egestas eget nec lectus
+                    <?= ucfirst(htmlspecialchars($product->getDescription())) ?>
                 </div><!-- /.product-description -->
 
                 <div class="add-to-shoppingcard flex justify-between w-full gap-1 md:justify-start">
-                    <input type="number" name="productAmount" value="1" min="1"
-                        class="border border-gray-300 rounded-lg w-6 h-a sm:w-6 lg:w-6 p-1">
-                    <div class="div">
-                        <button type="submit" class="bg-green text-white rounded-xl font-regular p-1 text-sm w-full cursor-pointer 
-                            hover:bg-white hover:text-green border-2 border-green">Toevoegen
-                            aan winkelmand</button>
-                    </div><!-- /.div -->
+                    <form action="cartController.php" method="post">
+                        <input type="hidden" name="action" value="add">
+                        <input type="hidden" name="productId" value="<?= (int) $product->getProductId() ?>">
+                        <input class="border border-gray-300 rounded-lg w-6 h-4 sm:w-6 lg:w-6 p-1" type="number" name="productAmount" value="1" min="1" max="<?= $product->getStock() ?>" disabled>
+                        <div class="div">
+                            <button type="submit" class="bg-green text-white rounded-xl font-regular p-1 text-sm w-full cursor-pointer 
+                            hover:bg-white hover:text-green border-2 border-green" disabled>Toevoegen
+                                aan winkelmand</button>
+                        </div><!-- /.div -->
+                    </form>
                 </div><!-- /.add-to-shoppingcard -->
             </div><!-- /.flex -->
         </div><!-- /.right-side -->

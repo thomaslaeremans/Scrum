@@ -1,8 +1,7 @@
 <!-- Card 1-->
 <div class="w-full bg-white shadow-md rounded-md p-2 border-2 border-white hover:border-blue">
     <?php $randomImageId = rand(1, 1000); ?>
-
-    <a href="./productDetailController.php" target="_blank" rel="noopener noreferrer">
+    <a href="./productDetailController.php?id=<?= htmlspecialchars($product->getProductId()) ?>" target="_blank" rel="noopener noreferrer">
         <!--Image product-->
         <div class="w-full">
             <img src="https://picsum.photos/1200/675?random=<?= $randomImageId ?>" srcset="
