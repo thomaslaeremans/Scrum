@@ -27,7 +27,8 @@ $categoryTree = $categoryService->getCategoryTreeWithCounters();
 //5. user ophalen als die bestaat
 $user = SessionService::getUser();
 $username = $user ? $user->getName() : null;
-
+$clientDAO = new \App\Data\ClientDataDAO();
+$fullName = $username ? $clientDAO->getFullNameByEmail($username) : null;
 
 require_once 'bootstrap.php';
 

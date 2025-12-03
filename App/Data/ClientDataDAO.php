@@ -136,4 +136,32 @@ class ClientDataDAO extends AbstractDataHandler
             $this->disconnect();
         }
     }
+    public function getFullNameByEmail(string $email): ?string
+    {
+        $this->connectToDB();
+        try {
+            $sql = "
+            SELECT COALESCE(np.voornaam, cp.voornaam) AS voornaam,
+                   COALESCE(np.familienaam, cp.familienaam) AS familienaam
+            FROM gebruikersaccounts ga
+            LEFT JOIN natuurlijkepersonen np ON np.gebruikersAccountId = ga.gebruikersAccountId
+            LEFT JOIN contactpersonen cp ON cp.gebruikersAccountId = ga.gebruikersAccountId
+            WHERE ga.emailadres = :email
+            LIMIT 1
+        ";
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->execute([':email' => $email]);
+            $row = $stmt->fetch(\PDO::FETCH_ASSOC);
+        } catch (\PDOException $e) {
+            $this->disconnect();
+            return null;
+        }
+        $this->disconnect();
+
+        if (!$row)
+            return null;
+
+        return trim($row['voornaam'] . ' ' . $row['familienaam']);
+    }
+
 }
