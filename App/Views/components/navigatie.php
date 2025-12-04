@@ -30,12 +30,13 @@
                 <!-- Icons -->
                 <div class="flex items-center space-x-4">
                     <?php if (isset($user)): ?>
-                        <a href="ClientController.php" class="text-white text-2xl"><i class="fa-solid fa-user"></i></a>
+                        <a href="personalInformationController.php" class="text-white text-2xl"><i
+                                class="fa-solid fa-user"></i></a>
                     <?php endif; ?>
                     <a href="#" class="text-white text-2xl"><i class="fa-solid fa-heart"></i></a>
                     <a href="shoppingCardController.php" class="relative text-white text-2xl mr-4">
                         <i class="fa-solid fa-cart-shopping"></i>
-                        <?php if ($cartService->getTotalItems() !== 0): ?>
+                        <?php if (isset($cartService) && $cartService->getTotalItems() !== 0): ?>
                             <span
                                 class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-3 h-3 flex items-center justify-center">
                                 <?= $cartService->getTotalItems(); ?>
@@ -92,5 +93,5 @@
                 </div>
             </div>
         </div>
-    </div>   
+    </div>
 </nav>

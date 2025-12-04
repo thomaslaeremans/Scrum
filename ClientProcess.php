@@ -54,5 +54,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Redirect terug naar view
-header('Location: ClientController.php');
+header('Location: personalInformationController.php');
 exit;
