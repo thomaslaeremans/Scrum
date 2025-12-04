@@ -16,9 +16,7 @@
                   <?= $order->getPaymentCode() ?>  |   <?= $order->getOrderDate()->format('d-m-Y H:i') ?>
                 </p>
             </div>
-            <div class="" >
-                <p class="font-semibold text-sm mt-2">Totaal: € </p>   
-            </div>    
+  
         </div>
 
         <hr class="my-2 text-gray-300">
