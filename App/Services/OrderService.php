@@ -25,10 +25,12 @@ class OrderService
 
         $totWithDiscount = $subTotal - $discount;
 
-        $totWithVat = $totWithDiscount * $this->vat;
+        $vatAmount = $totWithDiscount * $this->vat;
 
-        $total = $totWithDiscount + $totWithVat;
+        $total = $totWithDiscount;
 
-        return ['subTot' => $subTotal, 'disocunt' => $discount, 'vat' => $this->vat, 'total' => $total,];
+        $netto = $subTotal - $vatAmount;
+
+        return ['subTot' => $netto, 'discount' => $discount, 'vat' => $this->vat, 'vatAmount' => $vatAmount, 'total' => $total,];
     }
 }

@@ -70,7 +70,7 @@ class Product
     }
     public function getPrice(): float
     {
-        return $this->price; // BTW zal berekend worden in de service laag, klant dan makkelijk de btw verhogen of verlagen
+        return $this->price * 1.21;
     }
     public function getWeightInGrams(): int
     {

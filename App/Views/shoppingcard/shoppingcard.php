@@ -163,7 +163,7 @@
           <hr class="border-grey">
 
           <div class="subtotal font-extralight text-dark-grey flex justify-between">
-            <span>Subtotaal</span>
+            <span>Subtotaal <i>exl. BTW</i></span>
             <span><?= number_format($summary['subTot'], 2, ',', '.') ?>€</span>
           </div><!-- /.subtotal -->
 
@@ -185,7 +185,7 @@
 
           <div class="vatFee font-extralight text-dark-grey flex justify-between">
             <span>BTW</span>
-            <span>21%</span>
+            <span><?= number_format($summary['vatAmount'], 2, ',', '.') ?>€</span>
           </div><!-- /.tax -->
 
           <div class="total flex justify-between">
