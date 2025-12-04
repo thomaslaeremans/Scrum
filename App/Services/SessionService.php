@@ -1,5 +1,6 @@
 <?php
 namespace App\Services;
+
 use App\Entities\User;
 require_once __DIR__ . '/../Entities/User.php';
 
@@ -22,11 +23,13 @@ class SessionService
         self::start();
         unset($_SESSION['user']);
     }
+
     private static function start()
     {
         if (session_status() !== PHP_SESSION_ACTIVE)
             session_start();
     }
+
     public static function addError(string $message): void
     {
         self::start();
@@ -38,10 +41,9 @@ class SessionService
         self::start();
         if (!empty($_SESSION['login_error'])) {
             $msg = $_SESSION['login_error'];
-            unset($_SESSION['login_error']); // remove after reading
+            unset($_SESSION['login_error']);
             return $msg;
         }
         return null;
     }
-
 }

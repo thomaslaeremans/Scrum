@@ -53,8 +53,6 @@ class ProductDAO extends AbstractDataHandler
             );
         }
         return $productList;
-
-
     }
 
     public function getProductById(int $productId): ?Product
@@ -105,39 +103,56 @@ class ProductDAO extends AbstractDataHandler
         );
     }
 
-    public function fetchByCategory(array $categoryIds): array
+    public function fetchFiltered(array $categoryIds = [], ?string $keyword = null, ?float $priceMin = null, ?float $priceMax = null): array
     {
         $this->connectToDB();
 
-        if (empty($categoryIds)) {
-            return $this->getAllProducts();
-        }
-
-        $placeholders = implode(',', array_fill(0, count($categoryIds), '?'));
-
         $sql = "
-        SELECT DISTINCT 
-    a.artikelId       AS productId,
-    a.ean             AS ean,
-    a.naam            AS name,
-    a.beschrijving    AS description,
-    a.prijs           AS price,
-    a.gewichtInGram   AS weightInGrams,
-    a.bestelpeil      AS reorderLevel,
-    a.voorraad        AS stock,
-    a.minimumVoorraad AS minimumStock,
-    a.maximumVoorraad AS maximumStock,
-    a.levertijd       AS deliveryTime,
-    a.aantalBesteldLeverancier AS numberOrderedSupplier,
-    a.maxAantalInMagazijnPlaats AS maxNumberInWarehouse,
-    a.leveranciersId  AS supplierId
-FROM artikelen a
-JOIN artikelcategorieen ac ON ac.artikelId = a.artikelId
-WHERE ac.categorieId IN ($placeholders)
+        SELECT DISTINCT
+            a.artikelId       AS productId,
+            a.ean             AS ean,
+            a.naam            AS name,
+            a.beschrijving    AS description,
+            a.prijs           AS price,
+            a.gewichtInGram   AS weightInGrams,
+            a.bestelpeil      AS reorderLevel,
+            a.voorraad        AS stock,
+            a.minimumVoorraad AS minimumStock,
+            a.maximumVoorraad AS maximumStock,
+            a.levertijd       AS deliveryTime,
+            a.aantalBesteldLeverancier AS numberOrderedSupplier,
+            a.maxAantalInMagazijnPlaats AS maxNumberInWarehouse,
+            a.leveranciersId  AS supplierId
+        FROM artikelen a
     ";
 
+        $params = [];
+        $conditions = [];
+
+        if (!empty($categoryIds)) {
+            $placeholders = implode(',', array_fill(0, count($categoryIds), '?'));
+            $sql .= " JOIN artikelcategorieen ac ON ac.artikelId = a.artikelId ";
+            $conditions[] = "ac.categorieId IN ($placeholders)";
+            $params = array_merge($params, $categoryIds);
+        }
+
+        if ($keyword) {
+            $conditions[] = "a.naam LIKE ?";
+            $params[] = '%' . $keyword . '%';
+        }
+
+        if ($priceMin !== null && $priceMax !== null) {
+            $conditions[] = "(a.prijs * 1.21) BETWEEN ? AND ?";
+            $params[] = $priceMin;
+            $params[] = $priceMax;
+        }
+
+        if (!empty($conditions)) {
+            $sql .= " WHERE " . implode(" AND ", $conditions);
+        }
+
         $stmt = $this->pdo->prepare($sql);
-        $stmt->execute($categoryIds);
+        $stmt->execute($params);
 
         $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
         $products = [];
@@ -161,5 +176,19 @@ WHERE ac.categorieId IN ($placeholders)
         }
 
         return $products;
+    }
+
+    public function getMinMaxPrice(): array
+    {
+        $this->connectToDB();
+
+        $sql = "SELECT MIN(a.prijs) AS minPrice, MAX(a.prijs) AS maxPrice FROM artikelen a";
+        $stmt = $this->pdo->query($sql);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return [
+            'min' => (float) $row['minPrice'],
+            'max' => (float) $row['maxPrice'],
+        ];
     }
 }

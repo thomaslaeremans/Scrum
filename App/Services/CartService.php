@@ -84,4 +84,18 @@ class CartService
             'tot' => $tot
         ];
     }
+
+    public function getProductCount(): int
+    {
+        return count($this->getCart());
+    }
+
+    public function getTotalItems(): int
+    {
+        $total = 0;
+        foreach ($this->getCart() as $amount) {
+            $total += (int)$amount;
+        }
+        return $total;
+    }
 }

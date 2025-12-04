@@ -17,7 +17,8 @@ $cartTotal = $cart['tot'];
 //5. user ophalen als die bestaat
 $user = SessionService::getUser();
 $username = $user ? $user->getName() : null;
-
+$clientDAO = new \App\Data\ClientDataDAO();
+$klantId = $username ? $clientDAO->getKlantIdByEmail($username) : null;
 // Page title
 $title = 'Log In';
 
