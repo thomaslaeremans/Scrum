@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <title>Gebruikersvoorwaarden Prularia</title>
     <style>
         body {
@@ -34,6 +35,7 @@
 </head>
 
 <body>
+    <a href="<?php echo $_SERVER['HTTP_REFERER'] ?? 'index.php'; ?>" class="underline hover:opacity-80"><i class="fa-solid fa-arrow-left"> </i> Ga terug</a>
     <h1>Gebruikersvoorwaarden Prularia</h1>
     <p><strong>Ingangsdatum:</strong> [vul datum in]</p>
 
