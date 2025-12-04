@@ -20,7 +20,7 @@ $categoryService = new CategoryService();
 $error = $_SESSION['error'] ?? null;
 
 // Flash promo-meldingen
-$promoError   = $_SESSION['promo_error']   ?? null;
+$promoError = $_SESSION['promo_error'] ?? null;
 $promoSuccess = $_SESSION['promo_success'] ?? null;
 unset($_SESSION['error'], $_SESSION['promo_error'], $_SESSION['promo_success']);
 
@@ -38,10 +38,10 @@ $summary = $orderService->vatPromoTotal(['subTot' => $subTot], $promo);
 
 
 // User (optioneel)
-$user     = SessionService::getUser();
+$user = SessionService::getUser();
 $username = $user ? $user->getName() : null;
 $clientDAO = new \App\Data\ClientDataDAO();
-$klantId = $username ? $clientDAO->getKlantIdByEmail($username) : null;
+$fullName = $username ? $clientDAO->getFullNameByEmail($username) : null;
 // Page title
 $title = 'Winkelwagen';
 
