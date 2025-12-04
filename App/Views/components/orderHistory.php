@@ -1,7 +1,6 @@
 <?php include_once 'App/Views/components/head.php'; ?>
 
 <div class="mt-4">
-<h1 class="text-1xl font-bold mb-2 bg-[blue] text-center text-white p-1">Mijn Bestellingen</h1>
 
 <?php if (empty($orders)): ?>
     <p class="text-gray-600">Je hebt nog geen bestellingen geplaatst.</p>

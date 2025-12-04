@@ -23,6 +23,6 @@ $orders = $service->getOrderHistoryForUser($klantId);
 
 
 $title = 'Mijn account';
-$view = 'App/Views/components/myAccount.php';
+$view = 'App/Views/components/orderHistory.php';
 
 include $view;
