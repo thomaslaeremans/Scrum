@@ -9,8 +9,10 @@ require __DIR__ . '/vendor/autoload.php';
 use App\Services\SessionService;
 use App\Services\CartService;
 use App\Services\OrderService;
+use App\Services\CategoryService;
 
 $cartService = new CartService();
+$categoryService = new CategoryService();
 
 //$cartTotal = $cart['tot'];
 

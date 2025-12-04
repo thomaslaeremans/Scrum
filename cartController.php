@@ -6,10 +6,13 @@ session_start();
 
 require __DIR__ . '/vendor/autoload.php';
 
+
 use App\Services\CartService;
 use App\Exceptions\CartException;
 
+
 $cartService = new CartService();
+
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header("Location: shoppingCardController.php");

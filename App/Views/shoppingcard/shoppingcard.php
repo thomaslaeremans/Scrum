@@ -1,3 +1,6 @@
+<?php
+var_dump($cartItems);
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -38,10 +41,18 @@
 
           <div class="products flex flex-col flex-wrap gap-1 gap-y-2">
             <?php foreach ($cartItems as $item): ?>
+              <!-- data voor de juiste afbeelding -->
+              <?php $productId = $item['id'];
+              $categoryId = $categoryService->getCategoryByProductId($productId);
+              $categoryName = $categoryService->getCategoryNameById($categoryId);
+              var_dump($categoryName);
+              include_once('App/Helper/CategoryImages.php');
+              $imageUrl = $categoryLinks[strtolower($categoryName)] ?? "https://picsum.photos/1200/675";
+              ?>
               <div
                 class="product-shopping-card border-2 border-grey p-2 rounded-xl flex justify-between items-center flex-wrap gap-y-2 sm:w-full sm:flex-row">
                 <div class="product-heading flex  gap-1 w-full flex-wrap">
-                  <img src="https://dummyimage.com/120x120" alt="" srcset=""
+                  <img class="w-13 h-15 object-cover" src="<?= htmlspecialchars($imageUrl) ?>" alt="product afbeelding" srcset=""
                     class="w-full max-h-full object-cover ob sm:w-auto">
                   <div class="product-info w-full flex flex-col justify-between sm:flex-1">
                     <h3 class="text-h6 font-semibold break-words"><?= htmlspecialchars($item['name']) ?></h3>
