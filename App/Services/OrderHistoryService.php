@@ -23,12 +23,12 @@ class OrderHistoryService
     {
         $orders = [];
 
-        // Fetch orders
+    
         $orderRows = $this->orderDAO->getOrdersByClientId($klantId);
 
         foreach ($orderRows as $row) {
 
-            // Fix NULL annulatiedatum
+            // Nullable data 
            $besteldatum = new DateTime($row['besteldatum']);
             $annulatieDatum = !empty($row['annulatiedatum']) ? new DateTime($row['annulatiedatum']) : null;
             $refundCode = $row['terugbetalingscode'] ?? "";
@@ -62,12 +62,12 @@ class OrderHistoryService
 
             $order->setStatusName($statusName);
 
-            // Fetch order lines
+          
             $lineRows = $this->orderDAO->getOrderLinesByOrderId($order->getOrderId());
 
             foreach ($lineRows as $line) {
 
-                // Create Product entity
+               
                 $product = new Product(
                     (int)$line['productId'],
                     $line['ean'],
@@ -84,7 +84,7 @@ class OrderHistoryService
                     (int)$line['supplierId']
                 );
 
-                // Create OrderLine entity
+           
                 $orderLine = new OrderLine(
                     (int)$line['bestellijnId'],
                     (int)$line['bestelId'],
@@ -93,10 +93,10 @@ class OrderHistoryService
                     (int)$line['aantalGeannuleerd']
                 );
 
-                // Attach product to order line
+              
                 $orderLine->setProduct($product);
 
-                // Add order line to order
+                
                 $order->addOrderLine($orderLine);
             }
 

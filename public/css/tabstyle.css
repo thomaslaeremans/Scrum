@@ -1,0 +1,8 @@
+.tab-btn {
+  border-left: 4px solid transparent; 
+}
+
+.tab-btn.active-tab {
+  border-left-color: #4f46e5; 
+  background-color: #f9fafb; 
+}

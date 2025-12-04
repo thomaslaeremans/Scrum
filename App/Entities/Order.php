@@ -158,7 +158,7 @@ public function getDeliveryAddressId(): int
 }
 
 
-//orderline
+//orderline and status
 
 public function addOrderLine(OrderLine $line): void
 {
