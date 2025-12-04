@@ -37,7 +37,6 @@ $promo = $cartService->getAppliedPromo();
 $summary = $orderService->vatPromoTotal(['subTot' => $subTot], $promo);
 
 
-// User (optioneel)
 $user = SessionService::getUser();
 $username = $user ? $user->getName() : null;
 $clientDAO = new \App\Data\ClientDataDAO();
