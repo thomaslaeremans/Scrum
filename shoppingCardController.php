@@ -8,6 +8,7 @@ require __DIR__ . '/vendor/autoload.php';
 
 use App\Services\SessionService;
 use App\Services\CartService;
+use App\Services\OrderService;
 
 $cartService = new CartService();
 
@@ -15,26 +16,24 @@ $cartService = new CartService();
 
 //error ophalen van cartController
 $error = $_SESSION['error'] ?? null;
-unset($_SESSION['error']);
-
-// Haal alle winkelmandgegevens op
-$cart = $cartService->getCartDetails() ?? [];
-
-// Product met gegevens
-$cartItems = $cart['items'] ?? [];
-
-// Samenvatting
-$summary = [
-    'subtotal'  => $cart['subtotal']  ?? 0,
-    'promoCode' => $cart['promoCode'] ?? null,
-    'discount'  => $cart['discount']  ?? 0,
-    'total'     => $cart['total']     ?? 0,
-];
 
 // Flash promo-meldingen
 $promoError   = $_SESSION['promo_error']   ?? null;
 $promoSuccess = $_SESSION['promo_success'] ?? null;
-unset($_SESSION['promo_error'], $_SESSION['promo_success']);
+unset($_SESSION['error'], $_SESSION['promo_error'], $_SESSION['promo_success']);
+
+// Haal alle winkelmandgegevens op
+$cartDetails = $cartService->getCartDetails() ?? [];
+
+// Product met gegevens
+$cartItems = $cartDetails['items'] ?? [];
+$subTot = $cartDetails['subTot'] ?? 0;
+
+// Samenvatting
+$orderService = new OrderService();
+$promo = $cartService->getAppliedPromo();
+$summary = $orderService->vatPromoTotal(['subTot' => $subTot], $promo);
+
 
 // User (optioneel)
 $user     = SessionService::getUser();

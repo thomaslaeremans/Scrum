@@ -100,7 +100,7 @@ class CartService
     {
         $cart = $this->getCart();
         $details = []; //product lijn gegevens
-        $subtotal = 0; // subtotaal bedrag winkelmand
+        $subTot = 0; // subtotaal bedrag winkelmand
 
         foreach ($cart as $productId => $amount) {
             $product = $this->productService->getById($productId);
@@ -115,107 +115,44 @@ class CartService
                 $_SESSION[$this->sessionCart][$productId] = $amount;
             }
 
-            $subTot = $product->getPrice() * $amount;
+            $productTot = $product->getPrice() * $amount; // van eenzelfde product
 
             $details[] = [
                 'id' => $product->getProductId(),
-                'image' => 'https://dummyimage.com/250x150', // veranderen wanneer we afbeelding hebben
+                'image' => '/App/img/{$product->getName()}.png', // veranderen wanneer we afbeelding hebben
                 'name' => $product->getName(),
                 'stock' => $product->getStock(),
                 'price' => $product->getPrice(),
-                'subTot' => $subTot,
+                'productTot' => $productTot,
                 'amount' => $amount,
                 'ean' => $product->getEan(),
             ];
 
-            $subtotal += $subTot;
+            $subTot += $productTot;
         }
 
-        // Get applied promo code and calculate discount
-        $promoCode = $this->getAppliedPromoCode();
-        $discount = 0;
-        $promoCodeName = null;
-
-        if ($promoCode !== null) {
-            $discount = $this->promoCodeService->calculateDiscount($subtotal);
-            $promoCodeName = $promoCode->getName();
-        }
-
-        $total = $this->promoCodeService->calculateTotal($subtotal, $discount);
 
         return [
             'items' => $details,
-            'subtotal' => $subtotal,
-            'promoCode' => $promoCodeName,
-            'discount' => $discount,
-            'total' => $total
+            'subTot' => $subTot,
         ];
     }
 
-    /**
-     * Apply a promo code to the cart.
-     * Returns error message on failure, null on success.
-     */
-    public function applyPromoCode(string $promoCodeName): ?string
-    {
-        $promoCode = $this->promoCodeService->validatePromoCode($promoCodeName);
-
-        if ($promoCode === null) {
-            return "Deze promotiecode bestaat niet of is niet geldig.";
-        }
-
-        if (!$promoCode->isValid()) {
-            return "Deze promotiecode is verlopen of nog niet actief.";
-        }
-
-        // Store promo code name in session
-        $_SESSION[$this->sessionPromo] = $promoCode->getName();
-
-        return null;
-    }
-
-    /**
-     * Remove the applied promo code from the cart.
-     */
-    public function removePromoCode(): void
-    {
-        unset($_SESSION[$this->sessionPromo]);
-    }
-
-    /**
-     * Get the applied promo code object if one exists.
-     */
-    public function getAppliedPromoCode(): ?PromoCode
-    {
-        if (!isset($_SESSION[$this->sessionPromo])) {
-            return null;
-        }
-
-        $promoCodeName = $_SESSION[$this->sessionPromo];
-
-        return $this->promoCodeService->validatePromoCode($promoCodeName);
-    }
-
-    /**
-     * Process promo code after order completion.
-     * Deletes single-use promo codes.
-     */
-    public function processPromoCodeAfterOrder(): void
-    {
-        $promoCode = $this->getAppliedPromoCode();
-
-        if ($promoCode !== null) {
-            $this->promoCodeService->handleSingleUsePromoDeletion($promoCode);
-            $this->removePromoCode();
-        }
-    }
-
-    /**
-     * Clear the entire cart.
-     */
     public function clearCart(): void
     {
         $_SESSION[$this->sessionCart] = [];
-        $this->removePromoCode();
+    }
+
+    /**
+     * Promo code verwijderen
+     */
+    public function removePromoCode(): void
+    {
+        $_SESSION[$this->sessionPromo] = null;
+    }
+
+    public function getAppliedPromo(): ?PromoCode
+    {
+        return $_SESSION[$this->sessionPromo] ?? null;
     }
 }

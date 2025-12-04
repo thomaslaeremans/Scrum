@@ -14,16 +14,12 @@
         <h1 class="font-semibold text-h3">Winkelwagen</h1>
         <hr class="border-grey">
 
-        <?php if (!empty($promoError)): ?>
+        <?php if (!empty($promoError) || !empty($error)): ?>
           <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
-            <?= htmlspecialchars($promoError) ?>
+            <?= htmlspecialchars($promoError ?? $error) ?>
           </div>
         <?php endif; ?>
-        <?php if (!empty($error)): ?>
-          <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
-            <?= htmlspecialchars($error) ?>
-          </div>
-        <?php endif; ?>
+
 
         <?php if (!empty($promoSuccess)): ?>
           <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
@@ -58,7 +54,7 @@
                       </p>
                     </div><!-- /.product-data -->
                     <p class="text-xl w-full text-right">
-                      <?= number_format($item['price'] * $item['amount'], '2', ',', '.') ?>€
+                      <?= number_format($item['productTot'], '2', ',', '.') ?>€
                     </p>
                     <div class="hidden sm:inline-block mt-2">
                       <div class="test flex justify-between w-full">
@@ -89,7 +85,7 @@
                             <form action="cartController.php" method="post">
                               <input type="hidden" name="action" value="remove">
                               <input type="hidden" name="productId" value="<?= $item['id']; ?>">
-                              <button type="submit" class="text-red-600 hover:text-red-800">
+                              <button type="submit" class="text-red-600 hover:text-red-800" onsubmit="return confirm('Weet je zeker dat je dit product wilt verwijderen?');">
                                 <span class="icon-bin2"></span>
                               </button>
                             </form>
@@ -129,7 +125,7 @@
                     <form action="cartController.php" method="post">
                       <input type="hidden" name="action" value="remove">
                       <input type="hidden" name="productId" value="<?= $item['id']; ?>">
-                      <button type="submit" class="text-red-600 hover:text-red-800">
+                      <button type="submit" class="text-red-600 hover:text-red-800" onsubmit="return confirm('Weet je zeker dat je dit product wilt verwijderen?');">
                         <span class="icon-bin2"></span>
                       </button>
                     </form>
@@ -146,7 +142,7 @@
             <form action="cartController.php" method="post">
               <input type="hidden" name="action" value="clear_cart">
               <button type="submit"
-                class="btn text-center p-1.5 py-1 bg-white rounded-lg text-peach border-2 border-peach duration-155 cursor-pointer hover:bg-peach hover:text-white">
+                class="btn text-center p-1.5 py-1 bg-white rounded-lg text-peach border-2 border-peach duration-155 cursor-pointer hover:bg-peach hover:text-white" onsubmit="return confirm('Weet je zeker dat je je winkelwagen wilt legen?');">
                 Annuleer bestelling
               </button>
             </form>
@@ -163,7 +159,7 @@
 
         <div class="subtotal font-extralight text-dark-grey flex justify-between">
           <span>Subtotaal</span>
-          <span><?= number_format($summary['subtotal'], 2, ',', '.') ?>€</span>
+          <span><?= number_format($summary['subTot'], 2, ',', '.') ?>€</span>
         </div><!-- /.subtotal -->
 
         <div class="discount font-extralight text-dark-grey flex justify-between">
@@ -182,14 +178,9 @@
           </span>
         </div><!-- /.discount -->
 
-        <div class="shipmentfee font-extralight text-dark-grey flex justify-between">
-          <span>Leveringskosten</span>
-          <span>0,00€</span>
-        </div><!-- /.discount -->
-
-        <div class="shipmentfee font-extralight text-dark-grey flex justify-between">
+        <div class="vatFee font-extralight text-dark-grey flex justify-between">
           <span>BTW</span>
-          <span>0,00€</span>
+          <span>21%</span>
         </div><!-- /.tax -->
 
         <div class="total flex justify-between">
