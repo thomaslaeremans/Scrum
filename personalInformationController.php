@@ -17,12 +17,14 @@ $success = null;
 
 // Huidige gebruiker ophalen
 $user = SessionService::getUser();
-$email = $user ? $user->getName() : null;
-if (!$email)
+$username = $user ? $user->getName() : null;
+$clientDAO = new \App\Data\ClientDataDAO();
+$fullName = $username ? $clientDAO->getFullNameByEmail($username) : null;
+if (!$username)
     die("Niet ingelogd");
 
 // Clientgegevens ophalen
-$client = $service->getCurrentUser($email);
+$client = $service->getCurrentUser($username);
 
 // Plaatsen ophalen voor dropdown
 try {
@@ -33,4 +35,4 @@ try {
 }
 
 $title = "Mijn account";
-require __DIR__ . '/App/Views/ClientView.php';
+require __DIR__ . '/App/Views/profile/personalInformation.php';
