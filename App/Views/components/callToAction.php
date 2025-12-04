@@ -13,8 +13,10 @@
           <div>
             <h3 class="font-semibold text-lg">Snel regelen in je account</h3>
             <p class="mt-1">
-              <a href="#" class="underline hover:opacity-80 text-sm">Volg je bestelling</a>,
-              <a href="#" class="underline hover:opacity-80 text-sm">betaal facturen</a>.
+              <a href="<?php echo isset($user) ? '#' : 'loginController.php'; ?>"
+                class="underline hover:opacity-80">
+                Volg je bestelling</a>,
+              <a href="<?php echo isset($user) ? '#' : 'loginController.php'; ?>" class="underline hover:opacity-80">beheer je gegevens</a>.
             </p>
           </div>
         </div>
@@ -48,8 +50,10 @@
           <div>
             <h3 class="font-semibold text-lg">Snel regelen in je account</h3>
             <p class="mt-1 text-sm">
-              <a href="#" class="underline hover:opacity-80">Volg je bestelling</a>,
-              <a href="#" class="underline hover:opacity-80">betaal facturen</a>.
+              <a href="<?php echo isset($user) ? '#' : 'loginController.php'; ?>"
+                class="underline hover:opacity-80">
+                Volg je bestelling</a>,
+              <a href="<?php echo isset($user) ? '#' : 'loginController.php'; ?>" class="underline hover:opacity-80">beheer je gegevens</a>.
             </p>
           </div>
         </div>
