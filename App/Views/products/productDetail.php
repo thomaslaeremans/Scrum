@@ -51,15 +51,18 @@
                     <?= ucfirst(htmlspecialchars($product->getDescription())) ?>
                 </div><!-- /.product-description -->
 
-                <div class="add-to-shoppingcard flex justify-between w-full gap-1 md:justify-start">
-                    <form action="detailController.php" method="post">
+                <div class="add-to-shoppingcard w-full">
+                    <form action="detailController.php" method="post"
+                        class="w-full flex justify-between md:justify-start md:gap-1">
                         <input type="hidden" name="action" value="add">
                         <input type="hidden" name="productId" value="<?= (int) $product->getProductId() ?>">
-                        <input class="border border-gray-300 rounded-lg w-6 h-4 sm:w-6 lg:w-6 p-1" type="number"
+                        <input class="border border-gray-300 rounded-lg w-6 h-a sm:w-6 lg:w-6 p-1" type="number"
                             name="productAmount" value="1" min="1" max="<?= $product->getStock() ?>">
-                        <div class="div">
-                            <button type="submit" class="bg-green text-white rounded-xl font-regular p-1 text-sm w-full cursor-pointer 
-                            hover:bg-white hover:text-green border-2 border-green" <?= $product->getStock() <= 0 ? 'disabled cursor-' : '' ?>>Toevoegen
+                        <div class="div inline-block">
+                            <button type="submit"
+                                class="bg-green text-white rounded-xl font-regular p-1 text-sm w-full cursor-pointer 
+                             border-2 border-green <?= $product->getStock() <= 0 ? '!cursor-not-allowed !bg-grey !border-grey' : 'hover:bg-white hover:text-green' ?>"
+                                <?= $product->getStock() <= 0 ? 'disabled' : '' ?>>Toevoegen
                                 aan winkelmand</button>
                         </div><!-- /.div -->
                     </form>
