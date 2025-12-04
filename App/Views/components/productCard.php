@@ -3,33 +3,7 @@
 $productId = $product->getProductId();
 $categoryId = $categoryService->getCategoryByProductId($productId);
 $categoryName = $categoryService->getCategoryNameById($categoryId);
-$categoryLinks = [
-    "schoonmaken" => '../scrum-202511/public/img/schoonmaken.jpg',
-    "bestek" => '../scrum-202511/public/img/bestek.jpg',
-    "borden" => '../scrum-202511/public/img/borden.jpg',
-    "koken" => '../scrum-202511/public/img/potten_en_pannen.jpg',
-    "opdienen" => '../scrum-202511/public/img/opdienen.jpg',
-    "glazen" => '../scrum-202511/public/img/glazen.jpg',
-    "tassen" => '../scrum-202511/public/img/tassen.jpg',
-    "bewaren" => '../scrum-202511/public/img/bewaardoos.jpg',
-    "handgereedschap" => '../scrum-202511/public/img/handgereedschap.jpg',
-    "tuinieren" => '../scrum-202511/public/img/tuinieren.jpg',
-    "ijzerwaren" => '../scrum-202511/public/img/ijzerwaren.jpg',
-    "powertools" => '../scrum-202511/public/img/powertools.jpg',
-    "eettafel" => '../scrum-202511/public/img/eettafel.jpg',
-    "bijzettafel" => '../scrum-202511/public/img/bijzettafel.jpg',
-    "stoel" => '../scrum-202511/public/img/stoel.jpg',
-    "kruk" => '../scrum-202511/public/img/kruk.jpg',
-    "salontafel" => '../scrum-202511/public/img/salontafel.jpg',
-    "sofa" => '../scrum-202511/public/img/sofa.jpg',
-    "tv-meubel" => '../scrum-202511/public/img/tv_meubel.jpg',
-    "dressoir" => '../scrum-202511/public/img/dresser.jpg',
-    "lade-kast" => '../scrum-202511/public/img/ladekast.jpg',
-    "wandrek" => '../scrum-202511/public/img/wandrek.jpg',
-    "kapstok" => '../scrum-202511/public/img/kapstok.jpg',
-    "staande lamp" => '../scrum-202511/public/img/staande_lamp.jpg',
-    "hanglamp" => '../scrum-202511/public/img/hanglamp.jpg',
-];
+include_once('App/Helper/CategoryImages.php');
 
 $imageUrl = $categoryLinks[strtolower($categoryName)] ?? "https://picsum.photos/1200/675";
 
@@ -95,10 +69,10 @@ $imageUrl = $categoryLinks[strtolower($categoryName)] ?? "https://picsum.photos/
     <form action="cartController.php" method="post" class="flex justify-between items-center gap-1">
         <input type="hidden" name="action" value="add">
         <input type="hidden" name="productId" value="<?= (int) $product->getProductId() ?>">
-        <input type="number" name="productAmount" value="1" min="1"
-            class="border border-gray-300 rounded-lg w-6 h-4 sm:w-6 lg:w-6 p-1">
+        <input type="number" name="productAmount" value="1" min="1" max="<?= $product->getStock() ?>"
+            class="border border-gray-300 rounded-lg w-6 h-4 sm:w-6 lg:w-6 p-1" <?= $product->getStock() <= 0 ? 'disabled' : '' ?>>
         <button type="submit" class="bg-green text-white rounded font-regular p-1 text-sm w-full cursor-pointer 
-hover:bg-white hover:text-green hover:border hover:border-green">Toevoegen
+hover:bg-white hover:text-green hover:border hover:border-green" <?= $product->getStock() <= 0 ? 'disabled' : '' ?>>Toevoegen
             aan winkelmand</button>
     </form>
 </div>

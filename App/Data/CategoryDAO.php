@@ -28,6 +28,7 @@ class CategoryDAO extends AbstractDataHandler
     }
     public function getCategoryNameById(int $categoryId): ?string
     {
+        $this->connectToDB();
         $sql = "SELECT naam FROM categorieen WHERE categorieId = :categorieId";
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute(['categorieId' => $categoryId]);

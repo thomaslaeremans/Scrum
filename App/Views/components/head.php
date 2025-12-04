@@ -36,4 +36,5 @@
     <script src="public/js/googleTranslate.js" defer></script>
     <script src="public/js/mutationObserver.js" defer></script>
     <script src="public/js/filterSidebar.js" defer></script>
+    <script src="public/js/languageDropdown.js" defer></script>
 </head>
