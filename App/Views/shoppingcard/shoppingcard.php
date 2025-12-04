@@ -1,9 +1,3 @@
-<?php
-var_dump($cartItems);
-?>
-<!DOCTYPE html>
-<html lang="en">
-
 <head>
   <?php include_once 'App/Views/components/head.php'; ?>
   <title><?= $title; ?></title>
@@ -45,7 +39,6 @@ var_dump($cartItems);
               <?php $productId = $item['id'];
               $categoryId = $categoryService->getCategoryByProductId($productId);
               $categoryName = $categoryService->getCategoryNameById($categoryId);
-              var_dump($categoryName);
               include_once('App/Helper/CategoryImages.php');
               $imageUrl = $categoryLinks[strtolower($categoryName)] ?? "https://picsum.photos/1200/675";
               ?>
