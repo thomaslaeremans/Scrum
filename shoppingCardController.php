@@ -18,7 +18,7 @@ $cartTotal = $cart['tot'];
 $user = SessionService::getUser();
 $username = $user ? $user->getName() : null;
 $clientDAO = new \App\Data\ClientDataDAO();
-$fullName = $username ? $clientDAO->getFullNameByEmail($username) : null;
+$klantId = $username ? $clientDAO->getKlantIdByEmail($username) : null;
 // Page title
 $title = 'Log In';
 
