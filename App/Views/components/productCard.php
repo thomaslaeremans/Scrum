@@ -95,10 +95,10 @@ $imageUrl = $categoryLinks[strtolower($categoryName)] ?? "https://picsum.photos/
     <form action="cartController.php" method="post" class="flex justify-between items-center gap-1">
         <input type="hidden" name="action" value="add">
         <input type="hidden" name="productId" value="<?= (int) $product->getProductId() ?>">
-        <input type="number" name="productAmount" value="1" min="1"
-            class="border border-gray-300 rounded-lg w-6 h-4 sm:w-6 lg:w-6 p-1">
+        <input type="number" name="productAmount" value="1" min="1" max="<?= $product->getStock() ?>"
+            class="border border-gray-300 rounded-lg w-6 h-4 sm:w-6 lg:w-6 p-1" <?= $product->getStock() <= 0 ? 'disabled' : '' ?>>
         <button type="submit" class="bg-green text-white rounded font-regular p-1 text-sm w-full cursor-pointer 
-hover:bg-white hover:text-green hover:border hover:border-green">Toevoegen
+hover:bg-white hover:text-green hover:border hover:border-green" <?= $product->getStock() <= 0 ? 'disabled' : '' ?>>Toevoegen
             aan winkelmand</button>
     </form>
 </div>
