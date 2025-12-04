@@ -37,11 +37,10 @@ $promo = $cartService->getAppliedPromo();
 $summary = $orderService->vatPromoTotal(['subTot' => $subTot], $promo);
 
 
-// User (optioneel)
-$user     = SessionService::getUser();
+$user = SessionService::getUser();
 $username = $user ? $user->getName() : null;
 $clientDAO = new \App\Data\ClientDataDAO();
-$klantId = $username ? $clientDAO->getKlantIdByEmail($username) : null;
+$fullName = $username ? $clientDAO->getFullNameByEmail($username) : null;
 // Page title
 $title = 'Winkelwagen';
 
