@@ -90,7 +90,7 @@
                               <form action="cartController.php" method="post">
                                 <input type="hidden" name="action" value="remove">
                                 <input type="hidden" name="productId" value="<?= $item['id']; ?>">
-                                <button type="submit" class="text-red-600 hover:text-red-800" onsubmit="return confirm('Weet je zeker dat je dit product wilt verwijderen?');">
+                                <button type="submit" class="text-red-600 hover:text-red-800" onclick="return confirm('Weet je zeker dat je dit product wilt verwijderen?');">
                                   <span class="icon-bin2"></span>
                                 </button>
                               </form>
@@ -130,7 +130,7 @@
                       <form action="cartController.php" method="post">
                         <input type="hidden" name="action" value="remove">
                         <input type="hidden" name="productId" value="<?= $item['id']; ?>">
-                        <button type="submit" class="text-red-600 hover:text-red-800" onsubmit="return confirm('Weet je zeker dat je dit product wilt verwijderen?');">
+                        <button type="submit" class="text-red-600 hover:text-red-800" onclick="return confirm('Weet je zeker dat je dit product wilt verwijderen?');">
                           <span class="icon-bin2"></span>
                         </button>
                       </form>
@@ -147,7 +147,7 @@
               <form action="cartController.php" method="post">
                 <input type="hidden" name="action" value="clear_cart">
                 <button type="submit"
-                  class="btn text-center p-1.5 py-1 bg-white rounded-lg text-peach border-2 border-peach duration-155 cursor-pointer hover:bg-peach hover:text-white" onsubmit="return confirm('Weet je zeker dat je je winkelwagen wilt legen?');">
+                  class="btn text-center p-1.5 py-1 bg-white rounded-lg text-peach border-2 border-peach duration-155 cursor-pointer hover:bg-peach hover:text-white" onclick="return confirm('Weet je zeker dat je je winkelwagen wilt legen?');">
                   Annuleer bestelling
                 </button>
               </form>
