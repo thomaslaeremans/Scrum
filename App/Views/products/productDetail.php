@@ -40,7 +40,8 @@
                     </button>
                 <?php endif; ?>
 
-                <p class="w-full text-dark-grey font-light leading-none">Er zijn nog <?= ucfirst(htmlspecialchars($product->getStock())) ?> artikels beschikbaar in voorraad
+                <p class="w-full text-dark-grey font-light leading-none">Er zijn nog
+                    <?= ucfirst(htmlspecialchars($product->getStock())) ?> artikels beschikbaar in voorraad
                 </p>
 
 
@@ -51,13 +52,14 @@
                 </div><!-- /.product-description -->
 
                 <div class="add-to-shoppingcard flex justify-between w-full gap-1 md:justify-start">
-                    <form action="cartController.php" method="post">
+                    <form action="detailController.php" method="post">
                         <input type="hidden" name="action" value="add">
                         <input type="hidden" name="productId" value="<?= (int) $product->getProductId() ?>">
-                        <input class="border border-gray-300 rounded-lg w-6 h-4 sm:w-6 lg:w-6 p-1" type="number" name="productAmount" value="1" min="1" max="<?= $product->getStock() ?>" disabled>
+                        <input class="border border-gray-300 rounded-lg w-6 h-4 sm:w-6 lg:w-6 p-1" type="number"
+                            name="productAmount" value="1" min="1" max="<?= $product->getStock() ?>">
                         <div class="div">
                             <button type="submit" class="bg-green text-white rounded-xl font-regular p-1 text-sm w-full cursor-pointer 
-                            hover:bg-white hover:text-green border-2 border-green" disabled>Toevoegen
+                            hover:bg-white hover:text-green border-2 border-green" <?= $product->getStock() <= 0 ? 'disabled cursor-' : '' ?>>Toevoegen
                                 aan winkelmand</button>
                         </div><!-- /.div -->
                     </form>
@@ -70,7 +72,7 @@
                 Klantbeoordelingen
             </h1><!-- /.text-h4 -->
             <div class="flex flex-col gap-2 lg:flex-row">
-                <div class="review-section p-2 rounded-xl shadow-[0_4px_10px_0_rgba(0,0,0,0.10)] flex flex-col gap-2">
+                <div class="review-section p-2 rounded-xl shadow-[0_4px_10px_0_rgba(0,0,0,0.10)] flex flex-col gap-2 ">
                     <div class="review-heading flex justify-between items-center">
                         <div class="ratings">
                             <span class="fa fa-star checked"></span>
