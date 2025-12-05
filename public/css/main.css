@@ -88,6 +88,26 @@ body {
   margin-top: 0 !important;
 }
 
+/* Tabs for profile account */
+.tab-btn {
+  border-left: 4px solid transparent; 
+}
+
+.tab-btn.active-tab {
+  border-left-color: #4f46e5; 
+  background-color: #f9fafb; 
+}
+.tab-panel { 
+        position: relative; 
+        width: 100%; 
+        z-index: 10;
+    }
+    .hidden { 
+        display: none !important; 
+    }
+
+
+
 /* Chrome, Safari, Edge, Opera */
 /* Chrome, Edge, Safari, Opera */
 input[type="number"].amountValue::-webkit-inner-spin-button,
