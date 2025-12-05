@@ -21,7 +21,8 @@
             <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
               <?= htmlspecialchars($_SESSION['success']) ?>
             </div>
-            <?php unset($_SESSION['success']); // flash message verwijderen ?>
+            <?php unset($_SESSION['success']); // flash message verwijderen 
+            ?>
           <?php endif; ?>
 
 
@@ -109,7 +110,7 @@
                     </div><!-- /.product-info -->
                   </div><!-- /.product-heading -->
 
-                  <div class="amount-section sm:hidden">
+                  <div class="amount-section">
                     <div class="flex items-center gap-2">
                       <div class="flex items-center bg-gray-100 rounded-lg px-1.5 py-0.5 gap-1">
                         <!-- FORM BUTTON MIN-->

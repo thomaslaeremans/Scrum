@@ -8,8 +8,10 @@ use App\Services\SessionService;
 use App\Services\ProductService;
 use App\Services\ReviewService;
 use App\Services\CategoryService;
+use App\Services\CartService;
 
 $categoryService = new CategoryService();
+$cartService = new CartService();
 
 $user = SessionService::getUser();
 $username = $user ? $user->getName() : null;
