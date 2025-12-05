@@ -54,7 +54,7 @@ class CartService
         $newAmount = $currentAmount + $productAmount;
 
         if ($newAmount > $stock) {
-            throw new CartException("Je kan niet meer dan {$stock} stuks toevoegen.");
+            throw new CartException("Je kan niet meer dan {$stock} stuks voor het product '{$product->getName()}' toevoegen.");
         }
 
         $cart[$productId] = $newAmount;
