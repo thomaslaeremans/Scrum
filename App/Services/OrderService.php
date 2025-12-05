@@ -20,17 +20,18 @@ class OrderService
     public function vatPromoTotal(array $cartSummary, ?PromoCode $promo): array
     {
         $subTotal = $cartSummary['subTot'] ?? 0;
+        $subTotaalZonderBTW = $subTotal * 0.79;
 
         $discount = $promo ? $this->promoService->calculateDiscount($subTotal) : 0; // Korting berekenen als promcode ingegeven word
+        $subtotaalZonderBtwMetKorting = $subTotaalZonderBTW - $discount;
 
-        $totWithDiscount = $subTotal - $discount;
+        // $totWithDiscount = $subTotal - $discount;
 
-        $vatAmount = $totWithDiscount * $this->vat;
+        $vatAmount = $subtotaalZonderBtwMetKorting * $this->vat;
 
-        $total = $totWithDiscount;
+        $total = $subtotaalZonderBtwMetKorting + $vatAmount;
 
-        $netto = $subTotal - $vatAmount;
 
-        return ['subTot' => $netto, 'discount' => $discount, 'vat' => $this->vat, 'vatAmount' => $vatAmount, 'total' => $total,];
+        return ['subTot' => $subTotaalZonderBTW, 'discount' => $discount, 'vat' => $this->vat, 'vatAmount' => $vatAmount, 'total' => $total,];
     }
 }
