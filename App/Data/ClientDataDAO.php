@@ -192,6 +192,132 @@ class ClientDataDAO extends AbstractDataHandler
 
         return (int) $row['klantId'];
     }
+    public function getBedrijfsnaamById(int $klantId): ?string
+    {
+        $this->connectToDB();
+        try {
+            $sql = "SELECT naam FROM rechtspersonen WHERE klantId = :klantId LIMIT 1";
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->execute([':klantId' => $klantId]);
+            $row = $stmt->fetch(\PDO::FETCH_ASSOC);
+        } catch (\PDOException $e) {
+            $this->disconnect();
+            return null;
+        }
+        $this->disconnect();
 
+        return $row['naam'] ?? null;
+    }
+
+    public function getBtwNummerById(int $klantId): ?string
+    {
+        $this->connectToDB();
+        try {
+            $sql = "SELECT btwNummer FROM rechtspersonen WHERE klantId = :klantId LIMIT 1";
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->execute([':klantId' => $klantId]);
+            $row = $stmt->fetch(\PDO::FETCH_ASSOC);
+        } catch (\PDOException $e) {
+            $this->disconnect();
+            return null;
+        }
+        $this->disconnect();
+
+        return $row['btwNummer'] ?? null;
+    }
+
+    public function getVoornaamById(int $gebruikersAccountId): ?string
+    {
+        $this->connectToDB();
+        try {
+            $sql = "
+            SELECT COALESCE(np.voornaam, cp.voornaam) AS voornaam
+            FROM gebruikersaccounts ga
+            LEFT JOIN natuurlijkepersonen np ON np.gebruikersAccountId = ga.gebruikersAccountId
+            LEFT JOIN contactpersonen cp ON cp.gebruikersAccountId = ga.gebruikersAccountId
+            WHERE ga.gebruikersAccountId = :accountId
+            LIMIT 1
+        ";
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->execute([':accountId' => $gebruikersAccountId]);
+            $row = $stmt->fetch(\PDO::FETCH_ASSOC);
+        } catch (\PDOException $e) {
+            $this->disconnect();
+            return null;
+        }
+        $this->disconnect();
+
+        return $row['voornaam'] ?? null;
+    }
+
+    public function getAchternaamById(int $gebruikersAccountId): ?string
+    {
+        $this->connectToDB();
+        try {
+            $sql = "
+            SELECT COALESCE(np.familienaam, cp.familienaam) AS familienaam
+            FROM gebruikersaccounts ga
+            LEFT JOIN natuurlijkepersonen np ON np.gebruikersAccountId = ga.gebruikersAccountId
+            LEFT JOIN contactpersonen cp ON cp.gebruikersAccountId = ga.gebruikersAccountId
+            WHERE ga.gebruikersAccountId = :accountId
+            LIMIT 1
+        ";
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->execute([':accountId' => $gebruikersAccountId]);
+            $row = $stmt->fetch(\PDO::FETCH_ASSOC);
+        } catch (\PDOException $e) {
+            $this->disconnect();
+            return null;
+        }
+        $this->disconnect();
+
+        return $row['familienaam'] ?? null;
+    }
+
+    public function getFacturatieAdresById(int $facturatieAdresId): ?array
+    {
+        $this->connectToDB();
+        try {
+            $sql = "
+            SELECT fa.straat, fa.huisnummer, fa.bus, CONCAT(fp.postcode, ' ', fp.plaats) AS postcode_plaats
+            FROM adressen fa
+            LEFT JOIN plaatsen fp ON fa.plaatsId = fp.plaatsId
+            WHERE fa.adresId = :adresId
+            LIMIT 1
+        ";
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->execute([':adresId' => $facturatieAdresId]);
+            $row = $stmt->fetch(\PDO::FETCH_ASSOC);
+        } catch (\PDOException $e) {
+            $this->disconnect();
+            return null;
+        }
+        $this->disconnect();
+
+        return $row ?: null;
+    }
+
+    public function getLeveringsAdresById(int $leveringsAdresId): ?array
+    {
+        $this->connectToDB();
+        try {
+            $sql = "
+            SELECT la.straat, la.huisnummer, la.bus, CONCAT(lp.postcode, ' ', lp.plaats) AS postcode_plaats
+            FROM adressen la
+            LEFT JOIN plaatsen lp ON la.plaatsId = lp.plaatsId
+            WHERE la.adresId = :adresId
+            LIMIT 1
+        ";
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->execute([':adresId' => $leveringsAdresId]);
+            $row = $stmt->fetch(\PDO::FETCH_ASSOC);
+        } catch (\PDOException $e) {
+            $this->disconnect();
+            return null;
+        }
+        $this->disconnect();
+
+        return $row ?: null;
+    }
 
 }
