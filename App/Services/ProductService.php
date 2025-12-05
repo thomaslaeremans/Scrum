@@ -23,7 +23,7 @@ class ProductService
 
     public function getById(int $productId): ?Product
     {
-        return $this->productDao->getProductById($productId);
+        return $this->productDao->getProductById((int)$productId);
     }
 
     public function getFiltered(array $categoryIds = [], ?string $keyword = null, ?float $priceMin = null, ?float $priceMax = null): array
