@@ -34,4 +34,9 @@ class ProductService
     {
         return $this->productDao->getMinMaxPrice();
     }
+    public function getProductById(int $id): ?array
+    {
+        // Roep private getProductById aan van ProductDAO
+        return $this->productDao->getProductById($id);
+    }
 }
