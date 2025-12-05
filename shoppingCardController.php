@@ -33,7 +33,8 @@ $subTot = $cartDetails['subTot'] ?? 0;
 
 // Samenvatting
 $orderService = new OrderService();
-$promo = $cartService->getAppliedPromo();
+$promo = $cartService->getAppliedPromoCode();
+
 $summary = $orderService->vatPromoTotal(['subTot' => $subTot], $promo);
 
 
