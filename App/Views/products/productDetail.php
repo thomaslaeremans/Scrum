@@ -140,6 +140,8 @@
                 </div> <!-- review-section -->
             </div><!-- /.bg-white -->
         </div><!-- reviews -->
+
+
     </div>
     <?php require_once 'App/Views/components/callToAction.php'; ?>
     <?php require_once 'App/Views/components/footer.php'; ?>

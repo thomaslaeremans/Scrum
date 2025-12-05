@@ -440,9 +440,6 @@
   .\!cursor-not-allowed {
     cursor: not-allowed !important;
   }
-  .cursor-not-allowed {
-    cursor: not-allowed;
-  }
   .cursor-pointer {
     cursor: pointer;
   }
@@ -1236,19 +1233,9 @@
       justify-content: flex-start;
     }
   }
-  .md\:\!gap-1 {
-    @media (width >= 48rem) {
-      gap: calc(var(--spacing) * 1) !important;
-    }
-  }
   .md\:gap-1 {
     @media (width >= 48rem) {
       gap: calc(var(--spacing) * 1);
-    }
-  }
-  .md\:gap-2 {
-    @media (width >= 48rem) {
-      gap: calc(var(--spacing) * 2);
     }
   }
   .md\:space-y-0 {
