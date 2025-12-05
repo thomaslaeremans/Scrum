@@ -7,6 +7,9 @@ require __DIR__ . '/vendor/autoload.php';
 use App\Services\SessionService;
 use App\Services\ProductService;
 use App\Services\ReviewService;
+use App\Services\CategoryService;
+
+$categoryService = new CategoryService();
 
 $user = SessionService::getUser();
 $username = $user ? $user->getName() : null;

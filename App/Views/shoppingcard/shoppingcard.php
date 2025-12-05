@@ -91,7 +91,7 @@
                                 <input type="hidden" name="action" value="remove">
                                 <input type="hidden" name="productId" value="<?= $item['id']; ?>">
                                 <button type="submit" class="text-red-600 hover:text-red-800" onclick="return confirm('Weet je zeker dat je dit product wilt verwijderen?');">
-                                  <span class="icon-bin2"></span>
+                                  <i class="fa-solid fa-trash"></i>
                                 </button>
                               </form>
                             </div><!-- /.flex items-center -->
