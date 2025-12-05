@@ -27,5 +27,10 @@ $reviewsService = new ReviewService();
 
 $reviews = $reviewsService->getReviews();
 
+$user = SessionService::getUser();
+$username = $user ? $user->getName() : null;
+$clientDAO = new \App\Data\ClientDataDAO();
+$fullName = $username ? $clientDAO->getFullNameByEmail($username) : null;
+
 include_once 'App/Views/products/productReview.php';
 include_once 'App/Views/layout/main.php';
