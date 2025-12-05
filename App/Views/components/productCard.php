@@ -12,20 +12,10 @@ $imageUrl = $categoryLinks[strtolower($categoryName)] ?? "https://picsum.photos/
     <?php $randomImageId = rand(1, 1000); ?>
     <a href="./productDetailController.php?id=<?= htmlspecialchars($product->getProductId()) ?>" target="_blank" rel="noopener noreferrer">
         <!--Image product-->
-        <div class="w-full">
-            <img src="https://picsum.photos/1200/675?random=<?= $randomImageId ?>" srcset="
-                    https://picsum.photos/400/250?random=<?= $randomImageId ?> 400w,
-                    https://picsum.photos/800/450?random=<?= $randomImageId ?> 800w,
-                    https://picsum.photos/1200/675?random=<?= $randomImageId ?> 1200w
-                " sizes="(max-width: 640px) 400px,
-                       (max-width: 1024px) 800px,
-                       1200px" alt="Product afbeelding" class="w-full h-auto rounded-lg">
-        </div>
+
         <!--Title & heart icon-->
         <div class="flex justify-between mt-2 gap-1">
-            <h2 class="text-lg font-medium">
-                <?= ucfirst(htmlspecialchars($product->getName())) ?>
-            </h2>
+
             <!-- No priority !!!
                         <div class="bg-white rounded-full shadow-lg w-6 h-4 flex items-center justify-center"> <a href="#"><img src="public/img/heart.png" alt="Heart icon" class="w-2"></a>
                         </div>-->
