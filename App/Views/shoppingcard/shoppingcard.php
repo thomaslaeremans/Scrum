@@ -17,6 +17,12 @@
               <?= htmlspecialchars($promoError ?? $error) ?>
             </div>
           <?php endif; ?>
+          <?php if (!empty($_SESSION['success'])): ?>
+            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
+              <?= htmlspecialchars($_SESSION['success']) ?>
+            </div>
+            <?php unset($_SESSION['success']); // flash message verwijderen ?>
+          <?php endif; ?>
 
 
           <?php if (!empty($promoSuccess)): ?>
@@ -46,8 +52,8 @@
                 <div
                   class="product-shopping-card border-2 border-grey p-2 rounded-xl flex justify-between items-center flex-wrap gap-y-2 sm:w-full sm:flex-row">
                   <div class="product-heading flex  gap-1 w-full flex-wrap">
-                    <img class="w-13 h-15 object-cover" src="<?= htmlspecialchars($imageUrl) ?>" alt="product afbeelding" srcset=""
-                      class="w-full max-h-full object-cover ob sm:w-auto">
+                    <img class="w-13 h-15 object-cover" src="<?= htmlspecialchars($imageUrl) ?>" alt="product afbeelding"
+                      srcset="" class="w-full max-h-full object-cover ob sm:w-auto">
                     <div class="product-info w-full flex flex-col justify-between sm:flex-1">
                       <h3 class="text-h6 font-semibold break-words"><?= htmlspecialchars($item['name']) ?></h3>
                       <div class="product-data flex justify-between mt-1">
@@ -90,7 +96,8 @@
                               <form action="cartController.php" method="post">
                                 <input type="hidden" name="action" value="remove">
                                 <input type="hidden" name="productId" value="<?= $item['id']; ?>">
-                                <button type="submit" class="text-red-600 hover:text-red-800" onsubmit="return confirm('Weet je zeker dat je dit product wilt verwijderen?');">
+                                <button type="submit" class="text-red-600 hover:text-red-800"
+                                  onsubmit="return confirm('Weet je zeker dat je dit product wilt verwijderen?');">
                                   <span class="icon-bin2"></span>
                                 </button>
                               </form>
@@ -130,7 +137,8 @@
                       <form action="cartController.php" method="post">
                         <input type="hidden" name="action" value="remove">
                         <input type="hidden" name="productId" value="<?= $item['id']; ?>">
-                        <button type="submit" class="text-red-600 hover:text-red-800" onsubmit="return confirm('Weet je zeker dat je dit product wilt verwijderen?');">
+                        <button type="submit" class="text-red-600 hover:text-red-800"
+                          onsubmit="return confirm('Weet je zeker dat je dit product wilt verwijderen?');">
                           <span class="icon-bin2"></span>
                         </button>
                       </form>
@@ -147,8 +155,9 @@
               <form action="cartController.php" method="post">
                 <input type="hidden" name="action" value="clear_cart">
                 <button type="submit"
-                  class="btn text-center p-1.5 py-1 bg-white rounded-lg text-peach border-2 border-peach duration-155 cursor-pointer hover:bg-peach hover:text-white" onsubmit="return confirm('Weet je zeker dat je je winkelwagen wilt legen?');">
-                  Annuleer bestelling
+                  class="btn text-center p-1.5 py-1 bg-white rounded-lg text-peach border-2 border-peach duration-155 cursor-pointer hover:bg-peach hover:text-white"
+                  onsubmit="return confirm('Weet je zeker dat je je winkelwagen wilt legen?');">
+                  Winkelmand leegmaken
                 </button>
               </form>
             </div><!-- /.checkout -->
@@ -204,10 +213,7 @@
             <form action="cartController.php" method="post" class="flex justify-center items-center flex-col w-full">
               <input type="hidden" name="action" value="apply_promo">
               <div class="form-group w-full">
-                <input
-                  type="text"
-                  name="promoCode"
-                  class="form-control px-1.5 py-1.5 bg-light-grey rounded-lg w-full"
+                <input type="text" name="promoCode" class="form-control px-1.5 py-1.5 bg-light-grey rounded-lg w-full"
                   placeholder="Kortingscode">
                 <div class="form-group text-right mt-2 w-full">
                   <button type="submit"
@@ -222,14 +228,13 @@
             <?php if (!empty($summary['promoCode'])): ?>
               <form action="cartController.php" method="post" class="form-group w-full mt-2">
                 <input type="hidden" name="action" value="remove_promo">
-                <button type="submit"
-                  class="text-sm text-red-600 underline hover:text-red-800 text-left">
+                <button type="submit" class="text-sm text-red-600 underline hover:text-red-800 text-left">
                   Verwijder huidige kortingscode
                 </button>
               </form>
             <?php endif; ?>
 
-            <form action="checkoutController.php" method="post" class="w-full mt-4">
+            <form action="BestellingController.php" method="post" class="w-full mt-4">
               <div class="form-group w-full">
                 <label class="flex gap-2 cursor-pointer">
                   <input type="checkbox" name="terms" class="" required>
@@ -237,23 +242,65 @@
                     Ik ga akkoord met de
                     <a href="extraInfoController.php?page=privacy" class="text-blue hover:underline">privacy policy</a>
                     en de
-                    <a href="extraInfoController.php?page=terms" class="text-blue hover:underline">gebruikersvoorwaarden</a>.
+                    <a href="extraInfoController.php?page=terms"
+                      class="text-blue hover:underline">gebruikersvoorwaarden</a>.
                   </span>
                 </label>
 
-                <button type="submit"
+                <button type="button" id="checkoutBtn"
                   class="btn btn-success mt-2 w-full text-center p-1 bg-green rounded-lg text-white border-2 border-green duration-155 cursor-pointer hover:bg-white hover:text-green">
                   Verder naar bestellen
                 </button>
-              </div><!-- form-group -->
-            </form>
-          </div><!-- /.discount-section -->
-        </div>
-      </div><!-- /.bg-white -->
-    </div><!-- /.flex flex-col md:flex-row -->
-  </div>
+                <!-- Modal voor betaalmethode -->
+                <div id="paymentModal"
+                  class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+                  <div class="bg-white rounded-xl p-6 w-11/12 max-w-md shadow-lg">
+                    <h2 class="text-h5 font-semibold mb-4">Kies betaalmethode</h2>
+                    <form action="BestellingController.php" method="post" id="paymentForm">
 
-  <?php include_once "App/Views/components/footer.php"; ?>
-</body>
+                      <div class="flex flex-col gap-4">
+                        <!-- Kaart -->
+                        <button type="submit" name="betaalwijze" value="2"
+                          class="btn bg-green text-white rounded-lg py-2 hover:bg-green-dark">
+                          Kaart
+                        </button>
 
-</html>
+                        <!-- Overschrijving -->
+                        <button type="submit" name="betaalwijze" value="1"
+                          class="btn bg-green text-white rounded-lg py-2 hover:bg-green-dark">
+                          Overschrijving
+                        </button>
+
+                        <!-- Annuleer -->
+                        <button type="button" id="closeModal"
+                          class="btn bg-gray-300 text-black rounded-lg py-2 hover:bg-gray-400 mt-2">
+                          Annuleer
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+
+
+                <script>
+                  const modal = document.getElementById('paymentModal');
+                  const checkoutBtn = document.getElementById('checkoutBtn');
+                  const closeModal = document.getElementById('closeModal');
+
+                  checkoutBtn.addEventListener('click', () => {
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                  });
+
+                  closeModal.addEventListener('click', () => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                  });
+
+                  modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                      modal.classList.add('hidden');
+                      modal.classList.remove('flex');
+                    }
+                  });
+                </script>

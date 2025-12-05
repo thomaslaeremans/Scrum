@@ -33,45 +33,57 @@ class BestellingController
     {
         $user = SessionService::getUser();
         if (!$user) {
-            die("Geen ingelogde gebruiker gevonden.");
+            header('Location: cartController.php');
+            exit;
         }
 
         $client = $this->clientDAO->getClientByEmail($user->getName());
         if (!$client) {
-            die("Geen klant gevonden.");
+            header('Location: cartController.php');
+            exit;
         }
 
-        $rawCart = $_SESSION['cart'] ?? [];
-        if (empty($rawCart)) {
-            die("Winkelwagen is leeg.");
+        $cartItems = $_SESSION['cart'] ?? [];
+        if (empty($cartItems)) {
+            header('Location: cartController.php');
+            exit;
         }
 
-        // **Normalize cart**: altijd ['id' => productId, 'amount' => aantal]
-        $cartItems = [];
-        foreach ($rawCart as $productId => $item) {
-            if (!is_array($item)) {
-                $cartItems[] = ['id' => (int) $productId, 'amount' => (int) $item];
-            } else {
-                $cartItems[] = [
-                    'id' => (int) $productId,
-                    'amount' => isset($item['amount']) ? (int) $item['amount'] : 1,
-                    'name' => $item['name'] ?? '',
-                    'stock' => $item['stock'] ?? 0,
-                    'ean' => $item['ean'] ?? ''
-                ];
-            }
-        }
-
-        // Haal betaalwijze en actiecode op, standaardwaarden voor GET
-        $betaalwijzeId = isset($_POST['betaalwijze']) ? (int) $_POST['betaalwijze'] : 0;
-        $actieCodeGebruikt = isset($_POST['promoCode']) ? (int) $_POST['promoCode'] : 0;
-
+        // POST: bestelling plaatsen
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            // Check of terms checkbox is aangevinkt
+            if (empty($_POST['terms'])) {
+                $_SESSION['error'] = "Je moet akkoord gaan met de voorwaarden.";
+                header('Location: cartController.php');
+                exit;
+            }
+
+            // Betaalwijze ophalen: 1=Overschrijving, 2=Kaart
+            $betaalwijzeId = isset($_POST['betaalwijze']) ? (int) $_POST['betaalwijze'] : 0;
+            if ($betaalwijzeId === 0) {
+                $_SESSION['error'] = "Kies een betaalwijze.";
+                header('Location: cartController.php');
+                exit;
+            }
+
+            // Structuur van cart items controleren
+            foreach ($cartItems as $productId => &$amount) {
+                if (!is_array($amount)) {
+                    $amount = ['id' => (int) $productId, 'amount' => (int) $amount];
+                } else {
+                    $amount['id'] = isset($amount['id']) ? (int) $amount['id'] : (int) $productId;
+                    $amount['amount'] = isset($amount['amount']) ? (int) $amount['amount'] : 1;
+                }
+            }
+            unset($amount);
+
             $besteldatum = date("Y-m-d H:i:s");
-            $betaald = ($betaalwijzeId == 2) ? 1 : 0;
-            $bestellingsStatusId = ($betaalwijzeId == 2) ? 2 : 1;
-            $prefix = ($betaalwijzeId == 2) ? "K" : "O";
+            $betaald = ($betaalwijzeId === 2) ? 1 : 0;
+            $bestellingsStatusId = ($betaalwijzeId === 2) ? 2 : 1;
+            $prefix = ($betaalwijzeId === 2) ? "K" : "O";
             $betaalcode = $prefix . date("YmdHis");
+
+            $actieCodeGebruikt = !empty($_SESSION['promoCode']) ? 1 : 0;
 
             $bestelling = new Bestelling([
                 'besteldatum' => $besteldatum,
@@ -92,41 +104,31 @@ class BestellingController
                 'leveringsAdresId' => $client->leveringsAdresId ?? 0
             ]);
 
-            // Opslaan bestelling + bestellijnen
+            // Opslaan bestelling
             $bestelId = $this->service->createBestelling($bestelling, $cartItems);
             $bestelling->bestelId = $bestelId;
 
-            // Sessies bijwerken
+            // Opslaan in sessie voor overzicht
             $_SESSION['laatste_bestelling'] = [
                 'bestelling' => $bestelling,
                 'cartItems' => $cartItems
             ];
 
-            unset($_SESSION['cart'], $_SESSION['bestelmethode'], $_SESSION['promoCode']);
+            // Winkelwagen en promoCode leegmaken
+            unset($_SESSION['cart'], $_SESSION['promoCode']);
 
-            // Toon overzicht van bestelling
-            include __DIR__ . '/App/Views/overzicht_bestelling.php';
+            // Direct terug naar winkelwagen met succesmelding
+            $_SESSION['success'] = "Bestelling succesvol geplaatst!";
+            header('Location: cartController.php');
             exit;
         }
 
-        // **Altijd tonen: selectiepagina voor betaalwijze & actiecode**
-        include __DIR__ . '/App/Views/create_bestelling.php';
-    }
-
-    public function overzicht(): void
-    {
-        $last = $_SESSION['laatste_bestelling'] ?? null;
-        if (!$last) {
-            die("Geen recente bestelling gevonden.");
-        }
-
-        $bestelling = $last['bestelling'];
-        $cartItems = $last['cartItems'];
-
-        include __DIR__ . '/App/Views/overzicht_bestelling.php';
+        // GET → direct terug naar winkelwagen
+        header('Location: cartController.php');
+        exit;
     }
 }
 
-// ===== TEST SCRIPT =====
+// Aanroepen controller
 $controller = new BestellingController();
 $controller->create();
