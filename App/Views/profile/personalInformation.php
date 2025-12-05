@@ -2,31 +2,9 @@
 // $client: Client object
 // $plaatsOptions: array met ['postcode' => '1234', 'plaats' => 'Stad']
 ?>
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <?php include_once 'App/Views/components/head.php'; ?>
-    <title><?= htmlspecialchars($title) ?></title>
-</head>
-
-<body class="bg-gray-100">
-
-    <?php require_once 'App/Views/components/navigatie.php'; ?>
-
-    <div class="min-h-screen p-3 mt-4">
-        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-6">
-
-            <!-- Linker navigatie -->
-            <aside class="w-full lg:w-1/4 bg-white p-6 rounded-lg shadow">
-                <ul class="space-y-2">
-                    <li><a href="#" class="text-blue-600 font-semibold hover:underline">Persoonlijke gegevens</a></li>
-                    <li><a href="#" class="text-blue-600 hover:underline">Mijn bestellingen</a></li>
-                </ul>
-            </aside>
 
             <!-- Rechterkant: Formulier -->
-            <main class="w-full lg:w-3/4 bg-white p-6 rounded-lg shadow">
+            <div class="w-full bg-white p-6 rounded-lg shadow">
 
                 <!-- Titel + knop -->
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-2">
@@ -57,14 +35,14 @@
                                 <label class="block text-sm font-medium text-gray-700">Voornaam</label>
                                 <input type="text" name="voornaam"
                                     value="<?= htmlspecialchars($client->voornaam ?? '') ?>"
-                                    class="profileField mt-1 block w-full border border-gray-300 rounded-md p-1.5 bg-gray-100"
+                                    class="profileField mt-1 block w-full border border-gray-300 rounded-md p-1.5"
                                     readonly required>
                             </div>
                             <div class="flex-1 flex flex-col">
                                 <label class="block text-sm font-medium text-gray-700">Familienaam</label>
                                 <input type="text" name="familienaam"
                                     value="<?= htmlspecialchars($client->familienaam ?? '') ?>"
-                                    class="profileField mt-1 block w-full border border-gray-300 rounded-md p-1.5 bg-gray-100"
+                                    class="profileField mt-1 block w-full border border-gray-300 rounded-md p-1.5"
                                     readonly required>
                             </div>
                         </div>
@@ -78,21 +56,21 @@
                                 <label>Straat</label>
                                 <input type="text" name="leverings_straat"
                                     value="<?= htmlspecialchars($client->leverings_straat ?? '') ?>"
-                                    class="profileField mt-1 w-full border border-gray-300 rounded-md p-1.5 bg-gray-100"
+                                    class="profileField mt-1 w-full border border-gray-300 rounded-md p-1.5"
                                     readonly required>
                             </div>
                             <div class="flex-1 flex flex-col">
                                 <label>Nummer</label>
                                 <input type="text" name="leverings_nummer"
                                     value="<?= htmlspecialchars($client->leverings_nummer ?? '') ?>"
-                                    class="profileField mt-1 w-full border border-gray-300 rounded-md p-1.5 bg-gray-100"
+                                    class="profileField mt-1 w-full border border-gray-300 rounded-md p-1.5"
                                     readonly required>
                             </div>
                             <div class="flex-1 flex flex-col">
                                 <label>Bus</label>
                                 <input type="text" name="leverings_bus"
                                     value="<?= htmlspecialchars($client->leverings_bus ?? '') ?>"
-                                    class="profileField mt-1 w-full border border-gray-300 rounded-md p-1.5 bg-gray-100"
+                                    class="profileField mt-1 w-full border border-gray-300 rounded-md p-1.5"
                                     readonly>
                             </div>
                         </div>
@@ -101,7 +79,7 @@
                             <div class="flex-1 flex flex-col">
                                 <label>Postcode / Plaats</label>
                                 <select name="leverings_postcode_plaats"
-                                    class="profileField mt-1 w-full border border-gray-300 rounded-md p-1.5 bg-gray-100"
+                                    class="profileField mt-1 w-full border border-gray-300 rounded-md p-1.5"
                                     disabled required>
                                     <option value="">-- Kies postcode + plaats --</option>
                                     <?php foreach ($plaatsOptions as $plaats): ?>
@@ -123,21 +101,21 @@
                                 <label>Straat</label>
                                 <input type="text" name="facturatie_straat"
                                     value="<?= htmlspecialchars($client->facturatie_straat ?? '') ?>"
-                                    class="profileField mt-1 w-full border border-gray-300 rounded-md p-1.5 bg-gray-100"
+                                    class="profileField mt-1 w-full border border-gray-300 rounded-md p-1.5"
                                     readonly required>
                             </div>
                             <div class="flex-1 flex flex-col">
                                 <label>Nummer</label>
                                 <input type="text" name="facturatie_nummer"
                                     value="<?= htmlspecialchars($client->facturatie_nummer ?? '') ?>"
-                                    class="profileField mt-1 w-full border border-gray-300 rounded-md p-1.5 bg-gray-100"
+                                    class="profileField mt-1 w-full border border-gray-300 rounded-md p-1.5"
                                     readonly required>
                             </div>
                             <div class="flex-1 flex flex-col">
                                 <label>Bus</label>
                                 <input type="text" name="facturatie_bus"
                                     value="<?= htmlspecialchars($client->facturatie_bus ?? '') ?>"
-                                    class="profileField mt-1 w-full border border-gray-300 rounded-md p-1.5 bg-gray-100"
+                                    class="profileField mt-1 w-full border border-gray-300 rounded-md p-1.5"
                                     readonly>
                             </div>
                         </div>
@@ -146,7 +124,7 @@
                             <div class="flex-1 flex flex-col">
                                 <label>Postcode / Plaats</label>
                                 <select name="facturatie_postcode_plaats"
-                                    class="profileField mt-1 w-full border border-gray-300 rounded-md p-1.5 bg-gray-100"
+                                    class="profileField mt-1 w-full border border-gray-300 rounded-md p-1.5"
                                     disabled required>
                                     <option value="">-- Kies postcode + plaats --</option>
                                     <?php foreach ($plaatsOptions as $plaats): ?>
@@ -178,21 +156,21 @@
                                         <label>Bedrijfsnaam</label>
                                         <input type="text" name="bedrijfsnaam"
                                             value="<?= htmlspecialchars($client->bedrijfsnaam ?? '') ?>"
-                                            class="profileField mt-1 w-full border border-gray-300 rounded-md p-1.5 bg-gray-100"
+                                            class="profileField mt-1 w-full border border-gray-300 rounded-md p-1.5"
                                             readonly required>
                                     </div>
                                     <div class="flex-1 flex flex-col">
                                         <label>BTW-nummer</label>
                                         <input type="text" name="btwNummer"
                                             value="<?= htmlspecialchars($client->btwNummer ?? '') ?>"
-                                            class="profileField mt-1 w-full border border-gray-300 rounded-md p-1.5 bg-gray-100"
+                                            class="profileField mt-1 w-full border border-gray-300 rounded-md p-1.5"
                                             readonly required>
                                     </div>
                                     <div class="flex-1 flex flex-col">
                                         <label>Functie</label>
                                         <input type="text" name="contact_functie"
                                             value="<?= htmlspecialchars($client->contact_functie ?? '') ?>"
-                                            class="profileField mt-1 w-full border border-gray-300 rounded-md p-1.5 bg-gray-100"
+                                            class="profileField mt-1 w-full border border-gray-300 rounded-md p-1.5"
                                             readonly required>
                                     </div>
                                 </div>
@@ -211,41 +189,11 @@
                     </div>
 
                 </form>
-            </main>
-        </div>
-    </div>
+            </div>
+   <!--      </div>
+   </div>
+</div>-->
+    <script src="public/js/companyToggle.js"></script>
 
-    <script>
-        const editButton = document.getElementById('editButton');
-        const saveBtnWrapper = document.getElementById('saveBtnWrapper');
-        const fields = document.querySelectorAll('.profileField');
 
-        editButton.addEventListener('click', () => {
-            fields.forEach(f => {
-                if (f.tagName === 'SELECT') {
-                    f.disabled = !f.disabled;
-                } else {
-                    f.readOnly = !f.readOnly;
-                    f.classList.toggle('bg-gray-100');
-                }
-            });
-            saveBtnWrapper.classList.toggle('hidden');
-        });
 
-        // Bedrijf uitklappen
-        const toggleCompanyBtn = document.getElementById('toggleCompanyBtn');
-        const companySection = document.getElementById('companySection');
-        const arrow = document.getElementById('arrow');
-
-        if (toggleCompanyBtn) {
-            toggleCompanyBtn.addEventListener('click', () => {
-                const isOpen = !companySection.classList.contains('hidden');
-                companySection.classList.toggle('hidden');
-                arrow.textContent = isOpen ? '◀' : '▼';
-            });
-        }
-    </script>
-
-</body>
-
-</html>
