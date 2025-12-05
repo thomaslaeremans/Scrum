@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 session_start();
@@ -13,7 +14,8 @@ use App\Services\SessionService;
 use App\Data\RegisterDao;
 use App\Data\OrderDAO;
 use App\Services\OrderHistoryService;
-use App\Services\CategoryService;   
+use App\Services\CategoryService;
+use App\Services\CartService;
 
 
 
@@ -29,6 +31,7 @@ $klantId = $user->getId();
 // Client gegevens ophalen
 $clientService = new ClientService();
 $client = $clientService->getCurrentUser($username);
+$cartService = new CartService();
 
 // Order history
 $orderDAO = new OrderDAO();
@@ -38,8 +41,13 @@ $orders = $orderHistoryService->getOrderHistoryForUser($klantId);
 // needed in orderhistory
 $categoryService = new CategoryService();
 
+$user = SessionService::getUser();
+$username = $user ? $user->getName() : null;
+$clientDAO = new \App\Data\ClientDataDAO();
+$fullName = $username ? $clientDAO->getFullNameByEmail($username) : null;
 
-include 'App/Helper/CategoryImages.php'; 
+
+include 'App/Helper/CategoryImages.php';
 
 
 // Plaatsen ophalen
