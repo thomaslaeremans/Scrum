@@ -22,7 +22,7 @@
             <div class="flex w-full md:items-center md:justify-between lg:w-auto">
 
                 <?php if (isset($user)): ?>
-                    <p class="mr-4 text-white hidden sm:block" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.4);">
+                    <p class="mr-4 text-white sm:hidden md:block" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.4);">
                         Welkom, <br> <?= $fullName ?>
                     </p>
                 <?php endif; ?>
